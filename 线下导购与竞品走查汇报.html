@@ -532,15 +532,17 @@
       overflow: hidden; cursor: zoom-in;
     }
     .p13-ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 20px; display: block; }
-    .p13-ph--a { transform: translateX(-92px); z-index: 2; }
-    .p13-ph--b { transform: translateX(92px); z-index: 1; }
+    .p13-ph--a { transform: translateX(-118px); z-index: 2; }
+    .p13-ph--b { transform: translateX(118px); z-index: 1; }
+    /* 前两步两台手机并排留距，组宽随之加大 */
+    .p13-stage[data-f="0"] .p13-grp, .p13-stage[data-f="1"] .p13-grp { width: 448px; }
     /* Frame 1: Group 0 centered (2 phones side by side) */
-    .p13-stage[data-f="0"] .p13-grp[data-g="0"] { transform: translateX(416px); opacity: 1; }
+    .p13-stage[data-f="0"] .p13-grp[data-g="0"] { transform: translateX(378px); opacity: 1; }
     .p13-stage[data-f="0"] .p13-grp[data-g="1"] { transform: translateX(900px); opacity: 0; pointer-events: none; }
     .p13-stage[data-f="0"] .p13-grp[data-g="2"] { transform: translateX(1260px); opacity: 0; pointer-events: none; }
     /* Frame 2: Group 0 + Group 1 side by side (4 phones) */
-    .p13-stage[data-f="1"] .p13-grp[data-g="0"] { transform: translateX(150px); opacity: 1; }
-    .p13-stage[data-f="1"] .p13-grp[data-g="1"] { transform: translateX(682px); opacity: 1; }
+    .p13-stage[data-f="1"] .p13-grp[data-g="0"] { transform: translateX(112px); opacity: 1; }
+    .p13-stage[data-f="1"] .p13-grp[data-g="1"] { transform: translateX(644px); opacity: 1; }
     .p13-stage[data-f="1"] .p13-grp[data-g="2"] { transform: translateX(1240px); opacity: 0; pointer-events: none; }
     /* Frame 3: 3 groups evenly distributed, each pair tucked front/back overlap */
     .p13-stage[data-f="2"] .p13-grp[data-g="0"] { transform: translateX(18px); opacity: 1; }
@@ -1784,22 +1786,32 @@
       const all = galleriesOf(slide);
       all.forEach((g) => g.classList.toggle('is-key', g === el && all.length > 1));
     };
-    // dir = 1 向后、-1 向前；按从左到右的顺序，一组翻完再翻下一组。返回是否翻动了图片
+    // 当前正在翻第几组图
+    let galCur = 0;
+    // dir = 1 向后、-1 向前；一组翻完后先落到相邻组的第一张（往回则是最后一张）。返回是否有变化
     function stepGallery(dir) {
       const list = galleriesOf(slides[current]);
-      if (dir < 0) list.reverse();
-      for (const el of list) {
-        const g = el.galApi;
-        const n = g.index() + dir;
-        if (n >= 0 && n < g.len) { g.show(n, dir); markGallery(slides[current], el); return true; }
+      if (!list.length) return false;
+      const g = list[galCur].galApi;
+      const n = g.index() + dir;
+      if (n >= 0 && n < g.len) {
+        g.show(n, dir);
+      } else {
+        const k = galCur + dir;
+        if (k < 0 || k >= list.length) return false;
+        galCur = k;
+        const ng = list[k].galApi;
+        ng.show(dir > 0 ? 0 : ng.len - 1, dir);
       }
-      return false;
+      markGallery(slides[current], list[galCur]);
+      return true;
     }
 
     function applySlide(idx, initStep = 0, fromEnd = false) {
       // 换页时复位页内图片：往后翻从第一张开始，往回翻停在最后一张
       galleriesOf(slides[idx]).forEach((el) => el.galApi.show(fromEnd ? el.galApi.len - 1 : 0));
       markGallery(slides[idx], null);
+      galCur = fromEnd ? Math.max(0, galleriesOf(slides[idx]).length - 1) : 0;
       slides.forEach((el, i) => el.classList.toggle('is-active', i === idx));
       current = idx;
       const maxS = Math.max(0, Number(slides[idx].dataset.steps || 1) - 1);
@@ -1836,13 +1848,28 @@
       go(prevIdx, prevTotal ? prevTotal - 1 : 0, false, true);
     }
 
-    // Click slide background to advance internal steps
+    // 手动点圆点或箭头切图后，接着从这一组往下翻
     slides.forEach((s) => {
-      if (!s.dataset.steps) return;
+      s.querySelectorAll('[data-gallery], .mini-gal').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (!e.target.closest('button')) return;
+          const k = galleriesOf(s).indexOf(el);
+          if (k < 0) return;
+          galCur = k;
+          markGallery(s, el);
+        }, true);
+      });
+    });
+
+    // Click slide background to advance internal steps / in-page images
+    slides.forEach((s) => {
+      const hasMini = !!s.querySelector('.mini-gal');
+      if (!s.dataset.steps && !hasMini) return;
       s.addEventListener('click', (e) => {
         if (e.target.closest('button, img, .p3-tab, .photo, .p2-thumb, .cal-shot, .p13-ph')) return;
-        const total = Number(s.dataset.steps);
-        if (step < total - 1) { step++; syncSteps(); }
+        const total = Number(s.dataset.steps || 0);
+        if (step < total - 1) { step++; syncSteps(); return; }
+        if (hasMini) stepGallery(1);
       });
     });
 
