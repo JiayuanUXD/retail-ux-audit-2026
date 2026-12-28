@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.DS_Store
+*.zip
+*.md
+screenshots/
+线下照片/
+盒马/
+汇报PPT-低保真Demo.html
