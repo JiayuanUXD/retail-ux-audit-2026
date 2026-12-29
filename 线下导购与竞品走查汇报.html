@@ -25,6 +25,9 @@
       --brand: #F70F20;
       --dd-green: #00B740;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-fast: 160ms;
+      --t-mid: 300ms;
+      --t-slow: 560ms;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
       --display: "Syne", var(--font);
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -52,8 +55,8 @@
     .progress-bar {
       position: absolute; top: 0; left: 0; width: 100%; height: 2px;
       background: var(--brand); transform-origin: left center;
-      transform: scaleX(0.0455); z-index: 30; opacity: 0.9;
-      transition: transform 0.4s var(--ease);
+      transform: scaleX(0.0435); z-index: 30; opacity: 0.9;
+      transition: transform var(--t-mid) var(--ease);
     }
     .deck-viewport:has(.p1.is-active) .progress-bar { background: rgba(255,255,255,0.85); }
 
@@ -61,15 +64,15 @@
     @keyframes vt-in-right { from { opacity: 0; transform: translateX(20px); } }
     @keyframes vt-out-right { to { opacity: 0; transform: translateX(20px); } }
     @keyframes vt-in-left { from { opacity: 0; transform: translateX(-20px); } }
-    ::view-transition-group(slide-canvas) { animation-duration: 0.32s; animation-timing-function: var(--ease); }
-    html:active-view-transition-type(forward)::view-transition-old(slide-canvas) { animation: vt-out-left 0.2s var(--ease) both; }
-    html:active-view-transition-type(forward)::view-transition-new(slide-canvas) { animation: vt-in-right 0.32s var(--ease) both; }
-    html:active-view-transition-type(backward)::view-transition-old(slide-canvas) { animation: vt-out-right 0.2s var(--ease) both; }
-    html:active-view-transition-type(backward)::view-transition-new(slide-canvas) { animation: vt-in-left 0.32s var(--ease) both; }
+    ::view-transition-group(slide-canvas) { animation-duration: var(--t-mid); animation-timing-function: var(--ease); }
+    html:active-view-transition-type(forward)::view-transition-old(slide-canvas) { animation: vt-out-left var(--t-fast) var(--ease) both; }
+    html:active-view-transition-type(forward)::view-transition-new(slide-canvas) { animation: vt-in-right var(--t-mid) var(--ease) both; }
+    html:active-view-transition-type(backward)::view-transition-old(slide-canvas) { animation: vt-out-right var(--t-fast) var(--ease) both; }
+    html:active-view-transition-type(backward)::view-transition-new(slide-canvas) { animation: vt-in-left var(--t-mid) var(--ease) both; }
 
     @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: no-preference) {
-      .slide.is-active .anim { animation: rise-in 0.52s var(--ease) backwards; animation-delay: var(--d, 0ms); }
+      .slide.is-active .anim { animation: rise-in var(--t-slow) var(--ease) backwards; animation-delay: var(--d, 0ms); }
     }
     @media (prefers-reduced-motion: reduce) {
       ::view-transition-group(slide-canvas),
@@ -108,7 +111,7 @@
       display: none; gap: 6px; align-items: center; pointer-events: none;
     }
     .step-ind.is-on { display: flex; }
-    .step-ind i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.25; transition: all 0.25s var(--ease); }
+    .step-ind i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.25; transition: all var(--t-mid) var(--ease); }
     .step-ind i.is-act { opacity: 1; background: var(--brand); width: 18px; border-radius: 99px; }
 
     /* Typography */
@@ -149,7 +152,7 @@
     .list strong { color: currentColor; font-weight: 600; }
 
     /* Focus spotlight */
-    .focus-group [data-focus] { cursor: pointer; transition: opacity 0.28s var(--ease), transform 0.28s var(--ease); }
+    .focus-group [data-focus] { cursor: pointer; transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease); }
     .focus-group[data-focused] [data-focus] { opacity: 0.26; }
     .focus-group[data-focused="1"] [data-focus="1"],
     .focus-group[data-focused="2"] [data-focus="2"],
@@ -186,7 +189,7 @@
     /* Media & Phone frames */
     .photo { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #1A1A1D; cursor: zoom-in; }
     .slide--light .photo { background: #F0F0F3; }
-    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.38s var(--ease); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--t-mid) var(--ease); }
     .photo:hover img { transform: scale(1.025); }
     .photo-cap {
       position: absolute; inset: auto 0 0; padding: 24px 10px 8px;
@@ -199,7 +202,7 @@
       position: relative; height: 100%; max-height: 100%; aspect-ratio: 9 / 19.4;
       margin: 0 auto; border-radius: 26px; padding: 5px; background: #1C1C1E;
       box-shadow: 0 20px 44px rgba(0,0,0,0.16), 0 4px 10px rgba(0,0,0,0.08);
-      cursor: zoom-in; overflow: hidden; transition: transform 0.36s var(--ease);
+      cursor: zoom-in; overflow: hidden; transition: transform var(--t-mid) var(--ease);
     }
     .slide--dark .phone-frame { background: #2C2C2E; box-shadow: 0 24px 56px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.12); }
     .phone-frame:hover { transform: translateY(-2px); }
@@ -207,17 +210,9 @@
     .phone-frame--mini { border-radius: 10px; padding: 2px; box-shadow: 0 6px 16px rgba(0,0,0,0.14); }
     .phone-frame--mini img { border-radius: 8px; }
 
-    /* P2 Step-reveal columns */
-    .p2-col {
-      display: flex; flex-direction: column; gap: 14px;
-      opacity: 0; transform: translateY(20px); pointer-events: none;
-      transition: opacity 0.48s var(--ease), transform 0.56s var(--ease);
-    }
-    .p2-col.is-shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .p2-media {
       height: 158px; display: flex; align-items: flex-end; gap: 8px;
     }
-    .p2-logos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 6px; }
     .p2-thumb {
       flex: 1; height: 100%; border-radius: 10px; overflow: hidden; position: relative;
       border: 1px solid var(--line); background: #F5F5F7; cursor: zoom-in;
@@ -233,11 +228,11 @@
     .p3-tab {
       border: 0; background: rgba(255,255,255,0.08); color: var(--dark-2);
       padding: 6px 14px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
-      font-family: inherit; transition: all 0.25s var(--ease);
+      font-family: inherit; transition: all var(--t-fast) var(--ease);
     }
     .p3-tab.is-on { background: #FF3B49; color: #FFF; font-weight: 600; }
     .p3-panel { display: none; flex: 1; flex-direction: column; gap: 18px; min-height: 0; }
-    .p3-panel.is-on { display: flex; animation: rise-in 0.42s var(--ease) both; }
+    .p3-panel.is-on { display: flex; animation: rise-in var(--t-mid) var(--ease) both; }
     .p3-compare {
       display: grid; grid-template-columns: 1fr 40px 1fr; gap: 16px; align-items: center;
     }
@@ -248,31 +243,31 @@
     .p3-photos { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .p3-half { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; min-height: 0; }
 
-    /* P3 超市动线平面图动画：默认是走完的静态图，允许动效时循环播放 */
+    /* P3 超市动线平面图动画：默认是走完的静态图，允许动效时走一遍停住，点击重播 */
     .photo.route { cursor: pointer; }
     .route svg { display: block; width: 100%; height: 100%; font-family: inherit; }
     .rt-dot { opacity: 0; }
     @media screen and (prefers-reduced-motion: no-preference) {
-      .p3-panel.is-on .rt-trail { animation: rt-walk 9s linear infinite; }
-      .p3-panel.is-on .rt-dot { animation: rt-dot 9s linear infinite; }
-      .p3-panel.is-on .rt-s1 { animation: rt-s1 9s linear infinite; }
-      .p3-panel.is-on .rt-s2 { animation: rt-s2 9s linear infinite; }
-      .p3-panel.is-on .rt-s3 { animation: rt-s3 9s linear infinite; }
-      .p3-panel.is-on .rt-s4 { animation: rt-s4 9s linear infinite; }
+      .p3-panel.is-on .rt-trail { animation: rt-walk 9s linear 1 forwards; }
+      .p3-panel.is-on .rt-dot { animation: rt-dot 9s linear 1 forwards; }
+      .p3-panel.is-on .rt-s1 { animation: rt-s1 9s linear 1 forwards; }
+      .p3-panel.is-on .rt-s2 { animation: rt-s2 9s linear 1 forwards; }
+      .p3-panel.is-on .rt-s3 { animation: rt-s3 9s linear 1 forwards; }
+      .p3-panel.is-on .rt-s4 { animation: rt-s4 9s linear 1 forwards; }
     }
-    @keyframes rt-walk { 0% { stroke-dashoffset: 100; opacity: 1; } 80%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @keyframes rt-dot { 0% { stroke-dashoffset: 0; opacity: 1; } 80%, 94% { stroke-dashoffset: -100; opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
-    @keyframes rt-s1 { 0%, 13% { opacity: 0.28; } 17%, 94% { opacity: 1; } 100% { opacity: 0.28; } }
-    @keyframes rt-s2 { 0%, 35% { opacity: 0.28; } 39%, 94% { opacity: 1; } 100% { opacity: 0.28; } }
-    @keyframes rt-s3 { 0%, 55% { opacity: 0.28; } 59%, 94% { opacity: 1; } 100% { opacity: 0.28; } }
-    @keyframes rt-s4 { 0%, 75% { opacity: 0.28; } 79%, 94% { opacity: 1; } 100% { opacity: 0.28; } }
+    @keyframes rt-walk { 0% { stroke-dashoffset: 100; } 80%, 100% { stroke-dashoffset: 0; } }
+    @keyframes rt-dot { 0% { stroke-dashoffset: 0; opacity: 1; } 80% { stroke-dashoffset: -100; opacity: 1; } 94%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+    @keyframes rt-s1 { 0%, 13% { opacity: 0.28; } 17%, 100% { opacity: 1; } }
+    @keyframes rt-s2 { 0%, 35% { opacity: 0.28; } 39%, 100% { opacity: 1; } }
+    @keyframes rt-s3 { 0%, 55% { opacity: 0.28; } 59%, 100% { opacity: 1; } }
+    @keyframes rt-s4 { 0%, 75% { opacity: 0.28; } 79%, 100% { opacity: 1; } }
 
     /* P4：单击后文字上移，品牌从上方落下 */
     .p4-side { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
     .p4-list { display: flex; flex-direction: column; gap: 14px; }
-    .p4-brands { display: grid; grid-template-rows: 0fr; margin-top: 0; transition: grid-template-rows 0.62s var(--ease), margin-top 0.62s var(--ease); }
+    .p4-brands { display: grid; grid-template-rows: 0fr; margin-top: 0; transition: grid-template-rows var(--t-slow) var(--ease), margin-top var(--t-slow) var(--ease); }
     .p4-brands-in { min-height: 0; overflow: hidden; }
-    .p4-brands-body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 18px 16px; padding: 4px 0; opacity: 0; transform: translateY(-28px); transition: opacity 0.45s var(--ease), transform 0.62s var(--ease); }
+    .p4-brands-body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 18px 16px; padding: 4px 0; opacity: 0; transform: translateY(-28px); transition: opacity var(--t-mid) var(--ease), transform var(--t-slow) var(--ease); }
     .p4-brands-body img { display: block; width: auto; max-width: 100%; }
     .slide.show-brands .p4-brands { grid-template-rows: 1fr; margin-top: 24px; }
     .slide.show-brands .p4-brands-body { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
@@ -285,7 +280,7 @@
     .wall-shot {
       border-radius: 8px; overflow: hidden; background: #F0F0F3; cursor: zoom-in;
       border: 1px solid rgba(0,0,0,0.06); position: relative;
-      transition: transform 0.25s var(--ease);
+      transition: transform var(--t-fast) var(--ease);
     }
     .wall-shot:hover { transform: scale(1.06); z-index: 4; box-shadow: 0 12px 24px rgba(0,0,0,0.2); }
     .wall-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
@@ -314,7 +309,7 @@
     .g-tab {
       border: 1px solid var(--line); background: transparent; color: var(--sub);
       border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-family: inherit;
-      cursor: pointer; transition: all 0.2s;
+      cursor: pointer; transition: all var(--t-fast);
     }
     .g-tab:hover { color: currentColor; border-color: currentColor; }
     .g-tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #FFF; font-weight: 500; }
@@ -330,7 +325,7 @@
       display: flex; gap: 4px; padding: 4px 6px; border-radius: 999px;
       background: rgba(0,0,0,0.62); backdrop-filter: blur(6px);
     }
-    .mini-dot { width: 6px; height: 6px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0; transition: background 0.3s var(--ease), transform 0.3s var(--ease); }
+    .mini-dot { width: 6px; height: 6px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0; transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
     .mini-dot[aria-selected="true"] { background: #FFFFFF; transform: scale(1.25); }
     .mini-cap {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 24px 8px 7px;
@@ -343,7 +338,7 @@
       display: grid; grid-template-columns: 158px 132px 1fr 220px 104px; gap: 14px;
       align-items: center; border-top: 1px solid var(--line); padding: 8px 0; flex: 1; min-height: 0;
       opacity: 0.18; transform: translateY(8px);
-      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+      transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease);
     }
     .map-row.is-shown { opacity: 1; transform: translateY(0); }
     .map-row.is-cur { border-top-color: var(--brand); }
@@ -354,32 +349,6 @@
     .mini-screens .phone-frame--mini { height: 94px; aspect-ratio: 9 / 19; }
     .icon-stack { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; align-items: center; }
 
-    /* P13 Reference-style Cascading Overlapping Phone Groups */
-    .p13-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .p13-group {
-      display: flex; flex-direction: column; gap: 12px; min-height: 0;
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.52s var(--ease), transform 0.56s var(--ease);
-    }
-    .p13-group.is-shown { opacity: 1; transform: translateY(0); }
-    .phone-stack {
-      position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center;
-      cursor: pointer;
-    }
-    .stack-card {
-      position: absolute; height: 94%; aspect-ratio: 9 / 19.4;
-      border-radius: 24px; padding: 4px; background: #1C1C1E;
-      box-shadow: 0 20px 44px rgba(0,0,0,0.18), 0 4px 10px rgba(0,0,0,0.08);
-      transition: transform 0.56s var(--ease), z-index 0s;
-      overflow: hidden;
-    }
-    .stack-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 20px; display: block; }
-    .stack-card--a { transform: translateX(-46px) scale(0.96); z-index: 2; }
-    .stack-card--b { transform: translateX(46px) scale(0.96); z-index: 1; }
-    .phone-stack.is-stacked .stack-card--a { transform: translateX(-18px) rotate(-3deg) scale(0.95); z-index: 2; }
-    .phone-stack.is-stacked .stack-card--b { transform: translateX(22px) rotate(3deg) scale(0.95); z-index: 1; }
-    .phone-stack:hover .stack-card--a { transform: translateX(-62px) scale(0.99); z-index: 3; }
-    .phone-stack:hover .stack-card--b { transform: translateX(62px) scale(0.99); z-index: 2; }
     .meter { width: 100%; height: 4px; background: var(--line); overflow: hidden; margin-top: 6px; border-radius: 99px; }
     .meter > i { display: block; height: 100%; background: var(--brand); border-radius: 99px; }
 
@@ -406,7 +375,7 @@
     .mtx th { text-align: left; padding: 7px 8px; border-bottom: 1.5px solid currentColor; font-family: var(--display); font-size: 10.5px; color: var(--brand); letter-spacing: 0.03em; }
     .mtx td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--sub); }
     .mtx td strong { color: currentColor; font-weight: 600; }
-    .mtx tr.is-dd td { background: rgba(0,183,64,0.06); }
+    .mtx tr.is-dd td { background: rgba(29,29,31,0.05); }
     .mtx .yes { color: #00B740; font-weight: 700; text-align: center; }
     .mtx .warn { color: #F59E0B; font-weight: 700; text-align: center; }
     .mtx .no { opacity: 0.28; text-align: center; }
@@ -487,7 +456,7 @@
     .p9-wrap > :first-child { flex: 0 0 248px; }
     .p9-wrap > :nth-child(2) { flex: 0 0 440px; margin-left: 48px; }
     .p9-wrap .rule { border-top: 0; padding-top: 0; }
-    .p9-tmall { flex: 0 0 auto; width: 0; margin-left: 0; overflow: hidden; opacity: 0; transform: translateX(32px) scale(0.96); transition: width 0.62s var(--ease), margin-left 0.62s var(--ease), opacity 0.52s var(--ease), transform 0.62s var(--ease); display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .p9-tmall { flex: 0 0 auto; width: 0; margin-left: 0; overflow: hidden; opacity: 0; transform: translateX(32px) scale(0.96); transition: width var(--t-slow) var(--ease), margin-left var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); display: flex; flex-direction: column; gap: 8px; min-height: 0; }
     .p9-tmall > * { min-width: 240px; }
     .p9-wrap.show-tmall .p9-tmall { width: 240px; margin-left: 48px; opacity: 1; transform: translateX(0) scale(1); }
 
@@ -520,7 +489,7 @@
     .p13-grp {
       position: absolute; top: 0; bottom: 0; width: 372px;
       display: flex; flex-direction: column; gap: 14px;
-      transition: transform 0.72s var(--ease), opacity 0.56s var(--ease), width 0.68s var(--ease);
+      transition: transform var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease), width var(--t-slow) var(--ease);
       will-change: transform, opacity;
     }
     .p13-pair { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
@@ -528,7 +497,7 @@
       position: absolute; height: 96%; aspect-ratio: 9 / 19.4;
       border-radius: 24px; padding: 4px; background: #1C1C1E;
       box-shadow: 0 18px 40px rgba(0,0,0,0.16), 0 4px 10px rgba(0,0,0,0.08);
-      transition: transform 0.68s var(--ease), opacity 0.56s var(--ease), filter 0.45s var(--ease);
+      transition: transform var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease), filter var(--t-mid) var(--ease);
       overflow: hidden; cursor: zoom-in;
     }
     .p13-ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 20px; display: block; }
@@ -550,18 +519,14 @@
     .p13-stage[data-f="2"] .p13-grp[data-g="2"] { transform: translateX(814px); opacity: 1; }
     .p13-stage[data-f="2"] .p13-ph--a { transform: translateX(-40px) scale(0.95); z-index: 2; }
     .p13-stage[data-f="2"] .p13-ph--b { transform: translateX(42px) scale(0.90); opacity: 0.56; filter: saturate(0.75); z-index: 1; }
-    .p13-stage[data-f="2"] .p13-grp:hover .p13-ph--a { transform: translateX(-92px) scale(0.98); z-index: 3; }
-    .p13-stage[data-f="2"] .p13-grp:hover .p13-ph--b { transform: translateX(92px) scale(0.98); opacity: 1; filter: none; z-index: 2; }
 
     /* P14 Dual-phone reveal per column */
     .p14-pair { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
-    .p14-pair .phone-frame { position: absolute; height: 96%; transition: transform 0.62s var(--ease), opacity 0.48s var(--ease); }
+    .p14-pair .phone-frame { position: absolute; height: 96%; transition: transform var(--t-slow) var(--ease), opacity var(--t-mid) var(--ease); }
     .p14-pair .p14-a { transform: translateX(0); z-index: 2; }
     .p14-pair .p14-b { transform: translateX(36px) scale(0.88); opacity: 0; pointer-events: none; z-index: 1; }
-    .p14-stage.show-more .p14-a { transform: translateX(-44px) scale(0.90); }
-    .p14-stage.show-more .p14-b { transform: translateX(44px) scale(0.90); opacity: 1; pointer-events: auto; }
-    .p14-stage.show-more .p14-col:hover .p14-a { transform: translateX(-56px) scale(0.94); z-index: 3; }
-    .p14-stage.show-more .p14-col:hover .p14-b { transform: translateX(56px) scale(0.94); z-index: 3; }
+    .p14-stage.show-more .p14-a { transform: translateX(-72px) scale(0.69); }
+    .p14-stage.show-more .p14-b { transform: translateX(72px) scale(0.69); opacity: 1; pointer-events: auto; }
 
     /* P17 Full-height checkout matrix with app icons */
     .mtx-full { height: 100%; }
@@ -580,6 +545,156 @@
     .blackout { position: fixed; inset: 0; background: #000; z-index: 200; display: none; cursor: pointer; }
     .blackout.is-on { display: block; }
 
+    /* ================= v5 评审修改 ================= */
+    .own { display: inline-block; margin-left: 5px; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; font-family: var(--font); font-size: 10px; font-weight: 600; line-height: 14px; letter-spacing: 0; vertical-align: 1px; opacity: 0.72; }
+    .idx--n { color: currentColor; }
+    .list--n li::before { background: currentColor; opacity: 0.45; }
+
+    /* 结论页：问题常显，答案按 → 出现 */
+    .p2-grid { flex: 1; }
+    .p2-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .p2-q { display: flex; flex-direction: column; gap: 6px; }
+    .p2-q b { font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .p2-ans { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity var(--t-mid) var(--ease), transform var(--t-slow) var(--ease); }
+    .p2-col.is-shown .p2-ans { opacity: 1; transform: none; pointer-events: auto; }
+    .p2-ans .p2-media { margin-top: auto; }
+    .p2-p0 { list-style: none; counter-reset: p0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; }
+    .p2-p0 li { counter-increment: p0; display: flex; align-items: center; gap: 9px; }
+    .p2-p0 li::before { content: counter(p0); flex: 0 0 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--dd-green); color: #FFF; font-size: 10.5px; font-weight: 700; }
+
+    /* 五磁石：逐个点亮 */
+    .p4 .p4-list > div { cursor: pointer; padding: 3px 10px; margin: -3px -10px; border-radius: 8px; transition: opacity var(--t-mid) var(--ease), background var(--t-fast) var(--ease); }
+    .p4[data-mag] .p4-list > div { opacity: 0.3; }
+    .p4[data-mag] .p4-list > div.is-cur { opacity: 1; background: var(--surface); }
+    .p4 .mg { transition: opacity var(--t-mid) var(--ease); }
+    .p4[data-mag] .mg { opacity: 0.2; }
+    .p4[data-mag] .mg.is-cur { opacity: 1; }
+    .p4 .mg.is-cur > rect { stroke: var(--brand); stroke-width: 2.5px; }
+
+    /* 三层模型：层级标签 */
+    .p5-layers { flex: 0 0 260px; display: flex; flex-direction: column; gap: 20px; }
+    .p5-l { display: flex; align-items: flex-start; gap: 10px; }
+    .ltag { flex: 0 0 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; color: #FFF; }
+    .ltag--a { background: #2F6BFF; } .ltag--b { background: #7C5CFF; } .ltag--c { background: #B45309; } .ltag--d { background: #0E7C8B; }
+    .idx--a { color: #2F6BFF; } .idx--b { color: #7C5CFF; } .idx--c { color: #B45309; } .idx--d { color: #0E7C8B; }
+
+    /* 样本页：图标按角色分组 */
+    .p6-apps { display: flex; gap: 22px; flex: 0 0 auto; }
+    .p6-grp { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .p6-grp + .p6-grp { border-left: 1px solid var(--line); padding-left: 22px; }
+    .p6-glabel { font-size: 11.5px; font-weight: 600; color: var(--sub); }
+    .p6-icons { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+
+    /* 线下 5 个动作：正在翻的那一组之外压暗 */
+    .p7-col { transition: opacity var(--t-mid) var(--ease); }
+    .p7:has(.mini-gal.is-key) .p7-col:not(:has(.is-key)) { opacity: 0.4; }
+
+    /* 活动日历：第二步出建议 */
+    .p10 .p10-now { transition: opacity var(--t-mid) var(--ease); }
+    .p10-reco { flex: 0 0 auto; padding: 12px 16px 13px; border-radius: 12px; background: rgba(0,183,64,0.08); border: 1px solid rgba(0,183,64,0.45); opacity: 0; transform: translateY(12px); transition: opacity var(--t-mid) var(--ease), transform var(--t-slow) var(--ease); }
+    .p10-reco ol { list-style: none; counter-reset: r; display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; }
+    .p10-reco li { counter-increment: r; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .p10-reco li::before { content: counter(r); width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--dd-green); color: #FFF; font-size: 10.5px; }
+    .p10.show-reco .p10-reco { opacity: 1; transform: none; }
+    .p10.show-reco .p10-now { opacity: 0.45; }
+
+    /* 首屏：占比标注、中性色条、取舍一句、第 4 步六台并排 */
+    .p13-v { font-size: 12px; color: var(--sub); white-space: nowrap; }
+    .p13-v b { color: var(--ink); font-weight: 700; }
+    .p13 .meter > i { background: #C7C7CC; }
+    .p13 .p13-own .meter > i { background: var(--ink); }
+    .p13 .p13-take { opacity: 0; transition: opacity var(--t-mid) var(--ease); }
+    .p13.show-take .p13-take { opacity: 1; }
+    .p13-stage[data-f="3"] .p13-grp { width: 385px; }
+    .p13-stage[data-f="3"] .p13-grp[data-g="0"] { transform: translateX(0); }
+    .p13-stage[data-f="3"] .p13-grp[data-g="1"] { transform: translateX(409.5px); }
+    .p13-stage[data-f="3"] .p13-grp[data-g="2"] { transform: translateX(819px); }
+    .p13-stage[data-f="3"] .p13-ph--a { transform: translateX(-97px) scale(0.94); }
+    .p13-stage[data-f="3"] .p13-ph--b { transform: translateX(97px) scale(0.94); }
+
+    /* 逐步圈出并放大关键信息 */
+    .spot-col { display: flex; flex-direction: column; gap: var(--gap, 8px); min-height: 0; transition: opacity var(--t-mid) var(--ease); }
+    .slide.is-spot .spot-col:not(.is-spot) { opacity: 0.35; }
+    .spot-box, .spot-lens { --spot: var(--ink); position: absolute; pointer-events: none; border: 2.5px solid var(--spot); animation: spot-in var(--t-mid) var(--ease) both; }
+    .spot-box { z-index: 5; border-radius: 8px; box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 6px 18px rgba(0,0,0,0.25); }
+    .spot-lens { z-index: 20; border-radius: 12px; background-color: #FFF; background-repeat: no-repeat; background-origin: border-box; box-shadow: 0 0 0 3px #FFF, 0 24px 60px rgba(0,0,0,0.34); }
+    .spot--good { --spot: var(--dd-green); }
+    .spot--bad { --spot: var(--brand); }
+    @keyframes spot-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+
+    /* 行业体检：阶段括线对准下面的手机 */
+    .p18-stages { flex: 0 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: -8px; }
+    .p18-stages span { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--sub); }
+    .p18-stages span::after { content: ""; display: block; height: 6px; margin-top: 4px; border: 1px solid rgba(29,29,31,0.3); border-bottom: 0; border-radius: 4px 4px 0 0; }
+    .p18 li[data-hl], .p18 .rule--r { transition: opacity var(--t-mid) var(--ease); }
+    .p18.is-spot li[data-hl], .p18.is-spot .rule--r { opacity: 0.32; }
+    .p18.is-spot li[data-hl].is-cur { opacity: 1; }
+
+    /* 优先级：分步出点，点与行联动 */
+    .p19 .prio-row { cursor: pointer; border-radius: 6px; transition: opacity var(--t-mid) var(--ease), background var(--t-fast) var(--ease); }
+    .p19 .dot, .p19 text[data-tier] { transition: opacity var(--t-mid) var(--ease); }
+    .p19 .dot { cursor: pointer; }
+    .p19.has-hl .dot:not(.is-hl) { opacity: 0.3; }
+    .p19[data-lv="0"] [data-tier="p1"], .p19[data-lv="0"] [data-tier="no"], .p19[data-lv="1"] [data-tier="no"] { opacity: 0.14; }
+    .p19 .prio-row.is-hl { background: var(--surface); }
+    .p19 .prio-row.is-hl, .p19 .dot.is-hl { opacity: 1 !important; }
+    .p19 .dot.is-hl circle { stroke: var(--ink); stroke-width: 3px; }
+
+    /* 下一步 */
+    .p20-n { font-family: var(--display); font-size: 48px; font-weight: 500; line-height: 1; color: var(--dd-green); }
+    /* 三列加 P1 说明作为一组垂直居中，略偏上 */
+    .p20-body { justify-content: center; gap: 48px; padding-bottom: 36px; }
+    .p20-cols .rule { gap: 14px; padding-top: 20px; }
+    .p20-plan { display: flex; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .p20-plan dt { font-size: 11px; color: var(--sub); }
+    .p20-plan dd { font-size: 13px; font-weight: 600; }
+    .p20-foot { padding: 12px 16px; border-radius: 12px; background: var(--surface); font-size: 13px; line-height: 1.5; }
+    .p20-tag { display: inline-block; margin-right: 10px; padding: 0 8px; border-radius: 5px; font-size: 11px; font-weight: 700; line-height: 19px; }
+    .p20-tag--n { color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
+
+    /* 附录 B 多了一行副标题，收紧行内留白让表格不压页脚 */
+    #appx-b .mtx-full tbody td { padding: 6px 10px !important; }
+
+    /* 进店—逛—看商品—结算 阶段条 */
+    .slide[data-stage]::after { display: none; }
+    .journey { position: absolute; left: var(--inset); bottom: 16px; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; }
+    .journey b { margin-right: 2px; font-family: var(--display); font-weight: 500; opacity: 0.55; }
+    .journey span { opacity: 0.42; }
+    .journey span.is-cur { opacity: 1; font-weight: 700; box-shadow: 0 2px 0 currentColor; }
+    .journey i { width: 14px; height: 1px; background: currentColor; opacity: 0.28; }
+
+    /* 全屏时控制条和指针静止 2 秒后隐藏 */
+    .controls { transition: opacity var(--t-mid) var(--ease); }
+    body.is-full.is-idle .controls:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+    body.is-full.is-idle, body.is-full.is-idle * { cursor: none !important; }
+
+    /* 放大图 */
+    dialog.modal[open]::backdrop { animation: fade-in var(--t-fast) ease-out; }
+    @keyframes fade-in { from { opacity: 0; } }
+
+    /* 演讲者视图与其中的缩略预览 */
+    body.mode-preview .controls, body.mode-preview .notes-drawer, body.mode-preview .blackout { display: none !important; }
+    body.mode-preview *, body.mode-preview *::before, body.mode-preview *::after { animation: none !important; transition: none !important; }
+    body.mode-preview .deck-viewport { box-shadow: none; }
+    body.mode-presenter .stage, body.mode-presenter .controls, body.mode-presenter .notes-drawer, body.mode-presenter .blackout { display: none !important; }
+    .pv { position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 14px 16px; background: #0D0D0E; color: #F5F5F7; font-size: 13px; }
+    .pv-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+    .pv-top b { font-size: 15px; font-weight: 600; }
+    .pv-muted { color: #98989D; font-size: 12px; }
+    .pv-time { margin-left: auto; font-family: var(--mono); font-size: 22px; font-variant-numeric: tabular-nums; }
+    .pv-main { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 14px; }
+    /* 两个预览一起按可用高度缩放，不盖住底部按钮 */
+    .pv-view { container-type: size; }
+    .pv-view .pv-frame { width: min(100cqw, (100cqh - 66px) / 1.64 * 16 / 9); }
+    .pv-view .pv-frame--after { width: min(64cqw, (100cqh - 66px) / 1.64 * 16 / 9 * 0.64); }
+    .pv-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+    .pv-frame { position: relative; flex: 0 0 auto; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; background: #000; }
+    .pv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    .pv-notes { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; border-radius: 10px; background: #141416; font-size: 16px; line-height: 1.75; }
+    .pv button { padding: 6px 16px; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    .pv button:hover { background: rgba(255,255,255,0.12); }
+    .pv-bar { display: flex; align-items: center; gap: 8px; }
+
   </style>
 </head>
 <body>
@@ -588,9 +703,9 @@
       <div class="progress-bar" id="progress"></div>
       <div class="step-ind" id="stepInd" aria-hidden="true"></div>
 
-      <!-- P1 · COVER -->
+      <!-- 01 · 封面 -->
       <section class="slide p1 is-active" data-part="封面" data-title="线下导购与竞品走查"
-        data-notes="开场（约30秒）：CEO 日本考察后关注到线下商超的导购、动线、货架与堆头设计，交办两个任务：①线下商超设计是否值得移动 App 借鉴；②混合电商与标杆竞品怎么做。按 F 可进入全屏演示。">
+        data-notes="开场（约30秒）：CEO 日本考察后关注到线下商超的导购、动线、货架与堆头设计，交办两个任务：①线下商超设计是否值得移动 App 借鉴；②混合电商与标杆竞品怎么做。按 P 打开演讲者视图，投屏窗口按 F 全屏。">
         <div class="p1-top">
           <span>叮咚买菜 · 产品部</span>
           <span>CEO 日本考察专项</span>
@@ -604,71 +719,76 @@
         </div>
         <div class="p1-foot">
           <span>产品部汇报</span>
-          <span>2026.12 · 22 Pages · F 全屏</span>
+          <span>2026.12</span>
         </div>
       </section>
 
-      <!-- P2 · CONCLUSION (INTERACTIVE 1 → 2 → 3 REVEAL) -->
+      <!-- 02 · 两个问题，先说结论 -->
       <section class="slide slide--light" data-part="01 · 结论" data-title="两个问题，先说结论" data-steps="3"
-        data-notes="（约1分钟）先说结论，两个问题分三步讲，每按一次 → 出一步。第一，线下能不能学：值得学，但不能照搬。要学的是顺路打动人、帮人少做决定，线上对应的主战场是分类端架、商品卡和收银台。第二，竞品怎么做：大致分三派，拼多多、朴朴拼低价催单；盒马、山姆、宜家拼信任和场景；抖音、七鲜拼视频和 AI。所以建议自家 App 保住现在的导购效率，优先补四块：信任卡、分类端架、买中即搭、活动日历。">
+        data-notes="（约1分钟）先说结论，两个问题分三步讲，每按一次 → 出一个答案。第一，线下能不能学：值得学，但不能照搬。要学的是顺路打动人、帮人少做决定，线上对应的主战场是分类端架、商品卡和收银台。第二，竞品怎么做：大致分三派，拼多多、朴朴拼低价催单；盒马、山姆、宜家拼信任和场景；抖音、七鲜拼视频和 AI。所以建议自家 App 保住现在的导购效率，先做五项低打扰的改动：信任型商卡、搜索属性筛选、买中即搭、L 型分类端架、精简购物车满减层级。">
         <div class="slide-head">
           <div class="eyebrow">01 · Conclusion</div>
           <h2 class="h2">两个问题，先说结论</h2>
         </div>
-        <div class="slide-body" style="justify-content:center;">
-          <div class="grid g-3" style="align-items:end;">
-            <!-- 01 -->
-            <div class="p2-col is-shown" data-step="0">
-              <div class="p2-media" style="align-items:flex-end;">
-                <div class="p2-logos">
-                  <span class="logo-chip"><span class="brand-dot" style="background:#E60012;">Apio</span>艾彼悠</span>
-                  <span class="logo-chip"><img class="app-icon app-icon--sm" src="presentation-assets/icons/hema.jpg" alt="盒马"/>盒马</span>
-                  <span class="logo-chip"><img class="app-icon app-icon--sm" src="presentation-assets/icons/yonghui.jpg" alt="永辉"/>永辉</span>
-                  <span class="logo-chip"><img class="app-icon app-icon--sm" src="presentation-assets/icons/sam.jpg" alt="山姆"/>山姆</span>
+        <div class="slide-body">
+          <div class="grid g-3 p2-grid">
+            <div class="rule p2-col is-shown" data-step="0">
+              <div class="p2-q"><span class="idx">问题一</span><b>线下商超的设计，值不值得 App 借鉴？</b></div>
+              <div class="p2-ans">
+                <div class="col-h">值得学，不能照搬</div>
+                <p class="col-p">本质是<strong>顺路打动与降低决策</strong>。线上主战场在<strong>分类端架、商品卡、收银台</strong>。</p>
+                <div class="p2-media">
+                  <div class="p2-thumb"><img src="presentation-assets/opt/offline/IMG_2920.jpg" alt="Apio 入口立牌" style="object-position:center"/><span>入口定调</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/opt/offline/IMG_2935.jpg" alt="伊藤香肠现煎试吃" style="object-position:center"/><span>现场试吃</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/opt/offline/IMG_2945.jpg" alt="4 种红薯口感对比" style="object-position:center"/><span>理由型 POP</span></div>
                 </div>
               </div>
-              <div class="rule">
-                <div class="idx">01</div>
-                <div class="col-h">线下值得学，不能照搬</div>
-                <p class="col-p">本质是<strong>顺路打动与降低决策</strong>。线上主战场在<strong>分类端架、商品卡、收银台</strong>。</p>
-              </div>
             </div>
-            <!-- 02 -->
-            <div class="p2-col" data-step="1">
-              <div class="p2-media">
-                <div class="p2-thumb"><img src="presentation-assets/opt/app/pinduoduo__1-3-home.jpg" alt="低价"/><span>低价 · 拼多多</span></div>
-                <div class="p2-thumb"><img src="presentation-assets/sam-discovery.jpg" alt="信任场景"/><span>信任 · 山姆</span></div>
-                <div class="p2-thumb"><img src="presentation-assets/hema-detail-video.jpg" alt="视频"/><span>视频 · 盒马</span></div>
-              </div>
-              <div class="rule">
-                <div class="idx">02</div>
+            <div class="rule p2-col" data-step="1">
+              <div class="p2-q"><span class="idx">问题二</span><b>混合电商和标杆竞品在怎么做？</b></div>
+              <div class="p2-ans">
                 <div class="col-h">11 家分化为三派</div>
-                <p class="col-p"><strong>拼多多/朴朴</strong>拼低价催单；<strong>盒马/山姆/宜家</strong>拼信任与场景；<strong>抖音/七鲜</strong>拼视频与 AI。</p>
+                <ul class="list list--n">
+                  <li><strong>拼低价催单：</strong>拼多多、朴朴</li>
+                  <li><strong>拼信任与场景：</strong>盒马、山姆、宜家</li>
+                  <li><strong>拼视频与 AI：</strong>抖音、七鲜</li>
+                </ul>
+                <div class="p2-media">
+                  <div class="p2-thumb"><img src="presentation-assets/opt/app/pinduoduo__1-3-home.jpg" alt="拼多多首页"/><span>低价 · 拼多多</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/sam-discovery.jpg" alt="山姆发现页"/><span>信任 · 山姆</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/hema-detail-video.jpg" alt="盒马详情视频"/><span>视频 · 盒马</span></div>
+                </div>
               </div>
             </div>
-            <!-- 03 -->
-            <div class="p2-col" data-step="2">
-              <div class="p2-media">
-                <div class="p2-thumb"><img src="presentation-assets/sam-egg-cards.jpg" alt="信任卡"/><span>信任卡</span></div>
-                <div class="p2-thumb"><img src="presentation-assets/tmall-select-endcap.jpg" alt="分类端架"/><span>L型端架</span></div>
-                <div class="p2-thumb"><img src="presentation-assets/opt/offline/IMG_2931.jpg" alt="买中即搭"/><span>买中即搭</span></div>
-              </div>
-              <div class="rule rule--g">
-                <div class="idx idx--g">03</div>
-                <div class="col-h">叮咚先补 4 块短板</div>
-                <p class="col-p">保留导购效率优势。优先做<strong>信任卡、分类端架、买中即搭、活动日历</strong>。</p>
+            <div class="rule rule--g p2-col" data-step="2">
+              <div class="p2-q"><span class="idx idx--g">所以建议</span><b>保住导购效率，补上购买欲</b></div>
+              <div class="p2-ans">
+                <div class="col-h">先做这 5 项</div>
+                <ol class="p2-p0">
+                  <li>信任型商卡</li>
+                  <li>搜索属性筛选</li>
+                  <li>买中即搭</li>
+                  <li>L 型分类端架</li>
+                  <li>精简购物车满减层级</li>
+                </ol>
+                <div class="p2-media">
+                  <div class="p2-thumb"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/><span>信任卡</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/tmall-select-endcap.jpg" alt="猫超臻选端架"/><span>L 型端架</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/opt/offline/IMG_2931.jpg" alt="鲜肉与料汁"/><span>买中即搭</span></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <div class="slide-foot">依据：11 家 App（含自家）380+ 张截图 · 49 张门店实拍 · 2026-12-11 至 12-16 实测</div>
         <div class="slide-num">02 / 22</div>
       </section>
 
-      <!-- P3 · 5 DIFFERENCES (ONE AT A TIME, EXCLUSIVE SWITCH) -->
-      <section class="slide slide--dark" data-part="01 · 校准" data-title="线下和线上的 5 个差异" data-steps="5"
-        data-notes="（约1.5分钟）学之前先校准，线下和线上有五个差异，每按一次 → 讲一个。一是动线：超市可以让人绕场一圈才结账，线上一搜直达结果页，随时能走。二是画面：线下所有人看到同一座堆头，线上千人千面，商家想推的和算法推荐抢同一屏。三是视野：一排货架能同时看到几十个 SKU，手机一屏只放得下几张卡。四是频次：线下一趟逛完，靠活动日历把人叫回来；线上一天来好几次，入口拆成开屏、浮条和底纹词。五是试吃和主推：线下靠现场试吃和立体堆头，线上只能靠做菜视频、尝鲜装和端架插卡来替代。">
+      <!-- 03 · 5 个差异 -->
+      <section class="slide slide--dark" data-part="02 · 校准" data-title="线下和线上的 5 个差异" data-steps="5"
+        data-notes="（约1.5分钟）学之前先校准，线下和线上有五个差异，每按一次 → 讲一个。一是动线：超市可以让人绕场一圈才结账，线上一搜直达结果页，随时能走。二是画面：线下所有人看到同一座堆头，线上千人千面，商家想推的和算法推荐抢同一屏。三是视野：一排货架能同时看到几十个 SKU，手机一屏只放得下几张卡。四是频次：线下一趟逛完，靠活动日历把人叫回来；线上一天来好几次，入口拆成开屏、浮条和底纹词。五是试吃和主推：线下靠现场试吃和立体堆头，线上只能靠做菜视频、尝鲜装和端架插卡来替代。动线图只走一遍，点它可以重播。">
         <div class="slide-head" style="margin-bottom:14px;">
-          <div class="eyebrow">01 · Reframe</div>
+          <div class="eyebrow">02 · Reframe</div>
           <h2 class="h2">线下和线上的 <span class="brand">5 个差异</span></h2>
         </div>
         <div class="slide-body">
@@ -689,7 +809,7 @@
             <div class="p3-photos">
               <div class="p3-half">
                 <div class="photo"><img src="presentation-assets/opt/offline/IMG_2920.jpg" alt="Apio 入口动线"/><div class="photo-cap"><b>Apio 入口通道</b></div></div>
-                <div class="photo route">
+                <div class="photo route" title="点击重播动线">
                   <svg viewBox="0 0 290 380" role="img" aria-label="超市动线平面图：从入口经熟食面包、鲜鱼精肉、果蔬绕场一圈到收银台">
                     <rect x="8" y="8" width="274" height="308" rx="12" fill="#141416" stroke="#4A4A50" stroke-width="1.5"/>
                     <g fill="#2A2A2F">
@@ -785,9 +905,9 @@
           <!-- Panel 4 -->
           <div class="p3-panel" data-panel="4">
             <div class="p3-compare">
-              <div class="p3-box p3-box--on"><small>线下 · 试吃与立体堆头</small><b>现场试吃转化 + 堆头远超平铺货架</b></div>
+              <div class="p3-box"><small>线下 · 试吃与立体堆头</small><b>现场试吃转化 + 堆头远超平铺货架</b></div>
               <div style="text-align:center;color:#FF3B49;font-size:20px;">→</div>
-              <div class="p3-box"><small>线上 · 感官与视觉替代</small><b>做菜视频 / 尝鲜装 + 分类端架插卡</b></div>
+              <div class="p3-box p3-box--on"><small>线上 · 感官与视觉替代</small><b>做菜视频 / 尝鲜装 + 分类端架插卡</b></div>
             </div>
             <div class="p3-photos">
               <div class="p3-half">
@@ -804,13 +924,13 @@
         <div class="slide-num">03 / 22</div>
       </section>
 
-      <!-- P4 · NEW: MAGNET THEORY EXPLAINER -->
-      <section class="slide slide--light" data-part="02 · 科普" data-title="什么是日本零售「五磁石理论」？" data-steps="2"
-        data-notes="（约45秒）先花半分钟讲个日本零售的基本功：五磁石理论。意思是在卖场里放五个像磁铁一样的吸引点，让顾客走得更远、少留死角、多带几件。第一磁石在主通道两侧，放果蔬日配这类高频刚需；第二磁石在最深处，用应季和特色熟食把人往里引；第三磁石是货架端头和平台，短期陈列刺激冲动购买；第四磁石在副通道中段，用关联陈列和特卖激活冷区；第五磁石是收银排队区，放低单价小东西，再加购一次。按一次 →，看几家做得好的：永旺的主通道、开市客把烤鸡放最里面、唐吉诃德的堆头和手写 POP、Apio 在鲜肉旁摆料汁、宜家收银区的小件和食品。后面的胖东来、盒马、山姆是大家更熟的例子。">
+      <!-- 04 · 五磁石 -->
+      <section class="slide slide--light p4" data-part="02 · 科普" data-title="五磁石：5 个吸引点把人拉到深处" data-steps="7"
+        data-notes="（约1分钟）先讲一个日本零售的基本功：五磁石理论，在卖场里放五个像磁铁一样的吸引点，让顾客走得更远、少留死角、多带几件。按 → 依次点亮五个磁石：第一磁石在主通道两侧，放果蔬日配这类高频刚需；第二磁石在最深处，用应季和特色熟食把人往里引；第三磁石是货架端头和平台，短期陈列刺激冲动购买；第四磁石在副通道中段，用关联陈列和特卖激活冷区；第五磁石是收银排队区，放低单价小东西，再加购一次。第六下出品牌：永旺的主通道、开市客把烤鸡放最里面、唐吉诃德的堆头和手写 POP、Apio 在鲜肉旁摆料汁、宜家收银区的小件和食品，后面的胖东来、盒马、山姆是大家更熟的例子。点右侧列表可直接跳到某个磁石。">
         <div class="slide-head">
           <div class="eyebrow">02 · Retail Concept</div>
-          <h2 class="h2 anim">什么是日本零售「五磁石理论」</h2>
-          <p class="lead">用 5 个像磁铁一样的强吸引点，拉长动线、消除死角、提高连带。</p>
+          <h2 class="h2 anim">五磁石：用 5 个吸引点，把人拉到卖场深处</h2>
+          <p class="lead">日本零售的卖场基本功：拉长动线、消除死角、提高连带。</p>
         </div>
         <div class="slide-body" style="flex-direction:row;gap:36px;align-items:center;">
           <div style="flex:0 0 58%;">
@@ -818,15 +938,15 @@
               <!-- Outer store wall -->
               <rect x="24" y="24" width="632" height="342" rx="14" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.6"/>
               <!-- Back wall (Magnet 2) -->
-              <rect x="70" y="42" width="540" height="58" rx="8" fill="#FFF0F1"/>
+              <g class="mg" data-m="2"><rect x="70" y="42" width="540" height="58" rx="8" fill="#FFF0F1"/>
               <text x="340" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">② 第二磁石 · 纵深尽头（高鲜度/季节品，拉人走到底）</text>
-              <circle cx="96" cy="71" r="14" fill="#F70F20"/><text x="96" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">2</text>
+              <circle cx="96" cy="71" r="14" fill="#F70F20"/><text x="96" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">2</text></g>
 
               <!-- Right aisle (Magnet 1) -->
-              <rect x="546" y="122" width="90" height="176" rx="8" fill="#ECFDF3"/>
+              <g class="mg" data-m="1"><rect x="546" y="122" width="90" height="176" rx="8" fill="#ECFDF3"/>
               <text x="591" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#008A2F">① 主力</text>
               <text x="591" y="218" text-anchor="middle" font-size="11" fill="#008A2F">生鲜/日配</text>
-              <circle cx="591" cy="146" r="14" fill="#00B740"/><text x="591" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">1</text>
+              <circle cx="591" cy="146" r="14" fill="#00B740"/><text x="591" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">1</text></g>
 
               <!-- Central gondolas -->
               <rect x="160" y="148" width="96" height="118" rx="6" fill="#F5F5F7"/>
@@ -834,19 +954,19 @@
               <rect x="424" y="148" width="96" height="118" rx="6" fill="#F5F5F7"/>
 
               <!-- End caps (Magnet 3) -->
-              <rect x="160" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
+              <g class="mg" data-m="3"><rect x="160" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
               <rect x="292" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
               <rect x="424" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
-              <circle cx="340" cy="134" r="13" fill="#F70F20"/><text x="340" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">3</text>
+              <circle cx="340" cy="134" r="13" fill="#F70F20"/><text x="340" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">3</text></g>
 
               <!-- Sub aisle (Magnet 4) -->
-              <rect x="258" y="198" width="32" height="44" rx="4" fill="#FFE8A3"/>
-              <circle cx="274" cy="220" r="13" fill="#1D1D1F"/><text x="274" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">4</text>
+              <g class="mg" data-m="4"><rect x="258" y="198" width="32" height="44" rx="4" fill="#FFE8A3"/>
+              <circle cx="274" cy="220" r="13" fill="#1D1D1F"/><text x="274" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">4</text></g>
 
               <!-- Checkout (Magnet 5) -->
-              <rect x="70" y="294" width="330" height="50" rx="8" fill="#1D1D1F"/>
+              <g class="mg" data-m="5"><rect x="70" y="294" width="330" height="50" rx="8" fill="#1D1D1F"/>
               <text x="235" y="324" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">⑤ 第五磁石 · 收银台排队冲动区</text>
-              <circle cx="96" cy="319" r="14" fill="#F70F20"/><text x="96" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">5</text>
+              <circle cx="96" cy="319" r="14" fill="#F70F20"/><text x="96" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">5</text></g>
 
               <!-- Entrance -->
               <rect x="470" y="316" width="140" height="32" rx="16" fill="#00B740"/>
@@ -883,19 +1003,19 @@
         <div class="slide-num">04 / 22</div>
       </section>
 
-      <!-- P5 · FRAMEWORK (CLEANER, FEWER LINES) -->
+      <!-- 05 · 三层模型 -->
       <section class="slide slide--light" data-part="02 · 框架" data-title="三层模型 × 线上五磁石"
-        data-notes="（约45秒）把刚才的五磁石搬到手机上，分三层看。动线层，是楼层深度、Tab、搜索、购物车凑单和结算，决定用户走到哪。陈列层，是资源位、频道和活动页、买中即搭、插卡，决定路上被什么打断。信息层，是单价换算、榜单、科普和视频，决定敢不敢下单。另外还有线下做不到的几样：实时降价、倒计时和 AI 导购。后面的观察都按这个框架展开。">
+        data-notes="（约45秒）把刚才的五磁石搬到手机上，分三层看。动线层，是楼层深度、Tab、搜索、购物车凑单和结算，决定用户走到哪。陈列层，是资源位、频道和活动页、买中即搭、插卡，决定路上被什么打断。信息层，是单价换算、榜单、科普和视频，决定敢不敢下单。另外还有线下做不到的几样：实时降价、倒计时和 AI 导购。后面的观察都按这个框架展开。右侧每个区块上的小标签，对应左边这四层。虚线框的两块是线上新增的入口，线下五磁石里没有对应位置。">
         <div class="slide-head">
           <div class="eyebrow">02 · Framework</div>
           <h2 class="h2 anim">三层模型 × 线上五磁石</h2>
         </div>
         <div class="slide-body" style="flex-direction:row;gap:34px;align-items:center;">
-          <div style="flex:0 0 260px;display:flex;flex-direction:column;gap:22px;">
-            <div><div class="idx">动线</div><p class="col-p">楼层深度 · Tab · 搜索 · 购物车凑单/结算</p></div>
-            <div><div class="idx">陈列</div><p class="col-p">资源位 · 频道/活动页 · 买中即搭 · 插卡</p></div>
-            <div><div class="idx">信息</div><p class="col-p">单价换算 · 榜单 · 科普 · 视频</p></div>
-            <div><div class="idx">线上独有</div><p class="col-p">实时降价 · 倒计时 · AI 导购</p></div>
+          <div class="p5-layers">
+            <div class="p5-l"><i class="ltag ltag--a">动</i><div><div class="idx idx--a">动线</div><p class="col-p">楼层深度 · Tab · 搜索 · 购物车凑单/结算</p></div></div>
+            <div class="p5-l"><i class="ltag ltag--b">陈</i><div><div class="idx idx--b">陈列</div><p class="col-p">资源位 · 频道/活动页 · 买中即搭 · 插卡</p></div></div>
+            <div class="p5-l"><i class="ltag ltag--c">信</i><div><div class="idx idx--c">信息</div><p class="col-p">单价换算 · 榜单 · 科普 · 视频</p></div></div>
+            <div class="p5-l"><i class="ltag ltag--d">独</i><div><div class="idx idx--d">线上独有</div><p class="col-p">实时降价 · 倒计时 · AI 导购</p></div></div>
           </div>
           <div style="flex:1;min-width:0;">
             <svg viewBox="0 0 760 400" style="width:100%;height:auto;background:#FAFAFC;border-radius:14px;" role="img" aria-label="线上五磁石映射">
@@ -922,309 +1042,50 @@
               <circle cx="702" cy="306" r="13" fill="#F70F20"/><text x="702" y="311" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">5</text>
               <text x="390" y="308" font-size="13.5" font-weight="600" fill="#1D1D1F">收银台 · 购物车 &amp; 提单页</text>
               <text x="390" y="340" font-size="12" fill="#F70F20">凑单 · 换购 · 顺手买 · 会员立省</text>
+              <g aria-label="各区块用到的层"><rect x="240" y="99" width="18" height="18" rx="5" fill="#7C5CFF"/><text x="249" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">陈</text><rect x="218" y="165" width="18" height="18" rx="5" fill="#7C5CFF"/><text x="227" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">陈</text><rect x="240" y="165" width="18" height="18" rx="5" fill="#0E7C8B"/><text x="249" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">独</text><rect x="240" y="237" width="18" height="18" rx="5" fill="#7C5CFF"/><text x="249" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">陈</text><rect x="218" y="313" width="18" height="18" rx="5" fill="#2F6BFF"/><text x="227" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">动</text><rect x="240" y="313" width="18" height="18" rx="5" fill="#B45309"/><text x="249" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">信</text><rect x="656" y="84" width="18" height="18" rx="5" fill="#2F6BFF"/><text x="665" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">动</text><rect x="678" y="84" width="18" height="18" rx="5" fill="#7C5CFF"/><text x="687" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">陈</text><rect x="700" y="84" width="18" height="18" rx="5" fill="#B45309"/><text x="709" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">信</text><rect x="656" y="206" width="18" height="18" rx="5" fill="#7C5CFF"/><text x="665" y="219" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">陈</text><rect x="678" y="206" width="18" height="18" rx="5" fill="#B45309"/><text x="687" y="219" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">信</text><rect x="700" y="206" width="18" height="18" rx="5" fill="#0E7C8B"/><text x="709" y="219" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">独</text><rect x="678" y="338" width="18" height="18" rx="5" fill="#2F6BFF"/><text x="687" y="351" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">动</text><rect x="700" y="338" width="18" height="18" rx="5" fill="#0E7C8B"/><text x="709" y="351" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">独</text><rect x="642" y="42" width="76" height="22" rx="11" fill="none" stroke="#1D1D1F" stroke-width="1.2" stroke-dasharray="4 3"/><text x="680" y="57" text-anchor="middle" font-size="11" font-weight="600" fill="#1D1D1F">线上新增</text><rect x="642" y="164" width="76" height="22" rx="11" fill="none" stroke="#1D1D1F" stroke-width="1.2" stroke-dasharray="4 3"/><text x="680" y="179" text-anchor="middle" font-size="11" font-weight="600" fill="#1D1D1F">线上新增</text></g>
             </svg>
           </div>
         </div>
         <div class="slide-num">05 / 22</div>
       </section>
 
-      <!-- P6 · TASKS / 11 APP ICONS / SCREENSHOT WALL (FEEDBACK 5) -->
-      <section class="slide slide--light" data-part="02 · 样本与资产" data-title="任务 · 11 家竞品 · 实测截图墙"
-        data-notes="（约40秒）这页交代一下样本。我们设了三个任务：买一盒鸡蛋，看明确搜索；准备今晚两个人的晚饭，看场景凑单；首页闲逛五屏以上，看发现和插卡。一共看了 11 个 App，包含自家 App：6 家直接对标，3 家货架标杆，2 家跨界参照。累计 380 多张 App 截图和 49 张门店实拍，2026 年 12 月 11 日至 16 日实测。">
-        <div class="slide-head" style="margin-bottom:14px;">
-          <div class="eyebrow">02 · Research Corpus</div>
-          <h2 class="h2-sm">任务 · 11 家竞品 · 380+ 张实测截图</h2>
-        </div>
-        <div class="slide-body" style="gap:16px;">
-          <!-- Block 1: Tasks -->
-          <div class="grid g-3" style="flex:0 0 auto;background:var(--surface);padding:12px 18px;border-radius:12px;">
-            <div><span class="idx">任务 A</span> &nbsp;<strong style="font-size:13.5px;">买一盒鸡蛋</strong><span style="color:var(--sub);font-size:12px;"> · 明确搜索</span></div>
-            <div><span class="idx">任务 B</span> &nbsp;<strong style="font-size:13.5px;">今晚两人晚饭</strong><span style="color:var(--sub);font-size:12px;"> · 场景凑单</span></div>
-            <div><span class="idx">任务 C</span> &nbsp;<strong style="font-size:13.5px;">闲逛首页 5 屏+</strong><span style="color:var(--sub);font-size:12px;"> · 发现与插卡</span></div>
-          </div>
-          <!-- Block 2: 11 Real App Icons -->
-          <div style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:4px 6px;">
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/dingdong.jpg" alt="叮咚买菜"/><div style="font-size:10.5px;margin-top:5px;font-weight:600;color:var(--dd-green);">叮咚买菜</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/hema.jpg" alt="盒马"/><div style="font-size:10.5px;margin-top:5px;">盒马</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象超市"/><div style="font-size:10.5px;margin-top:5px;">小象超市</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/pupu.jpg" alt="朴朴超市"/><div style="font-size:10.5px;margin-top:5px;">朴朴超市</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/sam.jpg" alt="山姆"/><div style="font-size:10.5px;margin-top:5px;">山姆</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/qixian.jpg" alt="七鲜"/><div style="font-size:10.5px;margin-top:5px;">七鲜</div></div>
-            <div style="width:1px;height:40px;background:var(--line);"></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/pdd.jpg" alt="拼多多"/><div style="font-size:10.5px;margin-top:5px;">拼多多</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/jd.jpg" alt="京东"/><div style="font-size:10.5px;margin-top:5px;">京东超市</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/tmall.jpg" alt="天猫"/><div style="font-size:10.5px;margin-top:5px;">天猫超市</div></div>
-            <div style="width:1px;height:40px;background:var(--line);"></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/ikea.jpg" alt="宜家"/><div style="font-size:10.5px;margin-top:5px;">宜家</div></div>
-            <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/douyin.jpg" alt="抖音商城"/><div style="font-size:10.5px;margin-top:5px;">抖音商城</div></div>
-          </div>
-          <!-- Block 3: Rich Screenshot Wall -->
-          <div class="wall-grid">
-            <div class="wall-shot"><img src="presentation-assets/dd-home.jpg" alt="叮咚首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/hema-home-new.jpg" alt="盒马首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/xiaoxiang-home.jpg" alt="小象首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/pupu-home.jpg" alt="朴朴首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/sam-discovery.jpg" alt="山姆发现"/></div>
-            <div class="wall-shot"><img src="presentation-assets/qixian-home-new.jpg" alt="七鲜首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/opt/app/pinduoduo__1-3-home.jpg" alt="拼多多首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/opt/app/tianmaochaoshi__1-3-market-home.jpg" alt="猫超首页"/></div>
-            <div class="wall-shot"><img src="presentation-assets/dd-egg-cards.jpg" alt="叮咚商卡"/></div>
-            <div class="wall-shot"><img src="presentation-assets/hema-egg-results.jpg" alt="盒马商卡"/></div>
-            <div class="wall-shot"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/></div>
-            <div class="wall-shot"><img src="presentation-assets/dd-cart.jpg" alt="叮咚购物车"/></div>
-            <div class="wall-shot"><img src="presentation-assets/hema-addon.jpg" alt="盒马凑单"/></div>
-            <div class="wall-shot"><img src="presentation-assets/opt/app/jd__5-2-fill-order-scroll1.jpg" alt="京东凑单"/></div>
-            <div class="wall-shot"><img src="presentation-assets/opt/app/yijia__2-1-ranking-channel-scroll1.jpg" alt="宜家榜单"/></div>
-            <div class="wall-shot"><img src="presentation-assets/opt/app/douyin__4-1-live-product-sheet-after.jpg" alt="抖音直播卡"/></div>
-          </div>
-        </div>
-        <div class="slide-num">06 / 22</div>
-      </section>
-
-      <!-- P7 · OFFLINE 5 MOVES (ADDED IMG_2949 + IMG_2950 + CLEARANCE INSIGHT) -->
-      <section class="slide slide--dark" data-part="03 · 线下观察" data-title="线下让人想买的 5 个动作"
-        data-notes="（约1.5分钟）线下让人想买，靠五个动作。第一，入口定调，用现烤香味和节日陈列告诉你今天逛什么。第二，现场试吃，把尝试的门槛降到零。第三，堆头突出主推，打破平铺货架。第四，理由型 POP，用口感对比、部位图和手绘说清为什么买它。第五，出清及时而且频次高，晚间黄标让人觉得捡到便宜，当场就拿。按 → 逐张翻实拍，赶时间按 Shift 加 → 直接换页。">
+      <!-- 06 · 线下 5 个动作 -->
+      <section class="slide slide--dark p7" data-part="03 · 线下观察" data-title="线下让人想买的 5 个动作"
+        data-notes="（约1.5分钟）线下让人想买，靠五个动作。第一，入口定调，用现烤香味和节日陈列告诉你今天逛什么。第二，现场试吃，把尝试的门槛降到零。第三，堆头突出主推，打破平铺货架。第四，理由型 POP，用口感对比、部位图和手绘说清为什么买它。第五，出清及时而且频次高，晚间黄标让人觉得捡到便宜，当场就拿。按 → 逐张翻实拍，赶时间按 Shift 加 → 直接换页。点圆点切图，点照片放大。">
         <div class="slide-head">
           <div class="eyebrow">03 · Offline Moves</div>
           <h2 class="h2 anim">线下让人想买的 <span class="brand">5 个动作</span></h2>
-          <p class="lead">点击圆点切图，点击照片放大。</p>
         </div>
         <div class="slide-body">
           <div class="grid g-5" style="flex:1;gap:14px;">
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="p7-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2922.jpg","cap":"Donq 现烤工坊"},{"src":"presentation-assets/opt/offline/IMG_2920.jpg","cap":"Apio 入口立牌"},{"src":"presentation-assets/opt/offline/IMG_2953.jpg","cap":"圣诞入口阵列"}]'></div>
               <div><div class="idx">01</div><b style="font-size:14.5px;">入口定调</b><p class="col-p" style="font-size:12px;">现烤与季节阵列</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="p7-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2935.jpg","cap":"伊藤香肠现煎试吃"},{"src":"presentation-assets/opt/offline/IMG_2927.jpg","cap":"锅物节试吃摊"},{"src":"presentation-assets/opt/offline/IMG_2926.jpg","cap":"火腿奶酪试吃"}]'></div>
               <div><div class="idx">02</div><b style="font-size:14.5px;">现场试吃</b><p class="col-p" style="font-size:12px;">降低尝试门槛</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="p7-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2936.jpg","cap":"HARIBO 异形端架"},{"src":"presentation-assets/opt/offline/IMG_2932.jpg","cap":"Apio 黑金背板"},{"src":"presentation-assets/opt/offline/IMG_2934.jpg","cap":"保暖保湿堆头"}]'></div>
               <div><div class="idx">03</div><b style="font-size:14.5px;">堆头突出主推</b><p class="col-p" style="font-size:12px;">打破平铺货架</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="p7-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2945.jpg","cap":"4种红薯口感对比"},{"src":"presentation-assets/opt/offline/IMG_2940.jpg","cap":"手绘猪排 POP"},{"src":"presentation-assets/opt/offline/IMG_2928.jpg","cap":"家佳康部位背板"}]'></div>
               <div><div class="idx">04</div><b style="font-size:14.5px;">理由型 POP</b><p class="col-p" style="font-size:12px;">对比、部位、手绘感</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="p7-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2950.jpg","cap":"晚间黄标 19→11.4"},{"src":"presentation-assets/opt/offline/IMG_2949.jpg","cap":"店员及时整理出清"},{"src":"presentation-assets/opt/offline/IMG_2939.jpg","cap":"卤制品当日出清"},{"src":"presentation-assets/opt/offline/IMG_2929.jpg","cap":"临保特卖专架"},{"src":"presentation-assets/hema-home-new.jpg","cap":"盒马晚间清仓 5 折"}]'></div>
               <div><div class="idx">05</div><b style="font-size:14.5px;">高频及时出清</b><p class="col-p" style="font-size:12px;">“捡便宜”驱动下单</p></div>
             </div>
           </div>
         </div>
-        <div class="slide-num">07 / 22</div>
+        <div class="slide-num">06 / 22</div>
       </section>
 
-      <!-- P8 · CROSS MERCHANDISING -->
-      <section class="slide slide--light" data-part="03 · 买中即搭" data-title="买中即搭，别等加购后"
-        data-notes="（约1.5分钟）Apio 多张图展示了“买中即搭”：鲜肉旁料汁与分量表、熟食旁湿纸巾、土鸡旁底料红枣、便当旁速冲汤小食、水饺旁蘸汁蒸布、荞麦面旁面露。叮咚鲜鸡蛋详情已有「搭配购买」Tab，可进一步前置到价格附近。">
-        <div class="slide-head">
-          <div class="eyebrow">03 · Cross-Merchandising</div>
-          <h2 class="h2 anim">买中即搭，别等加购后</h2>
-        </div>
-        <div class="slide-body" style="flex-direction:row;gap:28px;">
-          <div style="flex:0 0 60%;min-width:0;min-height:0;">
-            <div class="gallery" data-gallery>
-              <div class="gallery-stage">
-                <button type="button" class="gal-nav gal-nav--prev" aria-label="上一张">‹</button>
-                <button type="button" class="gal-nav gal-nav--next" aria-label="下一张">›</button>
-                <span class="gal-count">1 / 6</span>
-                <div class="photo is-on"><img src="presentation-assets/opt/offline/IMG_2931.jpg" alt="鲜肉与料汁"/><div class="photo-cap"><b>鲜肉 × 料汁 + 1 人份克重表</b>寿喜烧/涮锅 100–150g · 牛排 120–180g</div></div>
-                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2938.jpg" alt="熟食与湿纸巾"/><div class="photo-cap"><b>熟食海鲜 × 湿纸巾 / 除菌巾</b>跨品类解决擦手需求</div></div>
-                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2930.jpg" alt="土鸡与底料"/><div class="photo-cap"><b>土鸡 × 火锅底料 / 红枣</b>炖汤与煮锅一站配齐</div></div>
-                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2940.jpg" alt="便当与速冲汤"/><div class="photo-cap"><b>便当 × 速冲汤 / 小食</b>补齐单份简餐丰盛度</div></div>
-                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2925.jpg" alt="水饺与蘸汁"/><div class="photo-cap"><b>水饺 × 饺子蘸汁 / 蒸布</b>主食上方直接放配角</div></div>
-                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2943.jpg" alt="荞麦面与面露"/><div class="photo-cap"><b>荞麦面 × 面露蘸汁</b>前低后高阶梯堆头</div></div>
-              </div>
-              <div class="gal-tabs" role="tablist">
-                <button type="button" class="g-tab" aria-selected="true">鲜肉×料汁</button>
-                <button type="button" class="g-tab" aria-selected="false">熟食×湿巾</button>
-                <button type="button" class="g-tab" aria-selected="false">土鸡×底料</button>
-                <button type="button" class="g-tab" aria-selected="false">便当×速冲汤</button>
-                <button type="button" class="g-tab" aria-selected="false">水饺×蘸汁</button>
-                <button type="button" class="g-tab" aria-selected="false">面×面露</button>
-              </div>
-            </div>
-          </div>
-          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;">
-            <div class="rule rule--g">
-              <div class="idx idx--g">线上前移 3 处</div>
-              <ul class="list list--g">
-                <li><strong>详情价格下「顺手配」：</strong>1–2 个低价配角</li>
-                <li><strong>规格浮层附分量建议：</strong>如牛肉片给人数克重</li>
-                <li><strong>商卡轻角标：</strong>「配蘸料」原地加购</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="slide-num">08 / 22</div>
-      </section>
-
-            <!-- P9 · CATEGORY L-LAYOUT ENDCAP -->
-      <section class="slide slide--dark" data-part="03 · 分类端架" data-title="L 型分类页如何做“不错过”端架" data-steps="2"
-        data-notes="（约1分钟）即时电商的分类页基本都是 L 型，效率高，但容易从头滑到尾、什么都没记住。左边是端架原型，在顶部放一个主推端架，列表中间插一张卡。落地就四条：一级类目顶部放端架；左侧竖栏加轻角标；右侧第 4 到 6 位插卡，每 12 个商品最多一张；往下浏览时顶架自动收起，不影响找货。再按一次 →，看天猫超市臻选的实际做法。">
-        <div class="slide-head">
-          <div class="eyebrow">03 · L-Layout Category End Caps</div>
-          <h2 class="h2 anim">L 型分类页如何做<span class="brand">“不错过”端架</span></h2>
-        </div>
-        <div class="slide-body">
-          <div class="p9-wrap" id="p9Wrap">
-            <!-- Left: L-type Prototype -->
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
-              <div class="l-phone">
-                <div class="lp-top">
-                  <div class="lp-cat is-on">零食</div><div class="lp-cat">乳品</div><div class="lp-cat">水果</div><div class="lp-cat">熟食</div>
-                </div>
-                <div class="lp-endcap"><strong>① 顶栏主推端架</strong><br/>新品脆片 + 必买横滑</div>
-                <div class="lp-main">
-                  <div class="lp-side">
-                    <div class="lp-sub is-on">精选</div>
-                    <div class="lp-sub">薯片</div>
-                    <div class="lp-sub">坚果</div>
-                    <div class="lp-sub">上新●</div>
-                    <div class="lp-sub">榜单</div>
-                  </div>
-                  <div class="lp-list">
-                    <div class="lp-item">SKU 1 · 经典原味</div>
-                    <div class="lp-item">SKU 2 · 低脂海苔</div>
-                    <div class="lp-insert"><strong>② 列表插卡</strong><br/>追剧热销 TOP5</div>
-                    <div class="lp-item">SKU 3 · 黑松露饼干</div>
-                  </div>
-                </div>
-              </div>
-              <div style="text-align:center;font-size:11.5px;color:#FF8C94;">L 型端架原型</div>
-            </div>
-            <!-- Right/Center: Rules + compact real L-type switcher -->
-            <div style="display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;">
-              <div class="rule rule--g">
-                <div class="idx idx--g">L 型落地 4 条</div>
-                <ul class="list list--g" style="font-size:14.5px;gap:11px;">
-                  <li><strong>一级类目顶置端架：</strong>单头图 + 3 列必买横滑</li>
-                  <li><strong>左侧竖栏加轻角标：</strong>「上新 / 必买 / 榜单」</li>
-                  <li><strong>右流第 4–6 位插卡：</strong>每 12 SKU ≤ 1 张</li>
-                  <li><strong>可折叠保留效率：</strong>下拉浏览后自动收起顶架</li>
-                </ul>
-              </div>
-              <div style="display:flex;align-items:center;gap:12px;">
-                <img class="app-icon app-icon--sm" src="presentation-assets/icons/dingdong.jpg" alt="叮咚"/>
-                <img class="app-icon app-icon--sm" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象"/>
-                <img class="app-icon app-icon--sm" src="presentation-assets/icons/pupu.jpg" alt="朴朴"/>
-                <span style="font-size:12px;color:var(--dark-2);">即时电商当前均为 L 型（点 → 滑出猫超端架参考）</span>
-              </div>
-            </div>
-            <!-- Animated reveal: Tmall Select screenshot -->
-            <div class="p9-tmall">
-              <div class="phone-frame"><img src="presentation-assets/tmall-select-endcap.jpg" alt="天猫超市臻选 L 型端架"/></div>
-              <div style="text-align:center;font-size:11.5px;color:var(--dark-2);">参考：天猫超市臻选</div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-num">09 / 22</div>
-      </section>
-
-            <!-- P10 · ACTIVITY CALENDAR -->
-      <section class="slide slide--light" data-part="03 · 活动日历" data-title="活动日历：给回访一个固定理由"
-        data-notes="（约1分钟）活动日历的作用，是给用户一个固定的回来理由。左边是 Apio 的 12 月日历，周几买什么一目了然，积分清零那种强催我们不学。中间是线上已有的做法：朴朴的超级星期三、自家 App的超级周末和绿卡、盒马的 X 会员、小象的会员专区。右边两张是往期参考图，不是这次实测的：天猫超市按日排期并带签到，京东白条市集做全年预告、支持订阅。我们可以从三件事做起：本周鲜食日历卡片、开售前预约提醒、应季上新提醒。目标是让用户记住周几打开最值。">
-        <div class="slide-head">
-          <div class="eyebrow">03 · Retention Calendar</div>
-          <h2 class="h2 anim">活动日历：给回访一个固定理由</h2>
-        </div>
-        <div class="slide-body" style="flex-direction:row;gap:26px;align-items:stretch;">
-          <div style="flex:0 0 24%;min-height:0;">
-            <div class="photo"><img src="presentation-assets/opt/offline/IMG_2937.jpg" alt="Apio 12月活动日历"/><div class="photo-cap"><b>Apio 12 月活动日历</b>周一蔬果 · 周三水产 · 周四熟食 · 周五精肉 · 13号会员日</div></div>
-          </div>
-          <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;">
-            <div class="cal-grid">
-              <div class="cal-card">
-                <div class="cal-shot"><img src="presentation-assets/opt/app/补拍__pupu-补拍__1-4-home-scroll2.jpg" alt="朴朴超级星期三"/></div>
-                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/pupu.jpg" alt="朴朴"/><strong style="font-size:13px;">超级星期三</strong></div><p class="col-p" style="font-size:11.5px;">固定周中爆款节点，打破周三流量低谷</p></div>
-              </div>
-              <div class="cal-card">
-                <div class="cal-shot"><img src="presentation-assets/dd-home.jpg" alt="叮咚超级周末与会员"/></div>
-                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/dingdong.jpg" alt="叮咚"/><strong style="font-size:13px;">超级周末 / 绿卡</strong></div><p class="col-p" style="font-size:11.5px;">周末囤货 + 核心水产日形成复购节奏</p></div>
-              </div>
-              <div class="cal-card">
-                <div class="cal-shot"><img src="presentation-assets/hema-member-bar.jpg" alt="盒马 X 会员"/></div>
-                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/hema.jpg" alt="盒马"/><strong style="font-size:13px;">X 会员常驻日历</strong></div><p class="col-p" style="font-size:11.5px;">底部常驻好礼引导，周期专属折扣</p></div>
-              </div>
-              <div class="cal-card">
-                <div class="cal-shot"><img src="presentation-assets/opt/app/补拍__xiaoxiang-补拍__1-4-home-scroll2.jpg" alt="小象会员专区"/></div>
-                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象"/><strong style="font-size:13px;">会员专区 / 续费礼</strong></div><p class="col-p" style="font-size:11.5px;">信息流 Tab 设独立会员专区入口</p></div>
-              </div>
-            </div>
-            <div class="rule rule--g" style="flex:0 0 auto;flex-direction:row;align-items:center;gap:18px;padding-top:10px;">
-              <div class="idx idx--g" style="white-space:nowrap;">线上 3 形态</div>
-              <div style="font-size:13px;color:var(--sub);"><strong>本周鲜食日历卡片</strong> · <strong>开售前一键预约 Push</strong> · <strong>应季节点上新提醒</strong></div>
-            </div>
-          </div>
-          <figure class="cal-ref" style="flex:0 0 164px;margin:0;">
-            <div class="cal-shot" style="aspect-ratio:658/1952;"><img src="presentation-assets/ref-tmall-calendar.jpg" alt="天猫超市日历：签到与按日排期"/></div>
-            <figcaption>参考 · 天猫超市日历</figcaption>
-          </figure>
-          <figure class="cal-ref" style="flex:0 0 220px;margin:0;">
-            <div class="cal-shot" style="aspect-ratio:658/1464;"><img src="presentation-assets/ref-jd-calendar.jpg" alt="京东金融白条市集活动日历：全年预告与订阅"/></div>
-            <figcaption>参考 · 京东白条市集日历</figcaption>
-          </figure>
-        </div>
-        <div class="slide-num">10 / 22</div>
-      </section>
-
-      <!-- P11 · HEMA CURATED DISPLAYS -->
-      <section class="slide slide--dark" data-part="03 · 盒马策展" data-title="低密度高视觉，只用在 4 个溢价位"
-        data-notes="（约1.5分钟）盒马不是整店低密度，而是「上层低密度策展讲价值 + 下层高密度高效卖货」。例如红酒与咖啡共用模板，酱油用 3 招挑选标准，胚芽米标 90% 留胚率，吐司用真实试管证明种籽添加量。线上同样不能全场低密度，否则会伤害刚需找货效率。">
-        <div class="slide-head">
-          <div class="eyebrow">03 · Hema Store Study</div>
-          <h2 class="h2 anim">低密度高视觉，只用在 <span class="brand">4 个溢价位</span></h2>
-        </div>
-        <div class="slide-body" style="flex-direction:row;gap:28px;">
-          <div style="flex:0 0 58%;min-width:0;min-height:0;">
-            <div class="gallery" data-gallery>
-              <div class="gallery-stage">
-                <button type="button" class="gal-nav gal-nav--prev" aria-label="上一张">‹</button>
-                <button type="button" class="gal-nav gal-nav--next" aria-label="下一张">›</button>
-                <span class="gal-count">1 / 7</span>
-                <div class="photo is-on"><img src="presentation-assets/opt/hema/584a744a57676ef6171775973d3f0f.jpg" alt="盒马红酒风土端架"/><div class="photo-cap"><b>红酒 · 风土端架</b>上层策展 + 下层高密度</div></div>
-                <div class="photo"><img src="presentation-assets/opt/hema/9efe816330f2b7ea0998adacf81e31.jpg" alt="盒马咖啡闻香"/><div class="photo-cap"><b>咖啡 · 烘焙曲线与闻香</b>可复制的品类策展模板</div></div>
-                <div class="photo"><img src="presentation-assets/opt/hema/190a795915eada7c0973666ac84d34.jpg" alt="盒马酱油3招"/><div class="photo-cap"><b>酱油 · 3 招挑选标准</b>配料表 / 等级 / 钠含量</div></div>
-                <div class="photo"><img src="presentation-assets/opt/hema/8ddad15d537a626953abb5d3199e57.jpg" alt="盒马胚芽米"/><div class="photo-cap"><b>胚芽米 · 90% 留胚率</b>量化指标解释溢价</div></div>
-                <div class="photo"><img src="presentation-assets/opt/hema/f242e84b51abadf3a5299c91e87f2d.jpg" alt="盒马吐司试管"/><div class="photo-cap"><b>十重种籽吐司 · 试管</b>≥15% 添加量肉眼可见</div></div>
-                <div class="photo"><img src="presentation-assets/opt/hema/cac1804ffc5229ca53378734c62967.jpg" alt="盒马健康生活"/><div class="photo-cap"><b>健康生活 · 情绪分区</b>按需求而非品类命名</div></div>
-                <div class="photo"><img src="presentation-assets/opt/hema/87f33071b056e92b4dbc77cb0204bc.jpg" alt="盒马奶酪"/><div class="photo-cap"><b>奶酪 · 杂志感留白</b>拉升品质溢价心智</div></div>
-              </div>
-              <div class="gal-tabs" role="tablist">
-                <button type="button" class="g-tab" aria-selected="true">红酒</button>
-                <button type="button" class="g-tab" aria-selected="false">咖啡</button>
-                <button type="button" class="g-tab" aria-selected="false">酱油3招</button>
-                <button type="button" class="g-tab" aria-selected="false">胚芽米</button>
-                <button type="button" class="g-tab" aria-selected="false">吐司试管</button>
-                <button type="button" class="g-tab" aria-selected="false">健康分区</button>
-                <button type="button" class="g-tab" aria-selected="false">奶酪</button>
-              </div>
-            </div>
-          </div>
-          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;">
-            <div class="rule rule--g">
-              <div class="idx idx--g">4 个溢价位</div>
-              <ul class="list list--g">
-                <li><strong>自有品牌 / 新品专区</strong></li>
-                <li><strong>品类科普卡</strong>（「3 招挑酱油」）</li>
-                <li><strong>情绪需求频道</strong>（轻食 / 熬夜恢复）</li>
-                <li><strong>酒类饮品</strong></li>
-              </ul>
-            </div>
-            <div class="rule rule--r">
-              <div class="idx">2 个效率位</div>
-              <p class="col-p"><strong>首页主推荐流、刚需搜索列表</strong>不要降密度。</p>
-            </div>
-          </div>
-        </div>
-        <div class="slide-num">11 / 22</div>
-      </section>
-
-            <!-- P12 · MAPPING OVERVIEW -->
+      <!-- 07 · 映射（旅程目录） -->
       <section class="slide slide--light" data-part="03 · 映射" data-title="同一个问题，线上长出新形态" data-steps="4"
-        data-notes="（约1分钟）把前面线下看到的动作翻译到线上，按进店、逛、看商品、结算四步讲，每按一次 → 展开一行。进店：线下靠入口陈列定调，线上对应开屏、Banner、底纹词和活动日历。逛：线下靠端架和堆头打断顾客，线上对应金刚区、分类顶架、插卡和专题。看商品：线下靠 POP 和试吃帮人做决定，线上用商卡、科普、做菜视频和买中即搭来补。结算：线下是排队时顺手再带一件，线上对应凑单门槛、换购、顺手买和立省。收尾一句：问题没变，只是换了载体。">
+        data-notes="（约1分钟）把前面线下看到的动作翻译到线上，按进店、逛、看商品、结算四步讲，每按一次 → 展开一行。进店：线下靠入口陈列定调，线上对应开屏、Banner、底纹词和活动日历。逛：线下靠端架和堆头打断顾客，线上对应金刚区、分类顶架、插卡和专题。看商品：线下靠 POP 和试吃帮人做决定，线上用商卡、科普、做菜视频和买中即搭来补。结算：线下是排队时顺手再带一件，线上对应凑单门槛、换购、顺手买和立省。收尾一句：问题没变，只是换了载体。接下来就按进店、逛、看商品、结算这四步往下看。">
         <div class="slide-head" style="margin-bottom:12px;">
           <div class="eyebrow">03 · Translation Map</div>
           <h2 class="h2-sm">同一个问题，线上长出新形态</h2>
@@ -1299,12 +1160,64 @@
             </div>
           </div>
         </div>
-        <div class="slide-num">12 / 22</div>
+        <div class="slide-num">07 / 22</div>
       </section>
 
-            <!-- P13 · HOME SCREENS (FRAME 1 → 2 → 3 STORYBOARD) -->
-      <section class="slide slide--light" data-part="04 · 进店" data-title="首屏留给促销，还是氛围？" data-steps="3"
-        data-notes="（约1分钟）首屏到底给促销还是给氛围，市场上分三档，分三步看。第一档是拼多多和天猫超市，促销约占八成。按一次 →，第二档是自家 App和盒马，五成半左右。再按一次，第三档是七鲜和宜家，只有四分之一左右。没有绝对对错，关键是想清楚首屏这一眼要让用户记住价格，还是记住场景。鼠标悬停可以放大对比。">
+      <!-- 08 · 进店 · 活动日历 -->
+      <section class="slide slide--light p10" data-part="04 · 进店" data-stage="进店" data-steps="2" data-title="活动日历：给回访一个固定理由"
+        data-notes="（约1分钟）活动日历的作用，是给用户一个固定的回来理由。左边是 Apio 的 12 月日历，周几买什么一目了然，积分清零那种强催我们不学。中间是线上已有的做法：朴朴的超级星期三、自家 App的超级周末和绿卡、盒马的 X 会员、小象的会员专区。右边两张是往期参考图，不是这次实测的：天猫超市按日排期并带签到，京东白条市集做全年预告、支持订阅。我们可以从三件事做起：本周鲜食日历卡片、开售前预约提醒、应季上新提醒。目标是让用户记住周几打开最值。按一次 → 出这三件事，它们放在 P1 试点里。">
+        <div class="slide-head">
+          <div class="eyebrow">04 · Retention Calendar</div>
+          <h2 class="h2 anim">活动日历：给回访一个固定理由</h2>
+        </div>
+        <div class="slide-body" style="flex-direction:row;gap:26px;align-items:stretch;">
+          <div class="p10-now" style="flex:0 0 24%;min-height:0;">
+            <div class="photo"><img src="presentation-assets/opt/offline/IMG_2937.jpg" alt="Apio 12月活动日历"/><div class="photo-cap"><b>Apio 12 月活动日历</b>周一蔬果 · 周三水产 · 周四熟食 · 周五精肉 · 13号会员日</div></div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;">
+            <div class="cal-grid p10-now">
+              <div class="cal-card">
+                <div class="cal-shot"><img src="presentation-assets/opt/app/补拍__pupu-补拍__1-4-home-scroll2.jpg" alt="朴朴超级星期三"/></div>
+                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/pupu.jpg" alt="朴朴"/><strong style="font-size:13px;">超级星期三</strong></div><p class="col-p" style="font-size:11.5px;">固定周中爆款节点，打破周三流量低谷</p></div>
+              </div>
+              <div class="cal-card">
+                <div class="cal-shot"><img src="presentation-assets/dd-home.jpg" alt="叮咚超级周末与会员"/></div>
+                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/dingdong.jpg" alt="叮咚"/><strong style="font-size:13px;">超级周末 / 绿卡</strong></div><p class="col-p" style="font-size:11.5px;">周末囤货 + 核心水产日形成复购节奏</p></div>
+              </div>
+              <div class="cal-card">
+                <div class="cal-shot"><img src="presentation-assets/hema-member-bar.jpg" alt="盒马 X 会员"/></div>
+                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/hema.jpg" alt="盒马"/><strong style="font-size:13px;">X 会员常驻日历</strong></div><p class="col-p" style="font-size:11.5px;">底部常驻好礼引导，周期专属折扣</p></div>
+              </div>
+              <div class="cal-card">
+                <div class="cal-shot"><img src="presentation-assets/opt/app/补拍__xiaoxiang-补拍__1-4-home-scroll2.jpg" alt="小象会员专区"/></div>
+                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象"/><strong style="font-size:13px;">会员专区 / 续费礼</strong></div><p class="col-p" style="font-size:11.5px;">信息流 Tab 设独立会员专区入口</p></div>
+              </div>
+            </div>
+            <div class="p10-reco">
+              <div class="idx idx--g">建议 · 线上 3 形态（P1 试点）</div>
+              <ol>
+                <li>本周鲜食日历卡片</li>
+                <li>开售前一键预约 Push</li>
+                <li>应季节点上新提醒</li>
+              </ol>
+            </div>
+          </div>
+          <figure class="cal-ref" style="flex:0 0 164px;margin:0;">
+            <div class="cal-shot" style="aspect-ratio:658/1952;"><img src="presentation-assets/ref-tmall-calendar.jpg" alt="天猫超市日历：签到与按日排期"/></div>
+            <figcaption>参考 · 天猫超市日历</figcaption>
+          </figure>
+          <figure class="cal-ref" style="flex:0 0 220px;margin:0;">
+            <div class="cal-shot" style="aspect-ratio:658/1464;"><img src="presentation-assets/ref-jd-calendar.jpg" alt="京东金融白条市集活动日历：全年预告与订阅"/></div>
+            <figcaption>参考 · 京东白条市集日历</figcaption>
+          </figure>
+        </div>
+        <div class="journey" aria-label="当前阶段：进店"><b>04</b><span class="is-cur">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">08 / 22</div>
+      </section>
+
+      <!-- 09 · 进店 · 首屏 -->
+      <section class="slide slide--light p13" data-part="04 · 进店" data-stage="进店" data-title="首屏留给促销，还是氛围？" data-steps="4"
+        data-notes="（约1分钟）首屏到底给促销还是给氛围，市场上分三档，分三步看。第一档是拼多多和天猫超市，促销约占八成。按一次 →，第二档是自家 App和盒马，五成半左右。再按一次，第三档是七鲜和宜家，只有四分之一左右。没有绝对对错，关键是想清楚首屏这一眼要让用户记住价格，还是记住场景。自家约 55%，居中。再按一次 →，六台手机并排对比。">
         <div class="slide-head">
           <div class="eyebrow">04 · Home Screen</div>
           <h2 class="h2 anim">首屏留给促销，还是氛围？</h2>
@@ -1317,18 +1230,18 @@
                 <div class="p13-ph p13-ph--b"><img src="presentation-assets/opt/app/tianmaochaoshi__1-3-market-home.jpg" alt="天猫超市首页"/></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>拼多多 / 天猫超市</strong><span class="brand">~80%</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>拼多多 / 天猫超市</strong><span class="p13-v">首屏促销占比 <b>~80%</b></span></div>
                 <div class="meter"><i style="width:80%"></i></div>
               </div>
             </div>
-            <div class="p13-grp" data-g="1">
+            <div class="p13-grp p13-own" data-g="1">
               <div class="p13-pair">
                 <div class="p13-ph p13-ph--a"><img src="presentation-assets/dd-home.jpg" alt="叮咚首页"/></div>
                 <div class="p13-ph p13-ph--b"><img src="presentation-assets/hema-home-new.jpg" alt="盒马最新首页"/></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>叮咚 / 盒马</strong><span class="green">~55%</span></div>
-                <div class="meter"><i style="width:55%;background:var(--dd-green)"></i></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>叮咚<span class="own">自家</span> / 盒马</strong><span class="p13-v">首屏促销占比 <b>~55%</b></span></div>
+                <div class="meter"><i style="width:55%"></i></div>
               </div>
             </div>
             <div class="p13-grp" data-g="2">
@@ -1337,21 +1250,139 @@
                 <div class="p13-ph p13-ph--b"><img src="presentation-assets/opt/app/yijia__1-3-home.jpg" alt="宜家首页"/></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>七鲜 / 宜家</strong><span style="color:var(--sub)">~25%</span></div>
-                <div class="meter"><i style="width:25%;background:#6E6E73"></i></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>七鲜 / 宜家</strong><span class="p13-v">首屏促销占比 <b>~25%</b></span></div>
+                <div class="meter"><i style="width:25%"></i></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="slide-num">13 / 22</div>
+        <div class="slide-foot p13-take"><strong>自家约 55%，居中。</strong>关键不在占比高低，而在首屏这一眼让用户记住价格，还是记住场景。</div>
+        <div class="journey" aria-label="当前阶段：进店"><b>04</b><span class="is-cur">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">09 / 22</div>
       </section>
 
-            <!-- P14 · SCENES & AI (CLICK REVEALS 2ND SHOT PER COLUMN) -->
-      <section class="slide slide--dark" data-part="04 · 逛" data-title="场景页、透明榜单与 AI 配菜" data-steps="2"
-        data-notes="（约1分钟）逛的环节看四种做法。山姆像杂志，用编辑选刊把人带进主题页；宜家把榜单规则公开，按 7 日销量排；京东超市把两三人份的食材打成一键套餐；七鲜的 AI 小七可以边问边出菜谱、一键加购。按一次 →，看每家点进去之后的页面。做 AI 配菜时建议参考 Instacart：一键加购前，让用户取消掉家里已经有的调料。">
+      <!-- 10 · 逛 · L 型端架 -->
+      <section class="slide slide--light" data-part="04 · 逛" data-stage="逛" data-title="L 型分类页如何做“不错过”端架" data-steps="2"
+        data-notes="（约1分钟）即时电商的分类页基本都是 L 型，效率高，但容易从头滑到尾、什么都没记住。左边是端架原型，在顶部放一个主推端架，列表中间插一张卡。落地就四条：一级类目顶部放端架；左侧竖栏加轻角标；右侧第 4 到 6 位插卡，每 12 个商品最多一张；往下浏览时顶架自动收起，不影响找货。再按一次 →，看天猫超市臻选的实际做法。">
+        <div class="slide-head">
+          <div class="eyebrow">04 · L-Layout Category End Caps</div>
+          <h2 class="h2 anim">L 型分类页如何做<span class="brand">“不错过”端架</span></h2>
+        </div>
+        <div class="slide-body">
+          <div class="p9-wrap" id="p9Wrap">
+            <!-- Left: L-type Prototype -->
+            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+              <div class="l-phone">
+                <div class="lp-top">
+                  <div class="lp-cat is-on">零食</div><div class="lp-cat">乳品</div><div class="lp-cat">水果</div><div class="lp-cat">熟食</div>
+                </div>
+                <div class="lp-endcap"><strong>① 顶栏主推端架</strong><br/>新品脆片 + 必买横滑</div>
+                <div class="lp-main">
+                  <div class="lp-side">
+                    <div class="lp-sub is-on">精选</div>
+                    <div class="lp-sub">薯片</div>
+                    <div class="lp-sub">坚果</div>
+                    <div class="lp-sub">上新●</div>
+                    <div class="lp-sub">榜单</div>
+                  </div>
+                  <div class="lp-list">
+                    <div class="lp-item">SKU 1 · 经典原味</div>
+                    <div class="lp-item">SKU 2 · 低脂海苔</div>
+                    <div class="lp-insert"><strong>② 列表插卡</strong><br/>追剧热销 TOP5</div>
+                    <div class="lp-item">SKU 3 · 黑松露饼干</div>
+                  </div>
+                </div>
+              </div>
+              <div style="text-align:center;font-size:11.5px;color:var(--brand);">L 型端架原型</div>
+            </div>
+            <!-- Right/Center: Rules + compact real L-type switcher -->
+            <div style="display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;">
+              <div class="rule rule--g">
+                <div class="idx idx--g">L 型落地 4 条</div>
+                <ul class="list list--g" style="font-size:14.5px;gap:11px;">
+                  <li><strong>一级类目顶置端架：</strong>单头图 + 3 列必买横滑</li>
+                  <li><strong>左侧竖栏加轻角标：</strong>「上新 / 必买 / 榜单」</li>
+                  <li><strong>右流第 4–6 位插卡：</strong>每 12 SKU ≤ 1 张</li>
+                  <li><strong>可折叠保留效率：</strong>下拉浏览后自动收起顶架</li>
+                </ul>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img class="app-icon app-icon--sm" src="presentation-assets/icons/dingdong.jpg" alt="叮咚"/>
+                <img class="app-icon app-icon--sm" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象"/>
+                <img class="app-icon app-icon--sm" src="presentation-assets/icons/pupu.jpg" alt="朴朴"/>
+                <span style="font-size:12px;color:var(--sub);">即时电商当前均为 L 型</span>
+              </div>
+            </div>
+            <!-- Animated reveal: Tmall Select screenshot -->
+            <div class="p9-tmall">
+              <div class="phone-frame"><img src="presentation-assets/tmall-select-endcap.jpg" alt="天猫超市臻选 L 型端架"/></div>
+              <div style="text-align:center;font-size:11.5px;color:var(--sub);">参考：天猫超市臻选</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">10 / 22</div>
+      </section>
+
+      <!-- 11 · 逛 · 盒马策展 -->
+      <section class="slide slide--dark" data-part="04 · 逛" data-stage="逛" data-title="低密度高视觉，只用在 4 个溢价位"
+        data-notes="（约1.5分钟）盒马不是整店低密度，而是「上层低密度策展讲价值 + 下层高密度高效卖货」。例如红酒与咖啡共用模板，酱油用 3 招挑选标准，胚芽米标 90% 留胚率，吐司用真实试管证明种籽添加量。线上同样不能全场低密度，否则会伤害刚需找货效率。">
+        <div class="slide-head">
+          <div class="eyebrow">04 · Hema Store Study</div>
+          <h2 class="h2 anim">低密度高视觉，只用在 <span class="brand">4 个溢价位</span></h2>
+        </div>
+        <div class="slide-body" style="flex-direction:row;gap:28px;">
+          <div style="flex:0 0 58%;min-width:0;min-height:0;">
+            <div class="gallery" data-gallery>
+              <div class="gallery-stage">
+                <button type="button" class="gal-nav gal-nav--prev" aria-label="上一张">‹</button>
+                <button type="button" class="gal-nav gal-nav--next" aria-label="下一张">›</button>
+                <span class="gal-count">1 / 7</span>
+                <div class="photo is-on"><img src="presentation-assets/opt/hema/584a744a57676ef6171775973d3f0f.jpg" alt="盒马红酒风土端架"/><div class="photo-cap"><b>红酒 · 风土端架</b>上层策展 + 下层高密度</div></div>
+                <div class="photo"><img src="presentation-assets/opt/hema/9efe816330f2b7ea0998adacf81e31.jpg" alt="盒马咖啡闻香"/><div class="photo-cap"><b>咖啡 · 烘焙曲线与闻香</b>可复制的品类策展模板</div></div>
+                <div class="photo"><img src="presentation-assets/opt/hema/190a795915eada7c0973666ac84d34.jpg" alt="盒马酱油3招"/><div class="photo-cap"><b>酱油 · 3 招挑选标准</b>配料表 / 等级 / 钠含量</div></div>
+                <div class="photo"><img src="presentation-assets/opt/hema/8ddad15d537a626953abb5d3199e57.jpg" alt="盒马胚芽米"/><div class="photo-cap"><b>胚芽米 · 90% 留胚率</b>量化指标解释溢价</div></div>
+                <div class="photo"><img src="presentation-assets/opt/hema/f242e84b51abadf3a5299c91e87f2d.jpg" alt="盒马吐司试管"/><div class="photo-cap"><b>十重种籽吐司 · 试管</b>≥15% 添加量肉眼可见</div></div>
+                <div class="photo"><img src="presentation-assets/opt/hema/cac1804ffc5229ca53378734c62967.jpg" alt="盒马健康生活"/><div class="photo-cap"><b>健康生活 · 情绪分区</b>按需求而非品类命名</div></div>
+                <div class="photo"><img src="presentation-assets/opt/hema/87f33071b056e92b4dbc77cb0204bc.jpg" alt="盒马奶酪"/><div class="photo-cap"><b>奶酪 · 杂志感留白</b>拉升品质溢价心智</div></div>
+              </div>
+              <div class="gal-tabs" role="tablist">
+                <button type="button" class="g-tab" aria-selected="true">红酒</button>
+                <button type="button" class="g-tab" aria-selected="false">咖啡</button>
+                <button type="button" class="g-tab" aria-selected="false">酱油3招</button>
+                <button type="button" class="g-tab" aria-selected="false">胚芽米</button>
+                <button type="button" class="g-tab" aria-selected="false">吐司试管</button>
+                <button type="button" class="g-tab" aria-selected="false">健康分区</button>
+                <button type="button" class="g-tab" aria-selected="false">奶酪</button>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;">
+            <div class="rule rule--g">
+              <div class="idx idx--g">4 个溢价位</div>
+              <ul class="list list--g">
+                <li><strong>自有品牌 / 新品专区</strong></li>
+                <li><strong>品类科普卡</strong>（「3 招挑酱油」）</li>
+                <li><strong>情绪需求频道</strong>（轻食 / 熬夜恢复）</li>
+                <li><strong>酒类饮品</strong></li>
+              </ul>
+            </div>
+            <div class="rule rule--r">
+              <div class="idx">2 个效率位</div>
+              <p class="col-p"><strong>首页主推荐流、刚需搜索列表</strong>不要降密度。</p>
+            </div>
+          </div>
+        </div>
+        <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">11 / 22</div>
+      </section>
+
+      <!-- 12 · 逛 · 场景与 AI -->
+      <section class="slide slide--light" data-part="04 · 逛" data-stage="逛" data-title="逛得下去，靠场景、榜单和一键配齐" data-steps="2"
+        data-notes="（约1分钟）逛的环节看四种做法。山姆像杂志，用编辑选刊把人带进主题页；宜家把榜单规则公开，按 7 日销量排；京东超市把两三人份的食材打成一键套餐；七鲜的 AI 小七可以边问边出菜谱、一键加购。按一次 →，每家入口页和点进去之后的页面并排对照。做 AI 配菜时建议参考 Instacart：一键加购前，让用户取消掉家里已经有的调料。">
         <div class="slide-head">
           <div class="eyebrow">04 · Scenes &amp; AI</div>
-          <h2 class="h2 anim">场景页、透明榜单与 <span class="brand">AI 配菜</span></h2>
+          <h2 class="h2 anim">逛得下去，靠场景、榜单和一键配齐</h2>
         </div>
         <div class="slide-body">
           <div class="grid g-4 p14-stage" id="p14Stage" style="flex:1;min-height:0;gap:16px;">
@@ -1386,12 +1417,13 @@
           </div>
         </div>
         <div class="slide-foot">参考 <strong>Instacart</strong>：一键加购前允许<strong>取消勾选已有调料</strong>。</div>
-        <div class="slide-num">14 / 22</div>
+        <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">12 / 22</div>
       </section>
 
-      <!-- P15 · PRODUCT CARDS COMPARISON (FEEDBACK 11: MORE CARD SHOTS, REMOVE 退差价) -->
-      <section class="slide slide--light" data-part="04 · 看商品" data-title="逛的过程，接触最多的是商卡"
-        data-notes="（约1分钟）逛的过程里，用户接触最多的是商卡，它相当于线上的货架位、价签和爆炸贴三合一。这里并排放了五家：自家 App用人气榜和热卖插卡；盒马打自有品牌和回购榜；山姆写买过 N 次、仅剩 N 件；小象用专题头图加双列大图；拼多多一张卡堆四到六个标，已经过载。结论是：帮人建立信任的信息，比促销贴更有用。">
+      <!-- 13 · 看商品 · 商卡 -->
+      <section class="slide slide--light p15" data-part="04 · 看商品" data-stage="看商品" data-steps="6" data-title="逛的过程，接触最多的是商卡"
+        data-notes="（约1分钟）逛的过程里，用户接触最多的是商卡，它相当于线上的货架位、价签和爆炸贴三合一。这里并排放了五家：自家 App用人气榜和热卖插卡；盒马打自有品牌和回购榜；山姆写买过 N 次、仅剩 N 件；小象用专题头图加双列大图；拼多多一张卡堆四到六个标，已经过载。结论是：帮人建立信任的信息，比促销贴更有用。按 → 依次放大每一家：自家的人气榜插卡，盒马的回头客和回购榜，山姆的好评与榜单，小象的专题头图，拼多多一张卡上的多个标签。">
         <div class="slide-head">
           <div class="eyebrow">04 · Product Cards</div>
           <h2 class="h2 anim">逛的过程，接触最多的是<span class="brand">商卡</span></h2>
@@ -1399,70 +1431,306 @@
         </div>
         <div class="slide-body">
           <div class="grid g-5" style="flex:1;min-height:0;gap:14px;">
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="spot-col" style="--gap:8px" data-spot='[{"s":1,"r":[[0.51,0.773,0.468,0.227],[0.038,0.727,0.77,0.032]],"size":[780,1694]}]'>
               <div class="phone-frame"><img src="presentation-assets/dd-egg-cards.jpg" alt="叮咚商卡"/></div>
-              <div style="text-align:center;font-size:12px;"><strong>叮咚买菜</strong><br/><span style="color:var(--sub)">人气榜/热卖插卡</span></div>
+              <div style="text-align:center;font-size:12px;"><strong>叮咚买菜</strong><span class="own">自家</span><br/><span style="color:var(--sub)">人气榜/热卖插卡</span></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="spot-col" style="--gap:8px" data-spot='[{"s":2,"r":[[0.282,0.358,0.44,0.09]],"size":[780,1694],"tone":"good"}]'>
               <div class="phone-frame"><img src="presentation-assets/hema-egg-results.jpg" alt="盒马商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>盒马</strong><br/><span style="color:var(--dd-green)">8/10 自有 · 回购榜</span></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="spot-col" style="--gap:8px" data-spot='[{"s":3,"r":[[0.318,0.366,0.5,0.108]],"size":[780,1694],"tone":"good"}]'>
               <div class="phone-frame"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>山姆</strong><br/><span style="color:var(--dd-green)">买过N次 · 仅剩N件</span></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="spot-col" style="--gap:8px" data-spot='[{"s":4,"r":[[0.01,0.08,0.98,0.228]],"size":[496,1080]}]'>
               <div class="phone-frame"><img src="presentation-assets/opt/app/补拍__xiaoxiang-补拍__3-3-eggs-scroll1.jpg" alt="小象商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>小象超市</strong><br/><span style="color:var(--sub)">专题头图 + 双列大图</span></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="spot-col" style="--gap:8px" data-spot='[{"s":5,"r":[[0.006,0.193,0.49,0.305]],"size":[496,1080],"tone":"bad"}]'>
               <div class="phone-frame"><img src="presentation-assets/opt/app/pinduoduo__3-3-eggs-scroll1.jpg" alt="拼多多商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>拼多多</strong><br/><span style="color:var(--brand)">4–6 标过载警示</span></div>
             </div>
           </div>
         </div>
-        <div class="slide-num">15 / 22</div>
+        <div class="journey" aria-label="当前阶段：看商品"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="is-cur">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">13 / 22</div>
       </section>
 
-      <!-- P16 · CART ADD-ON / ORDER MATCHING (FEEDBACK 12: REPLACES QUICK VIEW!) -->
-      <section class="slide slide--light" data-part="04 · 加购 / 结算" data-title="购物车凑单：线上最强的二次加购"
-        data-notes="（约1分钟）购物车是线上最强的二次加购场景，四种做法。自家 App在车里直接凑，满减、降价和合并套餐放在一起；盒马给一个阶梯凑单助手，按差多少钱挑商品；京东单开一个凑单页，按满减分组，还能搜索筛选；山姆按三种配送方式把购物车分开。共同点是把差多少、买什么说清楚，让用户少算账。">
+      <!-- 14 · 看商品 · 买中即搭 -->
+      <section class="slide slide--dark" data-part="04 · 看商品" data-stage="看商品" data-title="买中即搭，别等加购后"
+        data-notes="（约1.5分钟）Apio 多张图展示了“买中即搭”：鲜肉旁料汁与分量表、熟食旁湿纸巾、土鸡旁底料红枣、便当旁速冲汤小食、水饺旁蘸汁蒸布、荞麦面旁面露。叮咚鲜鸡蛋详情已有「搭配购买」Tab，可进一步前置到价格附近。">
+        <div class="slide-head">
+          <div class="eyebrow">04 · Cross-Merchandising</div>
+          <h2 class="h2 anim">买中即搭，别等加购后</h2>
+        </div>
+        <div class="slide-body" style="flex-direction:row;gap:28px;">
+          <div style="flex:0 0 60%;min-width:0;min-height:0;">
+            <div class="gallery" data-gallery>
+              <div class="gallery-stage">
+                <button type="button" class="gal-nav gal-nav--prev" aria-label="上一张">‹</button>
+                <button type="button" class="gal-nav gal-nav--next" aria-label="下一张">›</button>
+                <span class="gal-count">1 / 6</span>
+                <div class="photo is-on"><img src="presentation-assets/opt/offline/IMG_2931.jpg" alt="鲜肉与料汁"/><div class="photo-cap"><b>鲜肉 × 料汁 + 1 人份克重表</b>寿喜烧/涮锅 100–150g · 牛排 120–180g</div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2938.jpg" alt="熟食与湿纸巾"/><div class="photo-cap"><b>熟食海鲜 × 湿纸巾 / 除菌巾</b>跨品类解决擦手需求</div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2930.jpg" alt="土鸡与底料"/><div class="photo-cap"><b>土鸡 × 火锅底料 / 红枣</b>炖汤与煮锅一站配齐</div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2940.jpg" alt="便当与速冲汤"/><div class="photo-cap"><b>便当 × 速冲汤 / 小食</b>补齐单份简餐丰盛度</div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2925.jpg" alt="水饺与蘸汁"/><div class="photo-cap"><b>水饺 × 饺子蘸汁 / 蒸布</b>主食上方直接放配角</div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2943.jpg" alt="荞麦面与面露"/><div class="photo-cap"><b>荞麦面 × 面露蘸汁</b>前低后高阶梯堆头</div></div>
+              </div>
+              <div class="gal-tabs" role="tablist">
+                <button type="button" class="g-tab" aria-selected="true">鲜肉×料汁</button>
+                <button type="button" class="g-tab" aria-selected="false">熟食×湿巾</button>
+                <button type="button" class="g-tab" aria-selected="false">土鸡×底料</button>
+                <button type="button" class="g-tab" aria-selected="false">便当×速冲汤</button>
+                <button type="button" class="g-tab" aria-selected="false">水饺×蘸汁</button>
+                <button type="button" class="g-tab" aria-selected="false">面×面露</button>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;">
+            <div class="rule rule--g">
+              <div class="idx idx--g">线上前移 3 处</div>
+              <ul class="list list--g">
+                <li><strong>详情价格下「顺手配」：</strong>1–2 个低价配角</li>
+                <li><strong>规格浮层附分量建议：</strong>如牛肉片给人数克重</li>
+                <li><strong>商卡轻角标：</strong>「配蘸料」原地加购</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="journey" aria-label="当前阶段：看商品"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="is-cur">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">14 / 22</div>
+      </section>
+
+      <!-- 15 · 结算 · 购物车凑单 -->
+      <section class="slide slide--light p16" data-part="04 · 结算" data-stage="结算" data-steps="6" data-title="购物车凑单：线上最强的二次加购"
+        data-notes="（约1分钟）购物车是线上最强的二次加购场景，四种做法。自家 App在车里直接凑，满减、降价和合并套餐放在一起；盒马给一个阶梯凑单助手，按差多少钱挑商品；京东单开一个凑单页，按满减分组，还能搜索筛选；山姆按三种配送方式把购物车分开。共同点是把差多少、买什么说清楚，让用户少算账。按 → 依次放大：自家的换购条和降价提示，盒马的差额提示和阶梯进度条，京东的满减分组，山姆的配送分层。">
         <div class="slide-head">
           <div class="eyebrow">04 · Cart &amp; Add-On</div>
           <h2 class="h2 anim">购物车凑单：线上最强的二次加购</h2>
         </div>
         <div class="slide-body">
           <div class="grid g-4" style="flex:1;min-height:0;gap:18px;">
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="spot-col" style="--gap:10px" data-spot='[{"s":1,"r":[[0.022,0.181,0.956,0.182],[0.296,0.764,0.44,0.021]],"size":[780,1694]}]'>
               <div class="phone-frame"><img src="presentation-assets/dd-cart.jpg" alt="叮咚购物车凑单"/></div>
-              <div><div class="idx idx--g">叮咚 · 车内并行</div><p class="col-p" style="font-size:12px;">3 套满减 + 降价 ¥0.5 + 合并套餐</p></div>
+              <div><div class="idx idx--n">叮咚 · 车内并行<span class="own">自家</span></div><p class="col-p" style="font-size:12px;">3 套满减 + 降价 ¥0.5 + 合并套餐</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="spot-col" style="--gap:10px" data-spot='[{"s":2,"img":0,"r":[[0.024,0.154,0.952,0.058]],"size":[780,1694]},{"s":3,"img":1,"r":[[0.024,0.154,0.952,0.1]],"size":[780,1694]}]'>
               <div class="mini-gal" style="background:transparent;" data-images='[{"src":"presentation-assets/hema-addon.jpg","cap":"运费段位凑单"},{"src":"presentation-assets/hema-addon2.jpg","cap":"阶梯折扣进度条"}]'></div>
-              <div><div class="idx">盒马 · 阶梯助手</div><p class="col-p" style="font-size:12px;">按差额挑品 · 2件8.8→3件8.5折</p></div>
+              <div><div class="idx idx--n">盒马 · 阶梯助手</div><p class="col-p" style="font-size:12px;">按差额挑品 · 2件8.8→3件8.5折</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="spot-col" style="--gap:10px" data-spot='[{"s":4,"r":[[0.022,0.133,0.956,0.147]],"size":[497,1080]}]'>
               <div class="phone-frame"><img src="presentation-assets/opt/app/jd__5-2-fill-order-scroll1.jpg" alt="京东独立凑单页"/></div>
-              <div><div class="idx">京东 · 独立凑单页</div><p class="col-p" style="font-size:12px;">满减分组 + 专属搜索筛选</p></div>
+              <div><div class="idx idx--n">京东 · 独立凑单页</div><p class="col-p" style="font-size:12px;">满减分组 + 专属搜索筛选</p></div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="spot-col" style="--gap:10px" data-spot='[{"s":5,"r":[[0.026,0.106,0.59,0.108]],"size":[780,1694]}]'>
               <div class="phone-frame"><img src="presentation-assets/sam-cart.jpg" alt="山姆购物车"/></div>
-              <div><div class="idx">山姆 · 履约分池</div><p class="col-p" style="font-size:12px;">3 种配送分层，原商品不默认选</p></div>
+              <div><div class="idx idx--n">山姆 · 履约分池</div><p class="col-p" style="font-size:12px;">3 种配送分层，原商品不默认选</p></div>
             </div>
+          </div>
+        </div>
+        <div class="journey" aria-label="当前阶段：结算"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="is-cur">结算</span></div>
+        <div class="slide-num">15 / 22</div>
+      </section>
+
+      <!-- 16 · 行业体检 -->
+      <section class="slide slide--light p18" data-part="05 · 行业体检" data-steps="4" data-title="生鲜即时电商共性：强导购效率，弱感官与买中"
+        data-notes="（约1分钟）把视角放大到整个生鲜即时电商，看了自家 App、小象、盒马、朴朴、山姆、七鲜六家。大家的长处很一致，都在导购效率：找货快、凑单准、到货时间和新鲜度说得清。短板也很一致，在购买欲：除盒马外少有做菜视频和原料科普，没法替代试吃；买中即搭出现得太晚，多数要到加购之后；分类页缺端架，活动节奏也不够稳定。这几块正是机会。按 → 依次圈出三条优势的证据：小象和朴朴的底纹词，盒马提单页的顺手买，自家详情的生产日期与溯源、山姆的送达时间。">
+        <div class="slide-head" style="margin-bottom:14px;">
+          <div class="eyebrow">05 · Instant Retail Audit</div>
+          <h2 class="h2-sm">生鲜即时电商共性：强<span class="green">导购效率</span>，弱<span class="brand">感官与买中</span></h2>
+        </div>
+        <div class="slide-body" style="gap:16px;">
+          <div class="grid g-2">
+            <div class="rule rule--g">
+              <div class="idx idx--g">共性优势（导购效率）</div>
+              <ul class="list list--g">
+                <li data-hl="1"><strong>找货与复购极快：</strong>底纹词、常买模块、单行合并套餐</li>
+                <li data-hl="2"><strong>价格与凑单精准：</strong>实时降价、阶梯条、顺手买直勾</li>
+                <li data-hl="3"><strong>履约与新鲜透明：</strong>30 分钟时效、当日出清、溯源</li>
+              </ul>
+            </div>
+            <div class="rule rule--r">
+              <div class="idx">共性短板（购买欲缺口）</div>
+              <ul class="list">
+                <li><strong>试吃替代不足：</strong>除盒马外，少有做菜视频与原料科普</li>
+                <li><strong>买中即搭太晚：</strong>多数仍停在加购后，缺鲜肉旁料汁</li>
+                <li><strong>L 型分类乏味：</strong>缺顶架与主题插卡；周期预期不够稳定</li>
+              </ul>
+            </div>
+          </div>
+          <!-- 6-phone gallery ordered strictly from 首页 → 逛/AI → 详情 → 提单页 -->
+          <div class="p18-stages">
+            <span style="grid-column:1/3">首页</span><span style="grid-column:3">逛 / AI</span><span style="grid-column:4/6">详情</span><span style="grid-column:6">提单页</span>
+          </div>
+          <div class="grid g-6" style="flex:1;min-height:0;gap:12px;">
+            <div class="spot-col" style="--gap:5px" data-spot='[{"s":1,"r":[[0.032,0.102,0.936,0.045]],"size":[780,1694],"tone":"good","lens":false}]'><div class="phone-frame"><img src="presentation-assets/xiaoxiang-home.jpg" alt="小象首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">① 小象 · 首页</span></div>
+            <div class="spot-col" style="--gap:5px" data-spot='[{"s":1,"r":[[0.019,0.087,0.962,0.044]],"size":[780,1694],"tone":"good"}]'><div class="phone-frame"><img src="presentation-assets/pupu-home.jpg" alt="朴朴首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">② 朴朴 · 首页</span></div>
+            <div class="spot-col" style="--gap:5px" data-spot='[]'><div class="phone-frame"><img src="presentation-assets/opt/app/qixian__2-4-hotpot-after.jpg" alt="七鲜 AI 配菜"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">③ 七鲜 · AI 配菜</span></div>
+            <div class="spot-col" style="--gap:5px" data-spot='[{"s":3,"r":[[0.036,0.771,0.928,0.09]],"size":[780,1694],"tone":"good"}]'><div class="phone-frame"><img src="presentation-assets/dd-ai-detail.jpg" alt="叮咚详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">④ 叮咚 · 详情<span class="own">自家</span></span></div>
+            <div class="spot-col" style="--gap:5px" data-spot='[{"s":3,"r":[[0.142,0.804,0.808,0.063]],"size":[780,1694],"tone":"good","lens":false}]'><div class="phone-frame"><img src="presentation-assets/sam-beef-detail.jpg" alt="山姆详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">⑤ 山姆 · 详情</span></div>
+            <div class="spot-col" style="--gap:5px" data-spot='[{"s":2,"r":[[0.028,0.428,0.944,0.213]],"size":[780,1694],"tone":"good"}]'><div class="phone-frame"><img src="presentation-assets/hema-confirm.jpg" alt="盒马提单"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">⑥ 盒马 · 提单页</span></div>
           </div>
         </div>
         <div class="slide-num">16 / 22</div>
       </section>
 
-            <!-- P17 · ALL 11 + OFFLINE CHECKOUT GUIDANCE MATRIX -->
-      <section class="slide slide--dark" data-part="04 · 结算全景" data-title="11 家 + 线下：购物车与提单页导购手段"
-        data-notes="（约1.5分钟）行业趋势：提单页「顺手买」（无需跳转、单指勾选合单支付）正在替代部分传统凑单页。本表完整对比 11 家竞品与线下 Apio 收银排队区的 6 类结算导购手段。">
+      <!-- 17 · 优先级 -->
+      <section class="slide slide--light p19" data-part="05 · 优先级" data-title="先做 5 项低打扰、高收益的改动" data-steps="3"
+        data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。按 → 依次出 P0、P1、不做三组。P0 五项打扰低、见效快：信任型商卡、搜索属性筛选、买中即搭、L 型分类端架、精简购物车满减层级。P1 五项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、AI 配菜一键加购、提单页本单立省加透明榜单。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。点某一行或某个点，两边一起高亮。">
+        <div class="slide-head">
+          <div class="eyebrow">05 · Priorities</div>
+          <h2 class="h2 anim">先做 5 项低打扰、高收益的改动</h2>
+          <p class="lead">按购买欲增益和打扰成本排序。</p>
+        </div>
+        <div class="slide-body" style="flex-direction:row;gap:24px;">
+          <div style="flex:0 0 330px;">
+            <svg class="p19-chart" viewBox="0 0 340 400" style="width:100%;height:100%;background:#FAFAFC;border-radius:12px;">
+              <rect x="38" y="24" width="142" height="164" fill="rgba(0,183,64,0.08)"/>
+              <line x1="38" y1="188" x2="322" y2="188" stroke="#1D1D1F" stroke-opacity="0.25" stroke-dasharray="4 3"/>
+              <line x1="180" y1="24" x2="180" y2="352" stroke="#1D1D1F" stroke-opacity="0.25" stroke-dasharray="4 3"/>
+              <text x="109" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#008A2F">P0 · 高优</text>
+              <text x="251" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#1D1D1F" data-tier="p1">P1 · 试点</text>
+              <text x="251" y="340" text-anchor="middle" font-size="11" font-weight="600" fill="#F70F20" data-tier="no">不做</text>
+              <text x="180" y="382" text-anchor="middle" font-size="11" fill="#6E6E73">打扰程度 →</text>
+              <text x="16" y="188" text-anchor="middle" font-size="11" fill="#6E6E73" transform="rotate(-90 16 188)">购买欲增益 →</text>
+              <g class="dot" data-tier="p0" data-n="1"><circle cx="80" cy="84" r="10" fill="#00B740"/><text x="80" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">1</text></g>
+              <g class="dot" data-tier="p0" data-n="2"><circle cx="114" cy="100" r="10" fill="#00B740"/><text x="114" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">2</text></g>
+              <g class="dot" data-tier="p0" data-n="3"><circle cx="88" cy="132" r="10" fill="#00B740"/><text x="88" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">3</text></g>
+              <g class="dot" data-tier="p0" data-n="4"><circle cx="142" cy="124" r="10" fill="#00B740"/><text x="142" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">4</text></g>
+              <g class="dot" data-tier="p0" data-n="5"><circle cx="122" cy="160" r="10" fill="#00B740"/><text x="122" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">5</text></g>
+              <g class="dot" data-tier="p1" data-n="6"><circle cx="212" cy="88" r="10" fill="#1D1D1F"/><text x="212" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">6</text></g>
+              <g class="dot" data-tier="p1" data-n="7"><circle cx="246" cy="108" r="10" fill="#1D1D1F"/><text x="246" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">7</text></g>
+              <g class="dot" data-tier="p1" data-n="8"><circle cx="222" cy="142" r="10" fill="#1D1D1F"/><text x="222" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">8</text></g>
+              <g class="dot" data-tier="p1" data-n="9"><circle cx="274" cy="146" r="10" fill="#1D1D1F"/><text x="274" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">9</text></g>
+              <g class="dot" data-tier="p1" data-n="10"><circle cx="296" cy="168" r="10" fill="#1D1D1F"/><text x="296" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">10</text></g>
+              <g class="dot" data-tier="no" data-n="11"><circle cx="236" cy="246" r="10" fill="#F70F20"/><text x="236" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">11</text></g>
+              <g class="dot" data-tier="no" data-n="12"><circle cx="282" cy="268" r="10" fill="#F70F20"/><text x="282" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">12</text></g>
+              <g class="dot" data-tier="no" data-n="13"><circle cx="256" cy="298" r="10" fill="#F70F20"/><text x="256" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">13</text></g>
+              <g class="dot" data-tier="no" data-n="14"><circle cx="300" cy="306" r="10" fill="#F70F20"/><text x="300" y="310" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">14</text></g>
+            </svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1.5px solid var(--ink);">
+            <div class="prio-row" data-tier="p0" data-n="1"><span class="pb pb--p0">P0 · 1</span><div><strong>信任型商卡</strong>：买过N次 / 单价换算 / 仅剩N件 / 回购榜</div><div style="color:var(--sub);font-size:11px;">盒马 / 山姆</div></div>
+            <div class="prio-row" data-tier="p0" data-n="2"><span class="pb pb--p0">P0 · 2</span><div><strong>搜索属性筛选</strong>：可生食 / 枚数 / 当日鲜</div><div style="color:var(--sub);font-size:11px;">京东 / 七鲜</div></div>
+            <div class="prio-row" data-tier="p0" data-n="3"><span class="pb pb--p0">P0 · 3</span><div><strong>买中即搭</strong>：价格下前置料汁/湿巾 + 分量参照</div><div style="color:var(--sub);font-size:11px;">Apio</div></div>
+            <div class="prio-row" data-tier="p0" data-n="4"><span class="pb pb--p0">P0 · 4</span><div><strong>L 型分类端架</strong>：顶架 + 必买横滑 + 第 4–6 位插卡</div><div style="color:var(--sub);font-size:11px;">天猫臻选</div></div>
+            <div class="prio-row" data-tier="p0" data-n="5"><span class="pb pb--p0">P0 · 5</span><div><strong>精简购物车满减层级</strong>，保留降价与缺货替代</div><div style="color:var(--sub);font-size:11px;">京东分组</div></div>
+            <div class="prio-row" data-tier="p1" data-n="6"><span class="pb pb--p1">P1 · 6</span><div><strong>本周鲜食日历</strong>：固定品类周历 + 预约提醒</div><div style="color:var(--sub);font-size:11px;">Apio / 朴朴</div></div>
+            <div class="prio-row" data-tier="p1" data-n="7"><span class="pb pb--p1">P1 · 7</span><div><strong>局部低密度策展卡</strong>：自有品 / 3 招挑货 / 情绪页</div><div style="color:var(--sub);font-size:11px;">盒马门店</div></div>
+            <div class="prio-row" data-tier="p1" data-n="8"><span class="pb pb--p1">P1 · 8</span><div><strong>短做菜视频</strong>：替代线下试吃感官</div><div style="color:var(--sub);font-size:11px;">盒马 / 抖音</div></div>
+            <div class="prio-row" data-tier="p1" data-n="9"><span class="pb pb--p1">P1 · 9</span><div><strong>AI 配菜一键加购</strong>（可取消已有调料）</div><div style="color:var(--sub);font-size:11px;">七鲜 / Instacart</div></div>
+            <div class="prio-row" data-tier="p1" data-n="10"><span class="pb pb--p1">P1 · 10</span><div><strong>提单页「本单立省」促会员</strong> + 透明 7 日榜</div><div style="color:var(--sub);font-size:11px;">盒马 / 宜家</div></div>
+            <div class="prio-row" data-tier="no" data-n="11 12 13 14"><span class="pb pb--no">不做</span><div><strong>11 首屏 5 层堆叠 / 12 全场低密度 / 13 默认勾选换购 / 14 积分清零式强催与 12s 翻牌泛化</strong></div><div style="color:var(--sub);font-size:11px;">反面样本</div></div>
+          </div>
+        </div>
+        <div class="slide-num">17 / 22</div>
+      </section>
+
+      <!-- 18 · 下一步 -->
+      <section class="slide slide--light" data-part="05 · 下一步" data-title="先试这 3 件事" data-steps="4"
+        data-notes="（约1分钟）收口。三组实验覆盖上一页的五项 P0，都不用大改架构。按 → 依次聚焦一组：第一组信任型商卡加搜索筛选，看 CTR 和加购率；第二组买中即搭加 L 型端架，看连带率和渗透率；第三组精简满减层级，看转化率和客单价。P1 的几项排在下一批。">
+        <div class="slide-head">
+          <div class="eyebrow">05 · Next Steps</div>
+          <h2 class="h2 anim">先试这 <span class="brand">3 件事</span></h2>
+          <p class="lead">覆盖上一页的 5 项 P0；小范围 AB 验证，不动大架构。</p>
+        </div>
+        <div class="slide-body focus-group p20-body">
+          <div class="grid g-3 p20-cols">
+            <div class="rule rule--g" data-focus="1">
+              <div class="p20-n">01</div>
+              <div class="col-h">信任商卡 + 搜索筛选</div>
+              <p class="col-p">鸡蛋 / 酱油 / 大米试点：补单价换算、回购榜，加可生食、枚数、当日鲜筛选。</p>
+              <dl class="p20-plan"><dt>指标</dt><dd>CTR、加购率</dd></dl>
+            </div>
+            <div class="rule rule--g" data-focus="2">
+              <div class="p20-n">02</div>
+              <div class="col-h">买中即搭 + L 型端架</div>
+              <p class="col-p">肉 / 熟食首屏前置料汁湿巾；零食 L 型加顶架与插卡。</p>
+              <dl class="p20-plan"><dt>指标</dt><dd>连带率、渗透率</dd></dl>
+            </div>
+            <div class="rule rule--g" data-focus="3">
+              <div class="p20-n">03</div>
+              <div class="col-h">精简满减层级</div>
+              <p class="col-p">把并行的 3 套满减收成更少层级，保留实时降价与缺货替代。</p>
+              <dl class="p20-plan"><dt>指标</dt><dd>转化率、客单价</dd></dl>
+            </div>
+          </div>
+          <div class="p20-foot">
+            <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · AI 配菜一键加购 · 提单页本单立省 + 透明 7 日榜</div>
+          </div>
+        </div>
+        <div class="slide-num">18 / 22</div>
+      </section>
+
+      <!-- 19 · 附录 A 样本 -->
+      <section class="slide slide--light" id="appx-a" data-part="附录 A" data-title="任务 · 11 家竞品 · 实测截图墙"
+        data-notes="（备查）样本说明：我们设了三个任务：买一盒鸡蛋，看明确搜索；准备今晚两个人的晚饭，看场景凑单；首页闲逛五屏以上，看发现和插卡。一共看了 11 个 App，包含自家 App：6 家直接对标，3 家货架标杆，2 家跨界参照。累计 380 多张 App 截图和 49 张门店实拍，2026 年 12 月 11 日至 16 日实测。">
         <div class="slide-head" style="margin-bottom:14px;">
-          <div class="eyebrow">04 · Checkout Merchandising Matrix</div>
-          <h2 class="h2-sm">11 家 + 线下：购物车与提单页导购手段</h2>
+          <div class="eyebrow">Appendix A · Research Corpus</div>
+          <h2 class="h2-sm">任务 · 11 家竞品 · 380+ 张实测截图</h2>
+        </div>
+        <div class="slide-body" style="gap:16px;">
+          <!-- Block 1: Tasks -->
+          <div class="grid g-3" style="flex:0 0 auto;background:var(--surface);padding:12px 18px;border-radius:12px;">
+            <div><span class="idx">任务 A</span> &nbsp;<strong style="font-size:13.5px;">买一盒鸡蛋</strong><span style="color:var(--sub);font-size:12px;"> · 明确搜索</span></div>
+            <div><span class="idx">任务 B</span> &nbsp;<strong style="font-size:13.5px;">今晚两人晚饭</strong><span style="color:var(--sub);font-size:12px;"> · 场景凑单</span></div>
+            <div><span class="idx">任务 C</span> &nbsp;<strong style="font-size:13.5px;">闲逛首页 5 屏+</strong><span style="color:var(--sub);font-size:12px;"> · 发现与插卡</span></div>
+          </div>
+          <!-- 11 个 App，按角色分组 -->
+          <div class="p6-apps">
+            <div class="p6-grp" style="flex:6"><div class="p6-glabel">直接对标 · 6</div><div class="p6-icons">
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/dingdong.jpg" alt="叮咚买菜"/><div style="font-size:10.5px;margin-top:5px;font-weight:600;">叮咚买菜<span class="own">自家</span></div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/hema.jpg" alt="盒马"/><div style="font-size:10.5px;margin-top:5px;">盒马</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象超市"/><div style="font-size:10.5px;margin-top:5px;">小象超市</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/pupu.jpg" alt="朴朴超市"/><div style="font-size:10.5px;margin-top:5px;">朴朴超市</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/sam.jpg" alt="山姆"/><div style="font-size:10.5px;margin-top:5px;">山姆</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/qixian.jpg" alt="七鲜"/><div style="font-size:10.5px;margin-top:5px;">七鲜</div></div>
+            </div></div>
+            <div class="p6-grp" style="flex:3"><div class="p6-glabel">货架标杆 · 3</div><div class="p6-icons">
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/pdd.jpg" alt="拼多多"/><div style="font-size:10.5px;margin-top:5px;">拼多多</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/jd.jpg" alt="京东"/><div style="font-size:10.5px;margin-top:5px;">京东超市</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/tmall.jpg" alt="天猫"/><div style="font-size:10.5px;margin-top:5px;">天猫超市</div></div>
+            </div></div>
+            <div class="p6-grp" style="flex:2"><div class="p6-glabel">跨界参照 · 2</div><div class="p6-icons">
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/ikea.jpg" alt="宜家"/><div style="font-size:10.5px;margin-top:5px;">宜家</div></div>
+              <div style="text-align:center;"><img class="app-icon app-icon--lg" src="presentation-assets/icons/douyin.jpg" alt="抖音商城"/><div style="font-size:10.5px;margin-top:5px;">抖音商城</div></div>
+            </div></div>
+          </div>
+          <!-- Block 3: Rich Screenshot Wall -->
+          <div class="wall-grid">
+            <div class="wall-shot"><img src="presentation-assets/dd-home.jpg" alt="叮咚首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/hema-home-new.jpg" alt="盒马首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/xiaoxiang-home.jpg" alt="小象首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/pupu-home.jpg" alt="朴朴首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/sam-discovery.jpg" alt="山姆发现"/></div>
+            <div class="wall-shot"><img src="presentation-assets/qixian-home-new.jpg" alt="七鲜首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/opt/app/pinduoduo__1-3-home.jpg" alt="拼多多首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/opt/app/tianmaochaoshi__1-3-market-home.jpg" alt="猫超首页"/></div>
+            <div class="wall-shot"><img src="presentation-assets/dd-egg-cards.jpg" alt="叮咚商卡"/></div>
+            <div class="wall-shot"><img src="presentation-assets/hema-egg-results.jpg" alt="盒马商卡"/></div>
+            <div class="wall-shot"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/></div>
+            <div class="wall-shot"><img src="presentation-assets/dd-cart.jpg" alt="叮咚购物车"/></div>
+            <div class="wall-shot"><img src="presentation-assets/hema-addon.jpg" alt="盒马凑单"/></div>
+            <div class="wall-shot"><img src="presentation-assets/opt/app/jd__5-2-fill-order-scroll1.jpg" alt="京东凑单"/></div>
+            <div class="wall-shot"><img src="presentation-assets/opt/app/yijia__2-1-ranking-channel-scroll1.jpg" alt="宜家榜单"/></div>
+            <div class="wall-shot"><img src="presentation-assets/opt/app/douyin__4-1-live-product-sheet-after.jpg" alt="抖音直播卡"/></div>
+          </div>
+        </div>
+        <div class="slide-num">19 / 22</div>
+      </section>
+
+      <!-- 20 · 附录 B 结算矩阵 -->
+      <section class="slide slide--light" id="appx-b" data-part="附录 B" data-title="提单页「顺手买」正在替代部分凑单页"
+        data-notes="（备查）行业趋势：提单页「顺手买」（无需跳转、单指勾选合单支付）正在替代部分传统凑单页。本表完整对比 11 家竞品与线下 Apio 收银排队区的 6 类结算导购手段。">
+        <div class="slide-head" style="margin-bottom:14px;">
+          <div class="eyebrow">Appendix B · Checkout Matrix</div>
+          <h2 class="h2-sm">提单页「顺手买」正在替代部分凑单页</h2>
+          <p class="lead">11 家 + 线下：购物车与提单页导购手段</p>
         </div>
         <div class="slide-body" style="min-height:0;">
-          <table class="mtx mtx-full" style="color:#E5E5EA;">
+          <table class="mtx mtx-full">
             <thead>
               <tr>
                 <th style="width:154px;">对象</th>
@@ -1477,7 +1745,7 @@
             </thead>
             <tbody>
               <tr><td><span class="name-ico"><span class="brand-dot" style="background:#E60012;">Apio</span><strong>线下商超</strong></span></td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td>收银队列两侧：电池/湿巾/醒神糖</td></tr>
-              <tr class="is-dd"><td><span class="name-ico"><img class="app-icon app-icon--sm" src="presentation-assets/icons/dingdong.jpg" alt=""/><strong>叮咚买菜</strong></span></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td>实时降价 ¥0.5 · 缺货 ¥0.99 替代</td></tr>
+              <tr class="is-dd"><td><span class="name-ico"><img class="app-icon app-icon--sm" src="presentation-assets/icons/dingdong.jpg" alt=""/><strong>叮咚买菜</strong><span class="own">自家</span></span></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td>实时降价 ¥0.5 · 缺货 ¥0.99 替代</td></tr>
               <tr><td><span class="name-ico"><img class="app-icon app-icon--sm" src="presentation-assets/icons/hema.jpg" alt=""/><strong>盒马</strong></span></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td>提单页「续费预计省 ¥26」</td></tr>
               <tr><td><span class="name-ico"><img class="app-icon app-icon--sm" src="presentation-assets/icons/xiaoxiang.jpg" alt=""/><strong>小象超市</strong></span></td><td class="yes">✓</td><td class="yes">✓</td><td class="warn">⚠</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td>⚠ 提单页满 9.9 换购默认勾选</td></tr>
               <tr><td><span class="name-ico"><img class="app-icon app-icon--sm" src="presentation-assets/icons/pupu.jpg" alt=""/><strong>朴朴超市</strong></span></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>换购置顶购物车，提单页克制</td></tr>
@@ -1491,141 +1759,18 @@
             </tbody>
           </table>
         </div>
-        <div class="slide-num">17 / 22</div>
-      </section>
-
-      <!-- P18 · INSTANT RETAIL INDUSTRY AUDIT (FEEDBACK 14: BROADER + 6 SCREENSHOTS) -->
-      <section class="slide slide--dark" data-part="05 · 行业体检" data-title="生鲜即时电商共性：强交易，弱导购感官"
-        data-notes="（约1分钟）把视角放大到整个生鲜即时电商，看了自家 App、小象、盒马、朴朴、山姆、七鲜六家。大家的长处很一致，都在导购效率：找货快、凑单准、到货时间和新鲜度说得清。短板也很一致，在购买欲：除盒马外少有做菜视频和原料科普，没法替代试吃；买中即搭出现得太晚，多数要到加购之后；分类页缺端架，活动节奏也不够稳定。这几块正是机会。">
-        <div class="slide-head" style="margin-bottom:14px;">
-          <div class="eyebrow">05 · Instant Retail Audit</div>
-          <h2 class="h2-sm">生鲜即时电商共性：强<span class="green">导购效率</span>，弱<span class="brand">感官与买中</span></h2>
-        </div>
-        <div class="slide-body" style="gap:16px;">
-          <div class="grid g-2">
-            <div class="rule rule--g">
-              <div class="idx idx--g">共性优势（导购效率）</div>
-              <ul class="list list--g">
-                <li><strong>找货与复购极快：</strong>底纹词、常买模块、单行合并套餐</li>
-                <li><strong>价格与凑单精准：</strong>实时降价、阶梯条、顺手买直勾</li>
-                <li><strong>履约与新鲜透明：</strong>30 分钟时效、当日出清、溯源</li>
-              </ul>
-            </div>
-            <div class="rule rule--r">
-              <div class="idx">共性短板（购买欲缺口）</div>
-              <ul class="list">
-                <li><strong>试吃替代不足：</strong>除盒马外，少有做菜视频与原料科普</li>
-                <li><strong>买中即搭太晚：</strong>多数仍停在加购后，缺鲜肉旁料汁</li>
-                <li><strong>L 型分类乏味：</strong>缺顶架与主题插卡；周期预期不够稳定</li>
-              </ul>
-            </div>
-          </div>
-          <!-- 6-phone gallery ordered strictly from 首页 → 逛/AI → 详情 → 提单页 -->
-          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--dark-2);padding:0 6px;margin-bottom:-8px;letter-spacing:0.04em;">
-            <span>首页</span><span>→</span><span>逛 / AI</span><span>→</span><span>详情</span><span>→</span><span>提单页</span>
-          </div>
-          <div class="grid g-6" style="flex:1;min-height:0;gap:12px;">
-            <div style="display:flex;flex-direction:column;gap:5px;min-height:0;"><div class="phone-frame"><img src="presentation-assets/xiaoxiang-home.jpg" alt="小象首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--dark-2);">① 小象 · 首页</span></div>
-            <div style="display:flex;flex-direction:column;gap:5px;min-height:0;"><div class="phone-frame"><img src="presentation-assets/pupu-home.jpg" alt="朴朴首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--dark-2);">② 朴朴 · 首页</span></div>
-            <div style="display:flex;flex-direction:column;gap:5px;min-height:0;"><div class="phone-frame"><img src="presentation-assets/opt/app/qixian__2-4-hotpot-after.jpg" alt="七鲜 AI 配菜"/></div><span style="text-align:center;font-size:10.5px;color:var(--dark-2);">③ 七鲜 · AI 配菜</span></div>
-            <div style="display:flex;flex-direction:column;gap:5px;min-height:0;"><div class="phone-frame"><img src="presentation-assets/dd-ai-detail.jpg" alt="叮咚详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--dark-2);">④ 叮咚 · 详情</span></div>
-            <div style="display:flex;flex-direction:column;gap:5px;min-height:0;"><div class="phone-frame"><img src="presentation-assets/sam-beef-detail.jpg" alt="山姆详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--dark-2);">⑤ 山姆 · 详情</span></div>
-            <div style="display:flex;flex-direction:column;gap:5px;min-height:0;"><div class="phone-frame"><img src="presentation-assets/hema-confirm.jpg" alt="盒马提单"/></div><span style="text-align:center;font-size:10.5px;color:var(--dark-2);">⑥ 盒马 · 提单页</span></div>
-          </div>
-        </div>
-        <div class="slide-num">18 / 22</div>
-      </section>
-
-      <!-- P19 · PRIORITY MATRIX -->
-      <section class="slide slide--light" data-part="06 · 优先级" data-title="购买欲增益 × 打扰成本"
-        data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。P0 五项打扰低、见效快：信任型商卡、搜索属性筛选、买中即搭、L 型分类端架、精简购物车满减层级。P1 五项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、AI 配菜一键加购、提单页本单立省加透明榜单。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。">
-        <div class="slide-head">
-          <div class="eyebrow">06 · Priorities</div>
-          <h2 class="h2 anim">购买欲增益 × 打扰成本</h2>
-        </div>
-        <div class="slide-body" style="flex-direction:row;gap:24px;">
-          <div style="flex:0 0 330px;">
-            <svg viewBox="0 0 340 400" style="width:100%;height:100%;background:#FAFAFC;border-radius:12px;">
-              <rect x="38" y="24" width="142" height="164" fill="rgba(0,183,64,0.08)"/>
-              <line x1="38" y1="188" x2="322" y2="188" stroke="#1D1D1F" stroke-opacity="0.25" stroke-dasharray="4 3"/>
-              <line x1="180" y1="24" x2="180" y2="352" stroke="#1D1D1F" stroke-opacity="0.25" stroke-dasharray="4 3"/>
-              <text x="109" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#008A2F">P0 · 高优</text>
-              <text x="251" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#1D1D1F">P1 · 试点</text>
-              <text x="251" y="340" text-anchor="middle" font-size="11" font-weight="600" fill="#F70F20">不做</text>
-              <text x="180" y="382" text-anchor="middle" font-size="11" fill="#6E6E73">打扰程度 →</text>
-              <text x="16" y="188" text-anchor="middle" font-size="11" fill="#6E6E73" transform="rotate(-90 16 188)">购买欲增益 →</text>
-              <circle cx="80" cy="84" r="10" fill="#00B740"/><text x="80" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">1</text>
-              <circle cx="114" cy="100" r="10" fill="#00B740"/><text x="114" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">2</text>
-              <circle cx="88" cy="132" r="10" fill="#00B740"/><text x="88" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">3</text>
-              <circle cx="142" cy="124" r="10" fill="#00B740"/><text x="142" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">4</text>
-              <circle cx="122" cy="160" r="10" fill="#00B740"/><text x="122" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">5</text>
-              <circle cx="212" cy="88" r="10" fill="#1D1D1F"/><text x="212" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">6</text>
-              <circle cx="246" cy="108" r="10" fill="#1D1D1F"/><text x="246" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">7</text>
-              <circle cx="222" cy="142" r="10" fill="#1D1D1F"/><text x="222" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">8</text>
-              <circle cx="274" cy="146" r="10" fill="#1D1D1F"/><text x="274" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">9</text>
-              <circle cx="296" cy="168" r="10" fill="#1D1D1F"/><text x="296" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">10</text>
-              <circle cx="236" cy="246" r="10" fill="#F70F20"/><text x="236" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">11</text>
-              <circle cx="282" cy="268" r="10" fill="#F70F20"/><text x="282" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">12</text>
-              <circle cx="256" cy="298" r="10" fill="#F70F20"/><text x="256" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">13</text>
-              <circle cx="300" cy="306" r="10" fill="#F70F20"/><text x="300" y="310" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">14</text>
-            </svg>
-          </div>
-          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1.5px solid var(--ink);">
-            <div class="prio-row"><span class="pb pb--p0">P0 · 1</span><div><strong>信任型商卡</strong>：买过N次 / 单价换算 / 仅剩N件 / 回购榜</div><div style="color:var(--sub);font-size:11px;">盒马 / 山姆</div></div>
-            <div class="prio-row"><span class="pb pb--p0">P0 · 2</span><div><strong>搜索属性筛选</strong>：可生食 / 枚数 / 当日鲜</div><div style="color:var(--sub);font-size:11px;">京东 / 七鲜</div></div>
-            <div class="prio-row"><span class="pb pb--p0">P0 · 3</span><div><strong>买中即搭</strong>：价格下前置料汁/湿巾 + 分量参照</div><div style="color:var(--sub);font-size:11px;">Apio</div></div>
-            <div class="prio-row"><span class="pb pb--p0">P0 · 4</span><div><strong>L 型分类端架</strong>：顶架 + 必买横滑 + 第 4–6 位插卡</div><div style="color:var(--sub);font-size:11px;">天猫臻选</div></div>
-            <div class="prio-row"><span class="pb pb--p0">P0 · 5</span><div><strong>精简购物车满减层级</strong>，保留降价与缺货替代</div><div style="color:var(--sub);font-size:11px;">京东分组</div></div>
-            <div class="prio-row"><span class="pb pb--p1">P1 · 6</span><div><strong>本周鲜食日历</strong>：固定品类周历 + 预约提醒</div><div style="color:var(--sub);font-size:11px;">Apio / 朴朴</div></div>
-            <div class="prio-row"><span class="pb pb--p1">P1 · 7</span><div><strong>局部低密度策展卡</strong>：自有品 / 3 招挑货 / 情绪页</div><div style="color:var(--sub);font-size:11px;">盒马门店</div></div>
-            <div class="prio-row"><span class="pb pb--p1">P1 · 8</span><div><strong>短做菜视频</strong>：替代线下试吃感官</div><div style="color:var(--sub);font-size:11px;">盒马 / 抖音</div></div>
-            <div class="prio-row"><span class="pb pb--p1">P1 · 9</span><div><strong>AI 配菜一键加购</strong>（可取消已有调料）</div><div style="color:var(--sub);font-size:11px;">七鲜 / Instacart</div></div>
-            <div class="prio-row"><span class="pb pb--p1">P1 · 10</span><div><strong>提单页「本单立省」促会员</strong> + 透明 7 日榜</div><div style="color:var(--sub);font-size:11px;">盒马 / 宜家</div></div>
-            <div class="prio-row"><span class="pb pb--no">不做</span><div><strong>11 首屏 5 层堆叠 / 12 全场低密度 / 13 默认勾选换购 / 14 积分清零式强催与 12s 翻牌泛化</strong></div><div style="color:var(--sub);font-size:11px;">反面样本</div></div>
-          </div>
-        </div>
-        <div class="slide-num">19 / 22</div>
-      </section>
-
-      <!-- P20 · NEXT 3 -->
-      <section class="slide slide--dark" data-part="06 · 下一步" data-title="先试这 3 件事"
-        data-notes="（约1分钟）收口并邀请老板现场拍板。3 个验证均无需大改架构，各自对应明确核心指标。点击列可聚光灯聚焦。">
-        <div class="slide-head">
-          <div class="eyebrow">06 · Next Steps</div>
-          <h2 class="h2 anim">先试这 <span class="brand">3 件事</span></h2>
-          <p class="lead">小范围 AB 验证，不动大架构。</p>
-        </div>
-        <div class="slide-body focus-group" style="justify-content:center;">
-          <div class="grid g-3">
-            <div class="rule rule--g" data-focus="1">
-              <div style="font-family:var(--display);font-size:48px;font-weight:500;color:var(--dd-green);line-height:1;">01</div>
-              <div class="col-h">信任商卡 + 3 招挑货</div>
-              <p class="col-p">试点鸡蛋 / 酱油 / 大米。补单价换算与回购榜。<br/><strong>指标：</strong>CTR、加购率。</p>
-            </div>
-            <div class="rule" style="border-top-width:2px;" data-focus="2">
-              <div style="font-family:var(--display);font-size:48px;font-weight:500;line-height:1;">02</div>
-              <div class="col-h">买中即搭 + L 型端架</div>
-              <p class="col-p">肉/熟食首屏前置料汁湿巾；零食 L 型加顶架与插卡。<br/><strong>指标：</strong>连带率、渗透率。</p>
-            </div>
-            <div class="rule rule--r" data-focus="3">
-              <div style="font-family:var(--display);font-size:48px;font-weight:500;color:#FF3B49;line-height:1;">03</div>
-              <div class="col-h">本周日历 + AI 配菜</div>
-              <p class="col-p">频道页试周历；AI 扩至「两人晚饭」合并加购。<br/><strong>指标：</strong>次周回访、转化率。</p>
-            </div>
-          </div>
-        </div>
         <div class="slide-num">20 / 22</div>
       </section>
 
-      <!-- P21 · APPENDIX A -->
-      <section class="slide slide--light" data-part="附录 A" data-title="走查矩阵 · 直接对标（1/2）"
-        data-notes="数据同步自 Figma《浏览动线竞品走查 · 走查墙》02 精选对比墙，供现场追问速查。">
-        <div class="slide-head"><div class="eyebrow">Appendix A · 6 / 11</div><h2 class="h2-sm">直接对标 6 家 × 4 阶段</h2></div>
+      <!-- 21 · 附录 C 直接对标 -->
+      <section class="slide slide--light" id="appx-c" data-part="附录 C" data-title="走查矩阵 · 直接对标（1/2）"
+        data-notes="（备查）数据同步自 Figma《浏览动线竞品走查 · 走查墙》02 精选对比墙，供现场追问速查。">
+        <div class="slide-head"><div class="eyebrow">Appendix C · 6 / 11</div><h2 class="h2-sm">直接对标 6 家 × 4 阶段</h2></div>
         <div class="slide-body">
           <table class="mtx mtx-appx">
             <thead><tr><th style="width:108px;">App</th><th>01 进店</th><th>02 逛</th><th>03 看商品</th><th>04 结算</th></tr></thead>
             <tbody>
-              <tr class="is-dd"><td><strong>叮咚买菜</strong></td><td>专区卡 + 15 格金刚区；今日疯抢首屏可见</td><td>左场景导航 + 右套餐；疯抢 12 秒翻牌</td><td>单品/搭配 Tab + AI 气泡 + 50 万好评</td><td>3 套并行满减；降价 ¥0.5；顺手买一件</td></tr>
+              <tr class="is-dd"><td><strong>叮咚买菜</strong><span class="own">自家</span></td><td>专区卡 + 15 格金刚区；今日疯抢首屏可见</td><td>左场景导航 + 右套餐；疯抢 12 秒翻牌</td><td>单品/搭配 Tab + AI 气泡 + 50 万好评</td><td>3 套并行满减；降价 ¥0.5；顺手买一件</td></tr>
               <tr><td><strong>盒马</strong></td><td>开屏双 12；首屏约半数运营位；晚间清仓</td><td>频道与分类同模板；会场标 3 件到手价</td><td>前 10 无广告 / 8 自有；回购榜；做菜视频</td><td>4 次再推荐；提单页「续费预计省 ¥26」</td></tr>
               <tr><td><strong>小象超市</strong></td><td>12 格金刚区 + 秒杀；底部续费浮条</td><td>场景头图 + 左导航；主题与秒杀榜两类</td><td>结果页主题头图；直进详情无 mini 卡</td><td>3 套满减；提单页换购默认勾选</td></tr>
               <tr><td><strong>朴朴超市</strong></td><td>全屏开屏广告；新人专享独立整页</td><td>火锅频道独立页；分类穿插新人价卡</td><td>详情普遍拼团价；鸡蛋卡带直播入口</td><td>换购在购物车顶部；提单页无推荐</td></tr>
@@ -1637,10 +1782,10 @@
         <div class="slide-num">21 / 22</div>
       </section>
 
-      <!-- P22 · APPENDIX B -->
-      <section class="slide slide--light" data-part="附录 B" data-title="走查矩阵 · 标杆与跨界（2/2）"
-        data-notes="走查时间：2026-12-11 至 12-16（含 10 家补拍）。遵循红线：不提交支付、不领券、不开会员、脱敏交付。未触达：拼多多 5.3（直跳立即支付）、抖音 5.2–5.4（领券结算）、宜家 5.2（去凑单加载中，改采搭配商品页）。">
-        <div class="slide-head"><div class="eyebrow">Appendix B · 5 / 11</div><h2 class="h2-sm">货架标杆与跨界 5 家 × 4 阶段</h2></div>
+      <!-- 22 · 附录 D 标杆与跨界 -->
+      <section class="slide slide--light" id="appx-d" data-part="附录 D" data-title="走查矩阵 · 标杆与跨界（2/2）"
+        data-notes="走查时间：2026-12-11 至 12-16（含 10 家补拍）。遵循红线：不提交支付、不领券、不开会员、脱敏交付。未触达：拼多多 5.3（直跳立即支付）、抖音 5.2–5.4（领券结算）、宜家 5.2（去凑单加载中，改采搭配商品页）。快捷键：F 全屏，G 总览，N 备注，P 演讲者视图，B 黑屏，← → 翻步骤和页内图片，加 Shift 直接换页。">
+        <div class="slide-head"><div class="eyebrow">Appendix D · 5 / 11</div><h2 class="h2-sm">货架标杆与跨界 5 家 × 4 阶段</h2></div>
         <div class="slide-body" style="justify-content:space-between;">
           <table class="mtx mtx-appx">
             <thead><tr><th style="width:108px;">App</th><th>01 进店</th><th>02 逛</th><th>03 看商品</th><th>04 结算</th></tr></thead>
@@ -1653,7 +1798,7 @@
             </tbody>
           </table>
           <div style="font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px;">
-            实测窗口：2026-12-11 至 12-16（含 10 家补拍） · 快捷键：<strong>F</strong> 全屏 / <strong>G</strong> 总览 / <strong>N</strong> 备注 / <strong>← →</strong> 逐张翻页内图片，加 <strong>Shift</strong> 直接换页。
+            实测窗口：2026-12-11 至 12-16（含 10 家补拍）
           </div>
         </div>
         <div class="slide-num">22 / 22</div>
@@ -1675,6 +1820,9 @@
     <span class="sep"></span>
     <button type="button" class="ico-btn" id="btnFull" aria-label="全屏 (F)" title="全屏 (F)">
       <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+    <button type="button" class="ico-btn" id="btnPresent" aria-label="演讲者视图 (P)" title="演讲者视图 (P)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
     </button>
     <button type="button" class="ico-btn" id="btnOverview" aria-label="总览 (G)" title="总览 (G)">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -1708,11 +1856,19 @@
     const lbTitle = document.getElementById('lbTitle');
     let current = 0;
     let step = 0;
+    // 三种打开方式：正常放映、演讲者视图（?presenter）、演讲者视图里的缩略预览（?preview）
+    const MODE = /[?&]presenter\b/.test(location.search) ? 'presenter' : /[?&]preview\b/.test(location.search) ? 'preview' : 'deck';
+    document.body.classList.add(`mode-${MODE}`);
+    const PEER = location.protocol === 'file:' ? '*' : location.origin;
+    const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    let presenterWin = null;
+    let notifyPending = false;
+    let pinned = '';
 
     function fitStage() {
-      const pad = document.fullscreenElement ? 0 : 54;
-      const s = Math.min(window.innerWidth / 1280, (window.innerHeight - pad) / 720, document.fullscreenElement ? 4 : 1.38);
-      viewport.style.transform = `scale(${Math.max(0.25, s)})`;
+      const bare = document.fullscreenElement || MODE === 'preview';
+      const s = Math.min(window.innerWidth / 1280, (window.innerHeight - (bare ? 0 : 54)) / 720, bare ? 4 : 1.38);
+      viewport.style.transform = `scale(${Math.max(MODE === 'preview' ? 0.1 : 0.25, s)})`;
     }
     fitStage();
     window.addEventListener('resize', fitStage);
@@ -1723,10 +1879,25 @@
       else document.exitFullscreen?.();
     }
 
-    function openLightbox(src, title, cap) {
-      lbImg.src = src; lbImg.alt = title || '';
-      lbTitle.textContent = title || '';
-      lbCap.textContent = cap || '';
+    let lbList = [];
+    let lbAt = 0;
+    const ZOOMABLE = '.photo img, .phone-frame img, .wall-shot img, .p2-thumb img, .p13-ph img, .cal-shot img';
+    const shown = (el) => (el.checkVisibility ? el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true }) : !!el.offsetParent);
+    const capOf = (img) => [...(img.closest('.photo')?.querySelector('.photo-cap')?.childNodes || [])].map((n) => n.textContent.trim()).filter(Boolean).join(' · ');
+    // 一组 = 同一个图片翻页器里的图；否则是当前页上能看到的图
+    function groupOf(img) {
+      const mini = img.closest('.mini-gal');
+      if (mini) return { list: JSON.parse(mini.dataset.images).map((m) => ({ src: m.src, title: m.cap, cap: '' })), at: mini.galApi.index() };
+      const gal = img.closest('[data-gallery]');
+      const pool = gal
+        ? [...gal.querySelectorAll('.gallery-stage .photo img')]
+        : [...slides[current].querySelectorAll(ZOOMABLE)].filter((x) => !x.closest('[data-gallery], .mini-gal') && shown(x));
+      return { list: pool.map((x) => ({ src: x.src, title: x.alt, cap: capOf(x) })), at: Math.max(0, pool.indexOf(img)) };
+    }
+    function lbShow(i) {
+      const it = lbList[i];
+      lbAt = i;
+      const count = lbList.length > 1 ? `（${i + 1} / ${lbList.length}）` : '';
       const scroller = document.getElementById('lbScroll');
       lbImg.classList.remove('is-long');
       lbImg.onload = () => {
@@ -1734,17 +1905,109 @@
         const long = lbImg.naturalHeight / lbImg.naturalWidth > 2.4;
         lbImg.classList.toggle('is-long', long);
         scroller.scrollTop = 0;
-        if (!long) return;
-        lbTitle.textContent = `${title ? title + ' · ' : ''}上下滚动查看`;
-        scroller.focus({ preventScroll: true });
+        if (long) lbTitle.textContent = `${it.title ? it.title + ' · ' : ''}上下滚动查看${count}`;
       };
+      lbImg.src = it.src;
+      lbImg.alt = it.title || '';
+      lbTitle.textContent = `${it.title || ''}${count}`;
+      lbCap.textContent = it.cap || '';
+    }
+    function lbStep(dir) {
+      const n = lbAt + dir;
+      if (n >= lbList.length) { lbDialog.close(); return; }
+      if (n < 0) return;
+      lbShow(n);
+      if (!reduceMotion.matches) lbImg.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
+    }
+    function openLightbox(origin) {
+      const g = groupOf(origin);
+      lbList = g.list;
+      lbShow(g.at);
+      lbDialog.style.opacity = '0';
       lbDialog.showModal();
+      const scroller = document.getElementById('lbScroll');
       scroller.scrollTop = 0;
+      scroller.focus({ preventScroll: true });
+      lbImg.decode().catch(() => {}).then(() => {
+        lbDialog.style.opacity = '';
+        if (reduceMotion.matches) return;
+        const o = origin.getBoundingClientRect();
+        const d = lbDialog.getBoundingClientRect();
+        lbDialog.style.transformOrigin = `${o.left + o.width / 2 - d.left}px ${o.top + o.height / 2 - d.top}px`;
+        lbDialog.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
+      });
+    }
+
+    // ---------- 逐步圈出并放大关键信息 ----------
+    // .spot-col 的 data-spot 记录第几步圈哪里，坐标是截图宽高的比例
+    function spotlight(slide, s) {
+      slide.querySelectorAll('.spot-box, .spot-lens').forEach((n) => n.remove());
+      const cols = [...slide.querySelectorAll('.spot-col[data-spot]')];
+      const todo = cols.map((col) => JSON.parse(col.dataset.spot).filter((p) => p.s === s));
+      slide.classList.toggle('is-spot', todo.some((t) => t.length > 0));
+      cols.forEach((col, i) => {
+        col.classList.toggle('is-spot', todo[i].length > 0);
+        todo[i].forEach((p) => drawSpot(slide, col, p));
+      });
+    }
+    function drawSpot(slide, col, p) {
+      const host = col.querySelector('.phone-frame, .mini-gal');
+      const img = host.querySelector('img:not(.mini-ghost)');
+      const [nw, nh] = p.size;
+      const bw = img.clientWidth;
+      const bh = img.clientHeight;
+      if (!bw || !bh) return;
+      // object-fit: cover 时图片实际铺开的大小和偏移
+      const k = Math.max(bw / nw, bh / nh);
+      const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+      const ox = (bw - nw * k) * px;
+      const oy = (bh - nh * k) * py;
+      const tone = p.tone ? ` spot--${p.tone}` : '';
+      p.r.forEach(([rx, ry, rw, rh], i) => {
+        const x0 = Math.max(0, ox + rx * nw * k);
+        const y0 = Math.max(0, oy + ry * nh * k);
+        const x1 = Math.min(bw, ox + (rx + rw) * nw * k);
+        const y1 = Math.min(bh, oy + (ry + rh) * nh * k);
+        const box = document.createElement('div');
+        box.className = `spot-box${tone}`;
+        Object.assign(box.style, { left: `${img.offsetLeft + x0}px`, top: `${img.offsetTop + y0}px`, width: `${x1 - x0}px`, height: `${y1 - y0}px` });
+        host.appendChild(box);
+        if (i || p.lens === false) return;
+        // 放大镜放在这一栏靠页面中间的一侧
+        const zoom = slide.getBoundingClientRect().width / 1280;
+        const sr = slide.getBoundingClientRect();
+        const hr = host.getBoundingClientRect();
+        const cr = col.getBoundingClientRect();
+        const left = (cr.left - sr.left) / zoom;
+        const right = (cr.right - sr.left) / zoom;
+        const toRight = (left + right) / 2 < 640;
+        // 放大镜不盖标题区
+        const head = slide.querySelector('.slide-head');
+        const minTop = head ? (head.getBoundingClientRect().bottom - sr.top) / zoom + 8 : 104;
+        const maxH = Math.min(430, 646 - minTop);
+        let w = Math.min(470, rw * nw * 1.1, toRight ? 1242 - right - 14 : left - 14 - 38);
+        let h = (w * rh * nh) / (rw * nw);
+        if (h > maxH) { h = maxH; w = (h * rw * nw) / (rh * nh); }
+        const cy = (hr.top - sr.top) / zoom + img.offsetTop + (y0 + y1) / 2;
+        const lens = document.createElement('div');
+        lens.className = `spot-lens${tone}`;
+        Object.assign(lens.style, {
+          left: `${toRight ? right + 14 : left - 14 - w}px`,
+          top: `${Math.max(minTop, Math.min(646 - h, cy - h / 2))}px`,
+          width: `${w}px`,
+          height: `${h}px`,
+          backgroundImage: `url("${img.src}")`,
+          backgroundSize: `${w / rw}px ${h / rh}px`,
+          backgroundPosition: `${(-rx * w) / rw}px ${(-ry * h) / rh}px`,
+        });
+        slide.appendChild(lens);
+      });
     }
 
     function syncSteps() {
       const el = slides[current];
       const totalSteps = Number(el.dataset.steps || 0);
+      notify();
       if (!totalSteps) {
         stepInd.classList.remove('is-on');
         stepInd.innerHTML = '';
@@ -1762,8 +2025,14 @@
       const p9w = el.querySelector('#p9Wrap');
       if (p9w) p9w.classList.toggle('show-tmall', step >= 1);
 
-      // P4 brand reveal
-      if (el.querySelector('.p4-side')) el.classList.toggle('show-brands', step >= 1);
+      // 五磁石：第 1–5 步逐个点亮，第 6 步出品牌
+      if (el.classList.contains('p4')) {
+        const m = step >= 1 && step <= 5 ? step : 0;
+        if (m) el.dataset.mag = String(m); else delete el.dataset.mag;
+        el.querySelectorAll('.p4-list > div').forEach((d, i) => d.classList.toggle('is-cur', i + 1 === m));
+        el.querySelectorAll('.mg').forEach((g) => g.classList.toggle('is-cur', Number(g.dataset.m) === m));
+        el.classList.toggle('show-brands', step >= 6);
+      }
 
       // P12 row reveal
       el.querySelectorAll('.map-row[data-step]').forEach((r) => {
@@ -1772,13 +2041,30 @@
         r.classList.toggle('is-cur', rs === step);
       });
 
-      // P13 Frame 1 → Frame 2 → Frame 3 storyboard
+      // 首屏：第 3 步起出取舍一句，第 4 步六台并排
       const p13s = el.querySelector('#p13Stage');
-      if (p13s) p13s.dataset.f = String(Math.min(2, step));
+      if (p13s) {
+        p13s.dataset.f = String(Math.min(3, step));
+        el.classList.toggle('show-take', step >= 2);
+      }
 
       // P14 dual screenshot reveal
       const p14s = el.querySelector('#p14Stage');
       if (p14s) p14s.classList.toggle('show-more', step >= 1);
+
+      // 活动日历：第 2 步出建议
+      if (el.classList.contains('p10')) el.classList.toggle('show-reco', step >= 1);
+      // 结算页：第 3 步起盒马换到第二张
+      const g16 = el.classList.contains('p16') && el.querySelector('.mini-gal')?.galApi;
+      if (g16) { const want = step >= 3 ? 1 : 0; if (g16.index() !== want) g16.show(want, want ? 1 : -1); }
+      // 行业体检：当前圈出的证据对应哪条优势
+      el.querySelectorAll('li[data-hl]').forEach((li) => li.classList.toggle('is-cur', Number(li.dataset.hl) === step));
+      // 优先级：0 只出 P0，1 加 P1，2 加“不做”
+      if (el.classList.contains('p19')) el.dataset.lv = String(Math.min(2, step));
+      // 下一步：依次聚焦三组
+      const fg = el.querySelector('.focus-group');
+      if (fg) { if (step) fg.dataset.focused = String(step); else delete fg.dataset.focused; }
+      spotlight(el, step);
     }
 
     const galleriesOf = (slide) => [...slide.querySelectorAll('[data-gallery], .mini-gal')].filter((el) => el.galApi);
@@ -1820,6 +2106,9 @@
       progress.style.transform = `scaleX(${(idx + 1) / slides.length})`;
       notesText.textContent = slides[idx].dataset.notes || '';
       [...ovGrid.children].forEach((c, i) => c.classList.toggle('is-cur', i === idx));
+      pinned = '';
+      highlight('');
+      if (MODE === 'deck') history.replaceState(null, '', `#${idx + 1}`);
       syncSteps();
     }
 
@@ -1861,16 +2150,45 @@
       });
     });
 
-    // Click slide background to advance internal steps / in-page images
+    // 点空白处 = 按一次 →（先走步骤，再翻页内图片，最后换页）
+    const NOT_BLANK = 'button, a, input, img, .p3-tab, .photo, .p2-thumb, .cal-shot, .p13-ph, .phone-frame, .wall-shot, .gallery, .mini-gal, .prio-row, .p4-list > div, .p19 .dot, [data-focus]';
     slides.forEach((s) => {
-      const hasMini = !!s.querySelector('.mini-gal');
-      if (!s.dataset.steps && !hasMini) return;
       s.addEventListener('click', (e) => {
-        if (e.target.closest('button, img, .p3-tab, .photo, .p2-thumb, .cal-shot, .p13-ph')) return;
-        const total = Number(s.dataset.steps || 0);
-        if (step < total - 1) { step++; syncSteps(); return; }
-        if (hasMini) stepGallery(1);
+        if (e.target.closest(NOT_BLANK) || String(window.getSelection())) return;
+        nextAction();
       });
+    });
+
+    // 五磁石：点列表项直接跳到那个磁石
+    document.querySelectorAll('.p4 .p4-list > div').forEach((d, i) => {
+      d.addEventListener('click', () => { step = i + 1; syncSteps(); });
+    });
+
+    // 优先级页：行与点联动高亮
+    function highlight(ns) {
+      const page = document.querySelector('.p19');
+      const set = ns ? ns.split(' ') : [];
+      page.classList.toggle('has-hl', set.length > 0);
+      page.querySelectorAll('[data-n]').forEach((el) => el.classList.toggle('is-hl', el.dataset.n.split(' ').some((n) => set.includes(n))));
+    }
+    document.querySelectorAll('.p19 [data-n]').forEach((el) => {
+      el.addEventListener('mouseenter', () => highlight(el.dataset.n));
+      el.addEventListener('mouseleave', () => highlight(pinned));
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pinned = pinned === el.dataset.n ? '' : el.dataset.n;
+        highlight(pinned);
+      });
+    });
+
+    // 拍板页：附录入口
+    document.querySelectorAll('[data-goto]').forEach((b) => {
+      b.addEventListener('click', () => go(slides.findIndex((s) => s.id === b.dataset.goto), 0));
+    });
+
+    // 图上的动线：点一下重播
+    document.querySelectorAll('.photo.route').forEach((r) => {
+      r.addEventListener('click', () => r.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 0; a.play(); }));
     });
 
     // P3 direct tab switch
@@ -1882,7 +2200,7 @@
     slides.forEach((s, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'ov-card' + (i === 0 ? ' ov-card--red' : '');
+      b.className = 'ov-card' + (i === 0 || s.classList.contains('p-close') ? ' ov-card--red' : '');
       b.innerHTML = `<small>${String(i + 1).padStart(2, '0')} · ${s.dataset.part}</small><b>${s.dataset.title}</b>`;
       b.addEventListener('click', () => { ovDialog.close(); go(i, 0); });
       ovGrid.appendChild(b);
@@ -1891,16 +2209,15 @@
     // Focus-group spotlight
     document.querySelectorAll('.focus-group [data-focus]').forEach((item) => {
       item.addEventListener('click', () => {
-        const g = item.closest('.focus-group');
-        const id = item.dataset.focus;
-        if (g.dataset.focused === id) delete g.dataset.focused;
-        else g.dataset.focused = id;
+        const id = Number(item.dataset.focus);
+        step = step === id ? 0 : id;
+        syncSteps();
       });
     });
 
     // 页内图片切换过渡：dir = 1 向后翻、-1 向前翻、0 不做动画（换页复位、首次渲染）
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const SWAP = { duration: 480, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' };
+    const SWAP = { duration: 560, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' };
     function swapAnim(inEl, outEl, dir, done) {
       inEl.animate([{ opacity: 0, transform: `translateX(${dir * 36}px) scale(1.03)` }, { opacity: 1, transform: 'none' }], SWAP);
       const out = outEl.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${dir * -36}px)` }], { ...SWAP, fill: 'forwards' });
@@ -1928,6 +2245,7 @@
         }
         tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === gi)));
         countEl.textContent = `${gi + 1} / ${items.length}`;
+        notify();
       };
       gal.galApi = { len: items.length, index: () => gi, show };
       gal.querySelector('.gal-nav--prev').addEventListener('click', (e) => { e.stopPropagation(); show(gi - 1, -1); });
@@ -1960,6 +2278,7 @@
         img.src = imgs[mi].src; img.alt = imgs[mi].cap;
         cap.textContent = imgs[mi].cap;
         [...dots.children].forEach((d, i) => d.setAttribute('aria-selected', String(i === mi)));
+        notify();
         if (!ghost) return;
         // 新图解码完再开始过渡，避免闪白
         img.style.opacity = '0';
@@ -1977,19 +2296,16 @@
         d.addEventListener('click', (e) => { e.stopPropagation(); render(i, Math.sign(i - mi)); });
         dots.appendChild(d);
       });
-      img.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(imgs[mi].src, imgs[mi].cap, ''); });
+      img.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(img); });
       el.append(img, cap, dots);
       el.galApi = { len: imgs.length, index: () => mi, show: render };
       render(0);
     });
 
     // Lightbox on all photos/phones/wall shots/thumbs
-    document.querySelectorAll('.photo img, .phone-frame img, .wall-shot img, .p2-thumb img, .p13-ph img, .cal-shot img').forEach((img) => {
-      img.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const cap = img.closest('.photo')?.querySelector('.photo-cap')?.innerText || '';
-        openLightbox(img.src, img.alt, cap);
-      });
+    document.querySelectorAll(ZOOMABLE).forEach((img) => {
+      if (img.closest('.mini-gal')) return;
+      img.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(img); });
     });
 
     document.getElementById('btnPrev').addEventListener('click', prevAction);
@@ -2012,24 +2328,191 @@
       }
     }
 
+    document.getElementById('btnPresent').addEventListener('click', openPresenter);
+
     window.addEventListener('keydown', (e) => {
+      if (MODE !== 'deck' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (blackout.classList.contains('is-on')) { e.preventDefault(); toggleBlackout(); return; }
-      if (ovDialog.open || lbDialog.open) return;
       const k = e.key;
+      const forward = k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter';
+      const back = k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace';
+      // 键盘焦点停在按钮上时，空格和回车仍然是按这个按钮
+      if ((k === ' ' || k === 'Enter') && e.target.matches?.('button:focus-visible')) return;
+      if (lbDialog.open) {
+        // 放大图里：← → 看同组的上一张、下一张；↑ ↓ 留给长图滚动
+        if (forward && k !== 'ArrowDown') { e.preventDefault(); lbStep(1); }
+        else if (back && k !== 'ArrowUp') { e.preventDefault(); lbStep(-1); }
+        return;
+      }
+      if (ovDialog.open) return;
       const kl = k.toLowerCase();
       if (e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) { e.preventDefault(); go(current + (k === 'ArrowRight' ? 1 : -1), 0); }
-      else if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); nextAction(); }
-      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prevAction(); }
+      else if (forward) { e.preventDefault(); nextAction(); }
+      else if (back) { e.preventDefault(); prevAction(); }
       else if (k === 'Home') go(0, 0);
       else if (k === 'End') go(slides.length - 1, 0);
       else if (kl === 'f') toggleFullscreen();
       else if (kl === 'n') toggleNotes();
       else if (kl === 'g') ovDialog.showModal();
+      else if (kl === 'p') openPresenter();
       else if (kl === 'b' || k === '.') { e.preventDefault(); toggleBlackout(); }
     });
 
-    applySlide(0, 0);
+    // ---------- 全屏时静止 2 秒隐藏控制条 ----------
+    let idleTimer = 0;
+    function wake() {
+      document.body.classList.remove('is-idle');
+      clearTimeout(idleTimer);
+      if (document.fullscreenElement) idleTimer = setTimeout(() => document.body.classList.add('is-idle'), 2000);
+    }
+    document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('is-full', !!document.fullscreenElement); wake(); });
+    window.addEventListener('mousemove', wake);
+    window.addEventListener('pointerdown', wake);
+
+    // ---------- 演讲者视图 ----------
+    function openPresenter() {
+      if (presenterWin && !presenterWin.closed) { presenterWin.focus(); return; }
+      presenterWin = window.open(`${location.href.split(/[?#]/)[0]}?presenter`, 'deck-presenter', 'width=1180,height=760');
+      if (!presenterWin) {
+        notesText.textContent = '浏览器拦下了弹出窗口。请允许本页弹窗，再按一次 P。';
+        notesDrawer.classList.add('is-open');
+      }
+    }
+    // 放映状态变了就告诉演讲者窗口
+    function notify() {
+      if (notifyPending) return;
+      notifyPending = true;
+      queueMicrotask(() => {
+        notifyPending = false;
+        if (!presenterWin || presenterWin.closed) return;
+        const list = galleriesOf(slides[current]);
+        presenterWin.postMessage({
+          deck: 'state', index: current, step, galCur,
+          gal: list.map((g) => g.galApi.index()),
+          key: list.findIndex((g) => g.classList.contains('is-key')),
+        }, PEER);
+      });
+    }
+
+    window.addEventListener('message', (e) => {
+      const m = e.data;
+      if (!m || !m.deck) return;
+      if (MODE === 'deck' && presenterWin && e.source === presenterWin) {
+        if (m.deck === 'hello') notify();
+        else if (m.deck === 'cmd') {
+          if (m.cmd === 'next') nextAction();
+          else if (m.cmd === 'prev') prevAction();
+          else if (m.cmd === 'page') go(m.index, 0);
+        }
+      }
+      if (MODE === 'preview' && m.deck === 'show' && e.source === window.parent) {
+        applySlide(m.index, m.step);
+        const list = galleriesOf(slides[current]);
+        (m.gal || []).forEach((n, i) => list[i]?.galApi.show(n));
+        if (list[m.key]) markGallery(slides[current], list[m.key]);
+        spotlight(slides[current], step);
+      }
+    });
+
+    function initPresenter() {
+      document.title = '演讲者视图 · ' + document.title;
+      const meta = slides.map((s) => {
+        const notes = s.dataset.notes || '';
+        const t = notes.match(/（约\s*([\d.]+)\s*(分钟|秒)）/);
+        return {
+          title: s.dataset.title,
+          notes,
+          steps: Number(s.dataset.steps || 1),
+          gals: galleriesOf(s).map((g) => g.galApi.len),
+          secs: t ? Number(t[1]) * (t[2] === '分钟' ? 60 : 1) : 0,
+        };
+      });
+      const fmt = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+      const total = meta.reduce((a, m) => a + m.secs, 0);
+      const pv = document.createElement('div');
+      pv.className = 'pv';
+      pv.innerHTML = `
+        <div class="pv-top">
+          <b class="pv-title"></b><span class="pv-muted pv-step"></span><span class="pv-muted pv-plan"></span>
+          <span class="pv-time">00:00</span><button type="button" class="pv-reset">归零</button>
+        </div>
+        <div class="pv-main">
+          <div class="pv-col pv-view">
+            <span class="pv-muted">投屏中</span><div class="pv-frame"><iframe class="pv-now" title="当前页"></iframe></div>
+            <span class="pv-muted">按一次 → 之后</span><div class="pv-frame pv-frame--after"><iframe class="pv-after" title="下一步"></iframe></div>
+          </div>
+          <div class="pv-col"><span class="pv-muted">讲稿</span><div class="pv-notes"></div></div>
+        </div>
+        <div class="pv-bar"><button type="button" class="pv-prev">← 上一步</button><button type="button" class="pv-fwd">下一步 →</button><span class="pv-muted">← → 翻步骤和页内图片，Shift 加 ← → 直接换页</span></div>`;
+      document.body.appendChild(pv);
+      const $ = (sel) => pv.querySelector(sel);
+      const now = $('.pv-now');
+      const after = $('.pv-after');
+      let st = { index: 0, step: 0, galCur: 0, gal: [], key: -1 };
+
+      // 按一次 → 之后会看到什么：先走步骤，再翻页内图片，最后换页
+      function peek() {
+        const m = meta[st.index];
+        if (st.step < m.steps - 1) return { index: st.index, step: st.step + 1, gal: st.gal, key: st.key };
+        const gal = [...st.gal];
+        const g = st.galCur;
+        if (g < m.gals.length && gal[g] + 1 < m.gals[g]) { gal[g] += 1; return { index: st.index, step: st.step, gal, key: g }; }
+        if (g + 1 < m.gals.length) { gal[g + 1] = 0; return { index: st.index, step: st.step, gal, key: g + 1 }; }
+        return { index: Math.min(meta.length - 1, st.index + 1), step: 0, gal: [], key: -1 };
+      }
+      function render() {
+        const m = meta[st.index];
+        const upto = meta.slice(0, st.index + 1).reduce((a, x) => a + x.secs, 0);
+        $('.pv-title').textContent = `${st.index + 1} / ${meta.length}　${m.title}`;
+        $('.pv-step').textContent = m.steps > 1 ? `步骤 ${st.step + 1} / ${m.steps}` : '';
+        $('.pv-plan').textContent = m.secs ? `本页约 ${fmt(m.secs)}，讲完本页应到 ${fmt(upto)}，全程 ${fmt(total)}` : '备查页，不计时';
+        $('.pv-notes').textContent = m.notes;
+        now.contentWindow?.postMessage({ deck: 'show', index: st.index, step: st.step, gal: st.gal, key: st.key }, PEER);
+        after.contentWindow?.postMessage({ deck: 'show', ...peek() }, PEER);
+      }
+      const send = (msg) => window.opener?.postMessage(msg, PEER);
+      window.addEventListener('message', (e) => {
+        if (e.source !== window.opener || e.data?.deck !== 'state') return;
+        st = e.data;
+        render();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key;
+        if ((k === ' ' || k === 'Enter') && e.target.matches?.('button:focus-visible')) return;
+        if (e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) send({ deck: 'cmd', cmd: 'page', index: st.index + (k === 'ArrowRight' ? 1 : -1) });
+        else if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(k)) send({ deck: 'cmd', cmd: 'next' });
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) send({ deck: 'cmd', cmd: 'prev' });
+        else return;
+        e.preventDefault();
+      });
+      $('.pv-prev').addEventListener('click', () => send({ deck: 'cmd', cmd: 'prev' }));
+      $('.pv-fwd').addEventListener('click', () => send({ deck: 'cmd', cmd: 'next' }));
+      let t0 = Date.now();
+      const tick = () => { $('.pv-time').textContent = fmt((Date.now() - t0) / 1000); };
+      setInterval(tick, 500);
+      $('.pv-reset').addEventListener('click', () => { t0 = Date.now(); tick(); });
+      now.addEventListener('load', render);
+      after.addEventListener('load', render);
+      const base = location.href.split(/[?#]/)[0];
+      now.src = `${base}?preview`;
+      after.src = `${base}?preview`;
+      render();
+      if (window.opener) send({ deck: 'hello' });
+      else $('.pv-notes').textContent = '没有连上放映窗口。请在放映窗口按 P 打开演讲者视图。';
+    }
+
+    // ---------- 地址栏记页码 ----------
+    const pageFromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= slides.length ? n - 1 : -1; };
+    window.addEventListener('hashchange', () => { const i = pageFromHash(); if (MODE === 'deck' && i >= 0 && i !== current) go(i, 0, true); });
+
+    if (MODE === 'presenter') initPresenter();
+    else {
+      applySlide(Math.max(0, pageFromHash()), 0);
+      // 字体换上后版面可能有 1–2px 变化，重新定位圈框
+      document.fonts?.ready.then(() => syncSteps());
+    }
   </script>
 </body>
 </html>
