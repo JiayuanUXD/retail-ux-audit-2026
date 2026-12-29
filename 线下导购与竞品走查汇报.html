@@ -453,12 +453,14 @@
     /* P9 L-type prototype left + rules center + animated Tmall reveal right */
     /* P9：开始时原型 + 文字居中；点击后右侧图片展开，整体随之左移 */
     .p9-wrap { display: flex; justify-content: center; align-items: stretch; flex: 1; min-height: 0; }
-    .p9-wrap > :first-child { flex: 0 0 248px; }
-    .p9-wrap > :nth-child(2) { flex: 0 0 440px; margin-left: 48px; }
+    .p9-photos { flex: 0 0 220px; margin-right: 24px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .p9-shots { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .p9-proto { flex: 0 0 248px; }
+    .p9-rules { flex: 0 0 380px; margin-left: 32px; }
     .p9-wrap .rule { border-top: 0; padding-top: 0; }
     .p9-tmall { flex: 0 0 auto; width: 0; margin-left: 0; overflow: hidden; opacity: 0; transform: translateX(32px) scale(0.96); transition: width var(--t-slow) var(--ease), margin-left var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); display: flex; flex-direction: column; gap: 8px; min-height: 0; }
     .p9-tmall > * { min-width: 240px; }
-    .p9-wrap.show-tmall .p9-tmall { width: 240px; margin-left: 48px; opacity: 1; transform: translateX(0) scale(1); }
+    .p9-wrap.show-tmall .p9-tmall { width: 240px; margin-left: 32px; opacity: 1; transform: translateX(0) scale(1); }
 
     /* P10 Member-day real screenshot cards */
     .cal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; flex: 1; min-height: 0; }
@@ -514,11 +516,6 @@
     .p13-stage[data-f="1"] .p13-grp[data-g="1"] { transform: translateX(644px); opacity: 1; }
     .p13-stage[data-f="1"] .p13-grp[data-g="2"] { transform: translateX(1240px); opacity: 0; pointer-events: none; }
     /* Frame 3: 3 groups evenly distributed, each pair tucked front/back overlap */
-    .p13-stage[data-f="2"] .p13-grp[data-g="0"] { transform: translateX(18px); opacity: 1; }
-    .p13-stage[data-f="2"] .p13-grp[data-g="1"] { transform: translateX(416px); opacity: 1; }
-    .p13-stage[data-f="2"] .p13-grp[data-g="2"] { transform: translateX(814px); opacity: 1; }
-    .p13-stage[data-f="2"] .p13-ph--a { transform: translateX(-40px) scale(0.95); z-index: 2; }
-    .p13-stage[data-f="2"] .p13-ph--b { transform: translateX(42px) scale(0.90); opacity: 0.56; filter: saturate(0.75); z-index: 1; }
 
     /* P14 Dual-phone reveal per column */
     .p14-pair { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
@@ -631,7 +628,7 @@
     .p18.is-spot li[data-hl].is-cur { opacity: 1; }
 
     /* 优先级：分步出点，点与行联动 */
-    .p19 .prio-row { cursor: pointer; border-radius: 6px; transition: opacity var(--t-mid) var(--ease), background var(--t-fast) var(--ease); }
+    .p19 .prio-row { flex: 1; cursor: pointer; border-radius: 6px; transition: opacity var(--t-mid) var(--ease), background var(--t-fast) var(--ease); }
     .p19 .dot, .p19 text[data-tier] { transition: opacity var(--t-mid) var(--ease); }
     .p19 .dot { cursor: pointer; }
     .p19.has-hl .dot:not(.is-hl) { opacity: 0.3; }
@@ -725,7 +722,7 @@
 
       <!-- 02 · 两个问题，先说结论 -->
       <section class="slide slide--light" data-part="01 · 结论" data-title="两个问题，先说结论" data-steps="3"
-        data-notes="（约1分钟）先说结论，两个问题分三步讲，每按一次 → 出一个答案。第一，线下能不能学：值得学，但不能照搬。要学的是顺路打动人、帮人少做决定，线上对应的主战场是分类端架、商品卡和收银台。第二，竞品怎么做：大致分三派，拼多多、朴朴拼低价催单；盒马、山姆、宜家拼信任和场景；抖音、七鲜拼视频和 AI。所以建议自家 App 保住现在的导购效率，先做五项低打扰的改动：信任型商卡、搜索属性筛选、买中即搭、L 型分类端架、精简购物车满减层级。">
+        data-notes="（约1分钟）先说结论，两个问题分三步讲，每按一次 → 出一个答案。第一，线下能不能学：值得学，但不能照搬。要学的是顺路打动人、帮人少做决定，线上对应的主战场是分类端架、商品卡和收银台。第二，竞品怎么做：效率都不弱，购买欲没人做全。直接对标的几家强在找货、复购和履约，感官内容偏少；货架标杆靠价格、榜单和货架陈列推货；跨界参照里，宜家给场景，抖音给内容。所以建议自家 App 保住现在的导购效率，先做四项低打扰的改动：信任型商卡、买中即搭、L 型分类端架、视频/POP 头图。">
         <div class="slide-head">
           <div class="eyebrow">01 · Conclusion</div>
           <h2 class="h2">两个问题，先说结论</h2>
@@ -747,29 +744,28 @@
             <div class="rule p2-col" data-step="1">
               <div class="p2-q"><span class="idx">问题二</span><b>混合电商和标杆竞品在怎么做？</b></div>
               <div class="p2-ans">
-                <div class="col-h">11 家分化为三派</div>
+                <div class="col-h">效率都不弱，购买欲没人做全</div>
                 <ul class="list list--n">
-                  <li><strong>拼低价催单：</strong>拼多多、朴朴</li>
-                  <li><strong>拼信任与场景：</strong>盒马、山姆、宜家</li>
-                  <li><strong>拼视频与 AI：</strong>抖音、七鲜</li>
+                  <li><strong>直接对标：</strong>强在找货、复购和履约，感官内容偏少</li>
+                  <li><strong>货架标杆：</strong>用价格、榜单和货架陈列推货</li>
+                  <li><strong>跨界参照：</strong>宜家给场景，抖音给内容</li>
                 </ul>
                 <div class="p2-media">
-                  <div class="p2-thumb"><img src="presentation-assets/opt/app/pinduoduo__1-3-home.jpg" alt="拼多多首页"/><span>低价 · 拼多多</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/opt/app/pinduoduo__1-3-home.jpg" alt="拼多多首页"/><span>价格 · 拼多多</span></div>
                   <div class="p2-thumb"><img src="presentation-assets/sam-discovery.jpg" alt="山姆发现页"/><span>信任 · 山姆</span></div>
-                  <div class="p2-thumb"><img src="presentation-assets/hema-detail-video.jpg" alt="盒马详情视频"/><span>视频 · 盒马</span></div>
+                  <div class="p2-thumb"><img src="presentation-assets/hema-detail-video.jpg" alt="盒马详情视频"/><span>做菜视频 · 盒马</span></div>
                 </div>
               </div>
             </div>
             <div class="rule rule--g p2-col" data-step="2">
               <div class="p2-q"><span class="idx idx--g">所以建议</span><b>保住导购效率，补上购买欲</b></div>
               <div class="p2-ans">
-                <div class="col-h">先做这 5 项</div>
+                <div class="col-h">先做这 4 项</div>
                 <ol class="p2-p0">
                   <li>信任型商卡</li>
-                  <li>搜索属性筛选</li>
                   <li>买中即搭</li>
                   <li>L 型分类端架</li>
-                  <li>精简购物车满减层级</li>
+                  <li>视频/POP 头图</li>
                 </ol>
                 <div class="p2-media">
                   <div class="p2-thumb"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/><span>信任卡</span></div>
@@ -1216,8 +1212,8 @@
       </section>
 
       <!-- 09 · 进店 · 首屏 -->
-      <section class="slide slide--light p13" data-part="04 · 进店" data-stage="进店" data-title="首屏留给促销，还是氛围？" data-steps="4"
-        data-notes="（约1分钟）首屏到底给促销还是给氛围，市场上分三档，分三步看。第一档是拼多多和天猫超市，促销约占八成。按一次 →，第二档是自家 App和盒马，五成半左右。再按一次，第三档是七鲜和宜家，只有四分之一左右。没有绝对对错，关键是想清楚首屏这一眼要让用户记住价格，还是记住场景。自家约 55%，居中。再按一次 →，六台手机并排对比。">
+      <section class="slide slide--light p13" data-part="04 · 进店" data-stage="进店" data-title="首屏留给促销，还是氛围？" data-steps="3"
+        data-notes="（约1分钟）首屏到底给促销还是给氛围，市场上分三档，分三步看。第一档是拼多多和天猫超市，促销约占八成。按一次 →，第二档是自家 App和盒马，五成半左右。再按一次，第三档是七鲜和山姆，只有四分之一左右，六台手机并排对比。没有绝对对错，关键是想清楚首屏这一眼要让用户记住价格，还是记住场景。自家约 55%，居中。">
         <div class="slide-head">
           <div class="eyebrow">04 · Home Screen</div>
           <h2 class="h2 anim">首屏留给促销，还是氛围？</h2>
@@ -1247,10 +1243,10 @@
             <div class="p13-grp" data-g="2">
               <div class="p13-pair">
                 <div class="p13-ph p13-ph--a"><img src="presentation-assets/qixian-home-new.jpg" alt="七鲜最新首页"/></div>
-                <div class="p13-ph p13-ph--b"><img src="presentation-assets/opt/app/yijia__1-3-home.jpg" alt="宜家首页"/></div>
+                <div class="p13-ph p13-ph--b"><img src="presentation-assets/sam-home.jpg" alt="山姆首页"/></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>七鲜 / 宜家</strong><span class="p13-v">首屏促销占比 <b>~25%</b></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><strong>七鲜 / 山姆</strong><span class="p13-v">首屏促销占比 <b>~25%</b></span></div>
                 <div class="meter"><i style="width:25%"></i></div>
               </div>
             </div>
@@ -1263,15 +1259,23 @@
 
       <!-- 10 · 逛 · L 型端架 -->
       <section class="slide slide--light" data-part="04 · 逛" data-stage="逛" data-title="L 型分类页如何做“不错过”端架" data-steps="2"
-        data-notes="（约1分钟）即时电商的分类页基本都是 L 型，效率高，但容易从头滑到尾、什么都没记住。左边是端架原型，在顶部放一个主推端架，列表中间插一张卡。落地就四条：一级类目顶部放端架；左侧竖栏加轻角标；右侧第 4 到 6 位插卡，每 12 个商品最多一张；往下浏览时顶架自动收起，不影响找货。再按一次 →，看天猫超市臻选的实际做法。">
+        data-notes="（约1分钟）即时电商的分类页基本都是 L 型，效率高，但容易从头滑到尾、什么都没记住。最左边是 Apio 门店的三种端架：品牌、季节、组合，走到货架尽头一眼记住一件事。旁边是搬到 App 里的端架原型，在顶部放一个主推端架，列表中间插一张卡。落地就四条：一级类目顶部放端架；左侧竖栏加轻角标；右侧第 4 到 6 位插卡，每 12 个商品最多一张；往下浏览时顶架自动收起，不影响找货。再按一次 →，看天猫超市臻选的实际做法。">
         <div class="slide-head">
           <div class="eyebrow">04 · L-Layout Category End Caps</div>
           <h2 class="h2 anim">L 型分类页如何做<span class="brand">“不错过”端架</span></h2>
         </div>
         <div class="slide-body">
           <div class="p9-wrap" id="p9Wrap">
-            <!-- Left: L-type Prototype -->
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="p9-photos">
+              <div class="p9-shots">
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2936.jpg" alt="HARIBO 品牌端架"/><div class="photo-cap"><b>品牌端架</b></div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2934.jpg" alt="保暖保湿季节端架"/><div class="photo-cap"><b>季节端架</b></div></div>
+                <div class="photo"><img src="presentation-assets/opt/offline/IMG_2943.jpg" alt="荞麦面配面露的组合端架"/><div class="photo-cap"><b>组合端架</b></div></div>
+              </div>
+              <div style="text-align:center;font-size:11.5px;color:var(--sub);">线下端架实拍</div>
+            </div>
+            <!-- L-type Prototype -->
+            <div class="p9-proto" style="display:flex;flex-direction:column;gap:8px;min-height:0;">
               <div class="l-phone">
                 <div class="lp-top">
                   <div class="lp-cat is-on">零食</div><div class="lp-cat">乳品</div><div class="lp-cat">水果</div><div class="lp-cat">熟食</div>
@@ -1296,7 +1300,7 @@
               <div style="text-align:center;font-size:11.5px;color:var(--brand);">L 型端架原型</div>
             </div>
             <!-- Right/Center: Rules + compact real L-type switcher -->
-            <div style="display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;">
+            <div class="p9-rules" style="display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;">
               <div class="rule rule--g">
                 <div class="idx idx--g">L 型落地 4 条</div>
                 <ul class="list list--g" style="font-size:14.5px;gap:11px;">
@@ -1422,8 +1426,8 @@
       </section>
 
       <!-- 13 · 看商品 · 商卡 -->
-      <section class="slide slide--light p15" data-part="04 · 看商品" data-stage="看商品" data-steps="6" data-title="逛的过程，接触最多的是商卡"
-        data-notes="（约1分钟）逛的过程里，用户接触最多的是商卡，它相当于线上的货架位、价签和爆炸贴三合一。这里并排放了五家：自家 App用人气榜和热卖插卡；盒马打自有品牌和回购榜；山姆写买过 N 次、仅剩 N 件；小象用专题头图加双列大图；拼多多一张卡堆四到六个标，已经过载。结论是：帮人建立信任的信息，比促销贴更有用。按 → 依次放大每一家：自家的人气榜插卡，盒马的回头客和回购榜，山姆的好评与榜单，小象的专题头图，拼多多一张卡上的多个标签。">
+      <section class="slide slide--light p15" data-part="04 · 看商品" data-stage="看商品" data-title="逛的过程，接触最多的是商卡"
+        data-notes="（约1分钟）逛的过程里，用户接触最多的是商卡，它相当于线上的货架位、价签和爆炸贴三合一。这里并排放了五家：自家 App用人气榜和热卖插卡；盒马打自有品牌和回购榜；山姆写买过 N 次、仅剩 N 件；小象用专题头图加双列大图；拼多多一张卡堆四到六个标，已经过载。结论是：帮人建立信任的信息，比促销贴更有用。">
         <div class="slide-head">
           <div class="eyebrow">04 · Product Cards</div>
           <h2 class="h2 anim">逛的过程，接触最多的是<span class="brand">商卡</span></h2>
@@ -1431,23 +1435,23 @@
         </div>
         <div class="slide-body">
           <div class="grid g-5" style="flex:1;min-height:0;gap:14px;">
-            <div class="spot-col" style="--gap:8px" data-spot='[{"s":1,"r":[[0.51,0.773,0.468,0.227],[0.038,0.727,0.77,0.032]],"size":[780,1694]}]'>
+            <div class="spot-col" style="--gap:8px">
               <div class="phone-frame"><img src="presentation-assets/dd-egg-cards.jpg" alt="叮咚商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>叮咚买菜</strong><span class="own">自家</span><br/><span style="color:var(--sub)">人气榜/热卖插卡</span></div>
             </div>
-            <div class="spot-col" style="--gap:8px" data-spot='[{"s":2,"r":[[0.282,0.358,0.44,0.09]],"size":[780,1694],"tone":"good"}]'>
+            <div class="spot-col" style="--gap:8px">
               <div class="phone-frame"><img src="presentation-assets/hema-egg-results.jpg" alt="盒马商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>盒马</strong><br/><span style="color:var(--dd-green)">8/10 自有 · 回购榜</span></div>
             </div>
-            <div class="spot-col" style="--gap:8px" data-spot='[{"s":3,"r":[[0.318,0.366,0.5,0.108]],"size":[780,1694],"tone":"good"}]'>
+            <div class="spot-col" style="--gap:8px">
               <div class="phone-frame"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>山姆</strong><br/><span style="color:var(--dd-green)">买过N次 · 仅剩N件</span></div>
             </div>
-            <div class="spot-col" style="--gap:8px" data-spot='[{"s":4,"r":[[0.01,0.08,0.98,0.228]],"size":[496,1080]}]'>
+            <div class="spot-col" style="--gap:8px">
               <div class="phone-frame"><img src="presentation-assets/opt/app/补拍__xiaoxiang-补拍__3-3-eggs-scroll1.jpg" alt="小象商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>小象超市</strong><br/><span style="color:var(--sub)">专题头图 + 双列大图</span></div>
             </div>
-            <div class="spot-col" style="--gap:8px" data-spot='[{"s":5,"r":[[0.006,0.193,0.49,0.305]],"size":[496,1080],"tone":"bad"}]'>
+            <div class="spot-col" style="--gap:8px">
               <div class="phone-frame"><img src="presentation-assets/opt/app/pinduoduo__3-3-eggs-scroll1.jpg" alt="拼多多商卡"/></div>
               <div style="text-align:center;font-size:12px;"><strong>拼多多</strong><br/><span style="color:var(--brand)">4–6 标过载警示</span></div>
             </div>
@@ -1504,27 +1508,27 @@
       </section>
 
       <!-- 15 · 结算 · 购物车凑单 -->
-      <section class="slide slide--light p16" data-part="04 · 结算" data-stage="结算" data-steps="6" data-title="购物车凑单：线上最强的二次加购"
-        data-notes="（约1分钟）购物车是线上最强的二次加购场景，四种做法。自家 App在车里直接凑，满减、降价和合并套餐放在一起；盒马给一个阶梯凑单助手，按差多少钱挑商品；京东单开一个凑单页，按满减分组，还能搜索筛选；山姆按三种配送方式把购物车分开。共同点是把差多少、买什么说清楚，让用户少算账。按 → 依次放大：自家的换购条和降价提示，盒马的差额提示和阶梯进度条，京东的满减分组，山姆的配送分层。">
+      <section class="slide slide--light p16" data-part="04 · 结算" data-stage="结算" data-title="购物车凑单：线上最强的二次加购"
+        data-notes="（约1分钟）购物车是线上最强的二次加购场景，四种做法。自家 App在车里直接凑，满减、降价和合并套餐放在一起；盒马给一个阶梯凑单助手，按差多少钱挑商品；京东单开一个凑单页，按满减分组，还能搜索筛选；山姆按三种配送方式把购物车分开。共同点是把差多少、买什么说清楚，让用户少算账。">
         <div class="slide-head">
           <div class="eyebrow">04 · Cart &amp; Add-On</div>
           <h2 class="h2 anim">购物车凑单：线上最强的二次加购</h2>
         </div>
         <div class="slide-body">
           <div class="grid g-4" style="flex:1;min-height:0;gap:18px;">
-            <div class="spot-col" style="--gap:10px" data-spot='[{"s":1,"r":[[0.022,0.181,0.956,0.182],[0.296,0.764,0.44,0.021]],"size":[780,1694]}]'>
+            <div class="spot-col" style="--gap:10px">
               <div class="phone-frame"><img src="presentation-assets/dd-cart.jpg" alt="叮咚购物车凑单"/></div>
               <div><div class="idx idx--n">叮咚 · 车内并行<span class="own">自家</span></div><p class="col-p" style="font-size:12px;">3 套满减 + 降价 ¥0.5 + 合并套餐</p></div>
             </div>
-            <div class="spot-col" style="--gap:10px" data-spot='[{"s":2,"img":0,"r":[[0.024,0.154,0.952,0.058]],"size":[780,1694]},{"s":3,"img":1,"r":[[0.024,0.154,0.952,0.1]],"size":[780,1694]}]'>
-              <div class="mini-gal" style="background:transparent;" data-images='[{"src":"presentation-assets/hema-addon.jpg","cap":"运费段位凑单"},{"src":"presentation-assets/hema-addon2.jpg","cap":"阶梯折扣进度条"}]'></div>
+            <div class="spot-col" style="--gap:10px">
+              <div class="mini-gal" data-click-only style="background:transparent;" data-images='[{"src":"presentation-assets/hema-addon.jpg","cap":"运费段位凑单"},{"src":"presentation-assets/hema-addon2.jpg","cap":"阶梯折扣进度条"}]'></div>
               <div><div class="idx idx--n">盒马 · 阶梯助手</div><p class="col-p" style="font-size:12px;">按差额挑品 · 2件8.8→3件8.5折</p></div>
             </div>
-            <div class="spot-col" style="--gap:10px" data-spot='[{"s":4,"r":[[0.022,0.133,0.956,0.147]],"size":[497,1080]}]'>
+            <div class="spot-col" style="--gap:10px">
               <div class="phone-frame"><img src="presentation-assets/opt/app/jd__5-2-fill-order-scroll1.jpg" alt="京东独立凑单页"/></div>
               <div><div class="idx idx--n">京东 · 独立凑单页</div><p class="col-p" style="font-size:12px;">满减分组 + 专属搜索筛选</p></div>
             </div>
-            <div class="spot-col" style="--gap:10px" data-spot='[{"s":5,"r":[[0.026,0.106,0.59,0.108]],"size":[780,1694]}]'>
+            <div class="spot-col" style="--gap:10px">
               <div class="phone-frame"><img src="presentation-assets/sam-cart.jpg" alt="山姆购物车"/></div>
               <div><div class="idx idx--n">山姆 · 履约分池</div><p class="col-p" style="font-size:12px;">3 种配送分层，原商品不默认选</p></div>
             </div>
@@ -1535,8 +1539,8 @@
       </section>
 
       <!-- 16 · 行业体检 -->
-      <section class="slide slide--light p18" data-part="05 · 行业体检" data-steps="4" data-title="生鲜即时电商共性：强导购效率，弱感官与买中"
-        data-notes="（约1分钟）把视角放大到整个生鲜即时电商，看了自家 App、小象、盒马、朴朴、山姆、七鲜六家。大家的长处很一致，都在导购效率：找货快、凑单准、到货时间和新鲜度说得清。短板也很一致，在购买欲：除盒马外少有做菜视频和原料科普，没法替代试吃；买中即搭出现得太晚，多数要到加购之后；分类页缺端架，活动节奏也不够稳定。这几块正是机会。按 → 依次圈出三条优势的证据：小象和朴朴的底纹词，盒马提单页的顺手买，自家详情的生产日期与溯源、山姆的送达时间。">
+      <section class="slide slide--light p18" data-part="05 · 行业体检" data-title="生鲜即时电商共性：强导购效率，弱感官与买中"
+        data-notes="（约1分钟）把视角放大到整个生鲜即时电商，看了自家 App、小象、盒马、朴朴、山姆、七鲜六家。大家的长处很一致，都在导购效率：找货快、凑单准、到货时间和新鲜度说得清。短板也很一致，在购买欲：除盒马外少有做菜视频和原料科普，没法替代试吃；买中即搭出现得太晚，多数要到加购之后；分类页缺端架，活动节奏也不够稳定。这几块正是机会。">
         <div class="slide-head" style="margin-bottom:14px;">
           <div class="eyebrow">05 · Instant Retail Audit</div>
           <h2 class="h2-sm">生鲜即时电商共性：强<span class="green">导购效率</span>，弱<span class="brand">感官与买中</span></h2>
@@ -1565,23 +1569,23 @@
             <span style="grid-column:1/3">首页</span><span style="grid-column:3">逛 / AI</span><span style="grid-column:4/6">详情</span><span style="grid-column:6">提单页</span>
           </div>
           <div class="grid g-6" style="flex:1;min-height:0;gap:12px;">
-            <div class="spot-col" style="--gap:5px" data-spot='[{"s":1,"r":[[0.032,0.102,0.936,0.045]],"size":[780,1694],"tone":"good","lens":false}]'><div class="phone-frame"><img src="presentation-assets/xiaoxiang-home.jpg" alt="小象首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">① 小象 · 首页</span></div>
-            <div class="spot-col" style="--gap:5px" data-spot='[{"s":1,"r":[[0.019,0.087,0.962,0.044]],"size":[780,1694],"tone":"good"}]'><div class="phone-frame"><img src="presentation-assets/pupu-home.jpg" alt="朴朴首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">② 朴朴 · 首页</span></div>
-            <div class="spot-col" style="--gap:5px" data-spot='[]'><div class="phone-frame"><img src="presentation-assets/opt/app/qixian__2-4-hotpot-after.jpg" alt="七鲜 AI 配菜"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">③ 七鲜 · AI 配菜</span></div>
-            <div class="spot-col" style="--gap:5px" data-spot='[{"s":3,"r":[[0.036,0.771,0.928,0.09]],"size":[780,1694],"tone":"good"}]'><div class="phone-frame"><img src="presentation-assets/dd-ai-detail.jpg" alt="叮咚详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">④ 叮咚 · 详情<span class="own">自家</span></span></div>
-            <div class="spot-col" style="--gap:5px" data-spot='[{"s":3,"r":[[0.142,0.804,0.808,0.063]],"size":[780,1694],"tone":"good","lens":false}]'><div class="phone-frame"><img src="presentation-assets/sam-beef-detail.jpg" alt="山姆详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">⑤ 山姆 · 详情</span></div>
-            <div class="spot-col" style="--gap:5px" data-spot='[{"s":2,"r":[[0.028,0.428,0.944,0.213]],"size":[780,1694],"tone":"good"}]'><div class="phone-frame"><img src="presentation-assets/hema-confirm.jpg" alt="盒马提单"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">⑥ 盒马 · 提单页</span></div>
+            <div class="spot-col" style="--gap:5px"><div class="phone-frame"><img src="presentation-assets/xiaoxiang-home.jpg" alt="小象首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">① 小象 · 首页</span></div>
+            <div class="spot-col" style="--gap:5px"><div class="phone-frame"><img src="presentation-assets/pupu-home.jpg" alt="朴朴首页"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">② 朴朴 · 首页</span></div>
+            <div class="spot-col" style="--gap:5px"><div class="phone-frame"><img src="presentation-assets/opt/app/qixian__2-4-hotpot-after.jpg" alt="七鲜 AI 配菜"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">③ 七鲜 · AI 配菜</span></div>
+            <div class="spot-col" style="--gap:5px"><div class="phone-frame"><img src="presentation-assets/dd-ai-detail.jpg" alt="叮咚详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">④ 叮咚 · 详情<span class="own">自家</span></span></div>
+            <div class="spot-col" style="--gap:5px"><div class="phone-frame"><img src="presentation-assets/sam-beef-detail.jpg" alt="山姆详情"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">⑤ 山姆 · 详情</span></div>
+            <div class="spot-col" style="--gap:5px"><div class="phone-frame"><img src="presentation-assets/hema-confirm.jpg" alt="盒马提单"/></div><span style="text-align:center;font-size:10.5px;color:var(--sub);">⑥ 盒马 · 提单页</span></div>
           </div>
         </div>
         <div class="slide-num">16 / 22</div>
       </section>
 
       <!-- 17 · 优先级 -->
-      <section class="slide slide--light p19" data-part="05 · 优先级" data-title="先做 5 项低打扰、高收益的改动" data-steps="3"
-        data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。按 → 依次出 P0、P1、不做三组。P0 五项打扰低、见效快：信任型商卡、搜索属性筛选、买中即搭、L 型分类端架、精简购物车满减层级。P1 五项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、AI 配菜一键加购、提单页本单立省加透明榜单。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。点某一行或某个点，两边一起高亮。">
+      <section class="slide slide--light p19" data-part="05 · 优先级" data-title="先做 4 项低打扰、高收益的改动" data-steps="3"
+        data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。按 → 依次出 P0、P1、不做三组。P0 四项打扰低、见效快：信任型商卡、买中即搭、L 型分类端架、视频/POP 头图。P1 四项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、AI 配菜一键加购。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。点某一行或某个点，两边一起高亮。">
         <div class="slide-head">
           <div class="eyebrow">05 · Priorities</div>
-          <h2 class="h2 anim">先做 5 项低打扰、高收益的改动</h2>
+          <h2 class="h2 anim">先做 4 项低打扰、高收益的改动</h2>
           <p class="lead">按购买欲增益和打扰成本排序。</p>
         </div>
         <div class="slide-body" style="flex-direction:row;gap:24px;">
@@ -1596,33 +1600,29 @@
               <text x="180" y="382" text-anchor="middle" font-size="11" fill="#6E6E73">打扰程度 →</text>
               <text x="16" y="188" text-anchor="middle" font-size="11" fill="#6E6E73" transform="rotate(-90 16 188)">购买欲增益 →</text>
               <g class="dot" data-tier="p0" data-n="1"><circle cx="80" cy="84" r="10" fill="#00B740"/><text x="80" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">1</text></g>
-              <g class="dot" data-tier="p0" data-n="2"><circle cx="114" cy="100" r="10" fill="#00B740"/><text x="114" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">2</text></g>
-              <g class="dot" data-tier="p0" data-n="3"><circle cx="88" cy="132" r="10" fill="#00B740"/><text x="88" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">3</text></g>
-              <g class="dot" data-tier="p0" data-n="4"><circle cx="142" cy="124" r="10" fill="#00B740"/><text x="142" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">4</text></g>
-              <g class="dot" data-tier="p0" data-n="5"><circle cx="122" cy="160" r="10" fill="#00B740"/><text x="122" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">5</text></g>
-              <g class="dot" data-tier="p1" data-n="6"><circle cx="212" cy="88" r="10" fill="#1D1D1F"/><text x="212" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">6</text></g>
-              <g class="dot" data-tier="p1" data-n="7"><circle cx="246" cy="108" r="10" fill="#1D1D1F"/><text x="246" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">7</text></g>
-              <g class="dot" data-tier="p1" data-n="8"><circle cx="222" cy="142" r="10" fill="#1D1D1F"/><text x="222" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">8</text></g>
-              <g class="dot" data-tier="p1" data-n="9"><circle cx="274" cy="146" r="10" fill="#1D1D1F"/><text x="274" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">9</text></g>
-              <g class="dot" data-tier="p1" data-n="10"><circle cx="296" cy="168" r="10" fill="#1D1D1F"/><text x="296" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">10</text></g>
-              <g class="dot" data-tier="no" data-n="11"><circle cx="236" cy="246" r="10" fill="#F70F20"/><text x="236" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">11</text></g>
-              <g class="dot" data-tier="no" data-n="12"><circle cx="282" cy="268" r="10" fill="#F70F20"/><text x="282" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">12</text></g>
-              <g class="dot" data-tier="no" data-n="13"><circle cx="256" cy="298" r="10" fill="#F70F20"/><text x="256" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">13</text></g>
-              <g class="dot" data-tier="no" data-n="14"><circle cx="300" cy="306" r="10" fill="#F70F20"/><text x="300" y="310" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">14</text></g>
+              <g class="dot" data-tier="p0" data-n="2"><circle cx="88" cy="132" r="10" fill="#00B740"/><text x="88" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">2</text></g>
+              <g class="dot" data-tier="p0" data-n="3"><circle cx="142" cy="124" r="10" fill="#00B740"/><text x="142" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">3</text></g>
+              <g class="dot" data-tier="p0" data-n="4"><circle cx="146" cy="82" r="10" fill="#00B740"/><text x="146" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">4</text></g>
+              <g class="dot" data-tier="p1" data-n="5"><circle cx="212" cy="88" r="10" fill="#1D1D1F"/><text x="212" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">5</text></g>
+              <g class="dot" data-tier="p1" data-n="6"><circle cx="246" cy="108" r="10" fill="#1D1D1F"/><text x="246" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">6</text></g>
+              <g class="dot" data-tier="p1" data-n="7"><circle cx="222" cy="142" r="10" fill="#1D1D1F"/><text x="222" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">7</text></g>
+              <g class="dot" data-tier="p1" data-n="8"><circle cx="274" cy="146" r="10" fill="#1D1D1F"/><text x="274" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">8</text></g>
+              <g class="dot" data-tier="no" data-n="9"><circle cx="236" cy="246" r="10" fill="#F70F20"/><text x="236" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">9</text></g>
+              <g class="dot" data-tier="no" data-n="10"><circle cx="282" cy="268" r="10" fill="#F70F20"/><text x="282" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">10</text></g>
+              <g class="dot" data-tier="no" data-n="11"><circle cx="256" cy="298" r="10" fill="#F70F20"/><text x="256" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">11</text></g>
+              <g class="dot" data-tier="no" data-n="12"><circle cx="300" cy="306" r="10" fill="#F70F20"/><text x="300" y="310" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">12</text></g>
             </svg>
           </div>
           <div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1.5px solid var(--ink);">
             <div class="prio-row" data-tier="p0" data-n="1"><span class="pb pb--p0">P0 · 1</span><div><strong>信任型商卡</strong>：买过N次 / 单价换算 / 仅剩N件 / 回购榜</div><div style="color:var(--sub);font-size:11px;">盒马 / 山姆</div></div>
-            <div class="prio-row" data-tier="p0" data-n="2"><span class="pb pb--p0">P0 · 2</span><div><strong>搜索属性筛选</strong>：可生食 / 枚数 / 当日鲜</div><div style="color:var(--sub);font-size:11px;">京东 / 七鲜</div></div>
-            <div class="prio-row" data-tier="p0" data-n="3"><span class="pb pb--p0">P0 · 3</span><div><strong>买中即搭</strong>：价格下前置料汁/湿巾 + 分量参照</div><div style="color:var(--sub);font-size:11px;">Apio</div></div>
-            <div class="prio-row" data-tier="p0" data-n="4"><span class="pb pb--p0">P0 · 4</span><div><strong>L 型分类端架</strong>：顶架 + 必买横滑 + 第 4–6 位插卡</div><div style="color:var(--sub);font-size:11px;">天猫臻选</div></div>
-            <div class="prio-row" data-tier="p0" data-n="5"><span class="pb pb--p0">P0 · 5</span><div><strong>精简购物车满减层级</strong>，保留降价与缺货替代</div><div style="color:var(--sub);font-size:11px;">京东分组</div></div>
-            <div class="prio-row" data-tier="p1" data-n="6"><span class="pb pb--p1">P1 · 6</span><div><strong>本周鲜食日历</strong>：固定品类周历 + 预约提醒</div><div style="color:var(--sub);font-size:11px;">Apio / 朴朴</div></div>
-            <div class="prio-row" data-tier="p1" data-n="7"><span class="pb pb--p1">P1 · 7</span><div><strong>局部低密度策展卡</strong>：自有品 / 3 招挑货 / 情绪页</div><div style="color:var(--sub);font-size:11px;">盒马门店</div></div>
-            <div class="prio-row" data-tier="p1" data-n="8"><span class="pb pb--p1">P1 · 8</span><div><strong>短做菜视频</strong>：替代线下试吃感官</div><div style="color:var(--sub);font-size:11px;">盒马 / 抖音</div></div>
-            <div class="prio-row" data-tier="p1" data-n="9"><span class="pb pb--p1">P1 · 9</span><div><strong>AI 配菜一键加购</strong>（可取消已有调料）</div><div style="color:var(--sub);font-size:11px;">七鲜 / Instacart</div></div>
-            <div class="prio-row" data-tier="p1" data-n="10"><span class="pb pb--p1">P1 · 10</span><div><strong>提单页「本单立省」促会员</strong> + 透明 7 日榜</div><div style="color:var(--sub);font-size:11px;">盒马 / 宜家</div></div>
-            <div class="prio-row" data-tier="no" data-n="11 12 13 14"><span class="pb pb--no">不做</span><div><strong>11 首屏 5 层堆叠 / 12 全场低密度 / 13 默认勾选换购 / 14 积分清零式强催与 12s 翻牌泛化</strong></div><div style="color:var(--sub);font-size:11px;">反面样本</div></div>
+            <div class="prio-row" data-tier="p0" data-n="2"><span class="pb pb--p0">P0 · 2</span><div><strong>买中即搭</strong>：价格下前置料汁/湿巾 + 分量参照</div><div style="color:var(--sub);font-size:11px;">Apio</div></div>
+            <div class="prio-row" data-tier="p0" data-n="3"><span class="pb pb--p0">P0 · 3</span><div><strong>L 型分类端架</strong>：顶架 + 必买横滑 + 第 4–6 位插卡</div><div style="color:var(--sub);font-size:11px;">天猫臻选</div></div>
+            <div class="prio-row" data-tier="p0" data-n="4"><span class="pb pb--p0">P0 · 4</span><div><strong>视频/POP 头图</strong>：商详首图换短视频或 POP 图，视频默认静音</div><div style="color:var(--sub);font-size:11px;">盒马</div></div>
+            <div class="prio-row" data-tier="p1" data-n="5"><span class="pb pb--p1">P1 · 5</span><div><strong>本周鲜食日历</strong>：固定品类周历 + 预约提醒</div><div style="color:var(--sub);font-size:11px;">Apio / 朴朴</div></div>
+            <div class="prio-row" data-tier="p1" data-n="6"><span class="pb pb--p1">P1 · 6</span><div><strong>局部低密度策展卡</strong>：自有品 / 3 招挑货 / 情绪页</div><div style="color:var(--sub);font-size:11px;">盒马门店</div></div>
+            <div class="prio-row" data-tier="p1" data-n="7"><span class="pb pb--p1">P1 · 7</span><div><strong>短做菜视频</strong>：替代线下试吃感官</div><div style="color:var(--sub);font-size:11px;">盒马 / 抖音</div></div>
+            <div class="prio-row" data-tier="p1" data-n="8"><span class="pb pb--p1">P1 · 8</span><div><strong>AI 配菜一键加购</strong>（可取消已有调料）</div><div style="color:var(--sub);font-size:11px;">七鲜 / Instacart</div></div>
+            <div class="prio-row" data-tier="no" data-n="9 10 11 12"><span class="pb pb--no">不做</span><div><strong>9 首屏 5 层堆叠 / 10 全场低密度 / 11 默认勾选换购 / 12 积分清零式强催与 12s 翻牌泛化</strong></div><div style="color:var(--sub);font-size:11px;">反面样本</div></div>
           </div>
         </div>
         <div class="slide-num">17 / 22</div>
@@ -1630,18 +1630,18 @@
 
       <!-- 18 · 下一步 -->
       <section class="slide slide--light" data-part="05 · 下一步" data-title="先试这 3 件事" data-steps="4"
-        data-notes="（约1分钟）收口。三组实验覆盖上一页的五项 P0，都不用大改架构。按 → 依次聚焦一组：第一组信任型商卡加搜索筛选，看 CTR 和加购率；第二组买中即搭加 L 型端架，看连带率和渗透率；第三组精简满减层级，看转化率和客单价。P1 的几项排在下一批。">
+        data-notes="（约1分钟）收口。三组实验覆盖上一页的四项 P0，都不用大改架构。按 → 依次聚焦一组：第一组信任型商卡，看 CTR 和加购率；第二组买中即搭加 L 型端架，看连带率和渗透率；第三组视频/POP 头图，看加购率和转化率。P1 的几项排在下一批。">
         <div class="slide-head">
           <div class="eyebrow">05 · Next Steps</div>
           <h2 class="h2 anim">先试这 <span class="brand">3 件事</span></h2>
-          <p class="lead">覆盖上一页的 5 项 P0；小范围 AB 验证，不动大架构。</p>
+          <p class="lead">覆盖上一页的 4 项 P0；小范围 AB 验证，不动大架构。</p>
         </div>
         <div class="slide-body focus-group p20-body">
           <div class="grid g-3 p20-cols">
             <div class="rule rule--g" data-focus="1">
               <div class="p20-n">01</div>
-              <div class="col-h">信任商卡 + 搜索筛选</div>
-              <p class="col-p">鸡蛋 / 酱油 / 大米试点：补单价换算、回购榜，加可生食、枚数、当日鲜筛选。</p>
+              <div class="col-h">信任型商卡</div>
+              <p class="col-p">鸡蛋 / 酱油 / 大米试点：在商卡上补单价换算和回购榜。</p>
               <dl class="p20-plan"><dt>指标</dt><dd>CTR、加购率</dd></dl>
             </div>
             <div class="rule rule--g" data-focus="2">
@@ -1652,13 +1652,13 @@
             </div>
             <div class="rule rule--g" data-focus="3">
               <div class="p20-n">03</div>
-              <div class="col-h">精简满减层级</div>
-              <p class="col-p">把并行的 3 套满减收成更少层级，保留实时降价与缺货替代。</p>
-              <dl class="p20-plan"><dt>指标</dt><dd>转化率、客单价</dd></dl>
+              <div class="col-h">视频/POP 头图</div>
+              <p class="col-p">快手菜、熟食先选少量单品：商详首图换短视频或 POP 图，视频默认静音。</p>
+              <dl class="p20-plan"><dt>指标</dt><dd>加购率、转化率</dd></dl>
             </div>
           </div>
           <div class="p20-foot">
-            <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · AI 配菜一键加购 · 提单页本单立省 + 透明 7 日榜</div>
+            <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · AI 配菜一键加购</div>
           </div>
         </div>
         <div class="slide-num">18 / 22</div>
@@ -2041,10 +2041,10 @@
         r.classList.toggle('is-cur', rs === step);
       });
 
-      // 首屏：第 3 步起出取舍一句，第 4 步六台并排
+      // 首屏：第 3 步六台并排，同时出取舍一句
       const p13s = el.querySelector('#p13Stage');
       if (p13s) {
-        p13s.dataset.f = String(Math.min(3, step));
+        p13s.dataset.f = step >= 2 ? '3' : String(step);
         el.classList.toggle('show-take', step >= 2);
       }
 
@@ -2054,9 +2054,6 @@
 
       // 活动日历：第 2 步出建议
       if (el.classList.contains('p10')) el.classList.toggle('show-reco', step >= 1);
-      // 结算页：第 3 步起盒马换到第二张
-      const g16 = el.classList.contains('p16') && el.querySelector('.mini-gal')?.galApi;
-      if (g16) { const want = step >= 3 ? 1 : 0; if (g16.index() !== want) g16.show(want, want ? 1 : -1); }
       // 行业体检：当前圈出的证据对应哪条优势
       el.querySelectorAll('li[data-hl]').forEach((li) => li.classList.toggle('is-cur', Number(li.dataset.hl) === step));
       // 优先级：0 只出 P0，1 加 P1，2 加“不做”
@@ -2067,7 +2064,7 @@
       spotlight(el, step);
     }
 
-    const galleriesOf = (slide) => [...slide.querySelectorAll('[data-gallery], .mini-gal')].filter((el) => el.galApi);
+    const galleriesOf = (slide) => [...slide.querySelectorAll('[data-gallery], .mini-gal:not([data-click-only])')].filter((el) => el.galApi);
     const markGallery = (slide, el) => {
       const all = galleriesOf(slide);
       all.forEach((g) => g.classList.toggle('is-key', g === el && all.length > 1));
