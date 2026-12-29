@@ -474,12 +474,13 @@
       .controls, .notes-drawer, .progress-bar, .step-ind, dialog { display: none !important; }
       .slide { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .slide * { animation: none !important; transition: none !important; }
-      .slide .p2-ans, .slide .map-row, .slide .p10-reco, .slide .p4-brands-body,
+      .slide .p2-ans, .slide .map-row, .slide .p4-brands-body,
       .slide .focus-group [data-focus] { opacity: 1 !important; transform: none !important; }
       .slide .p4-brands { grid-template-rows: 1fr; margin-top: 24px; }
       .slide .map-row { border-top-color: var(--line); }
-      .slide .p10-now, .slide [data-tier], .slide .mg, .slide .p4-list > div,
+      .slide [data-tier], .slide .mg, .slide .p4-list > div,
       .slide .p7-col, .slide .spot-col, .slide [data-hl], .slide .rule--r { opacity: 1 !important; }
+      .slide .p7-col { flex-grow: 1 !important; }
       .slide .spot-lens, .slide .spot-box { display: none; }
     }
   
@@ -628,21 +629,19 @@
     .p6-icons > div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--caption-size); line-height: 18px; }
     .p6-icons { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
-    /* 线下 5 个动作：正在翻的那一组之外压暗 */
-    .p7-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; transition: opacity var(--t-mid) var(--ease); }
+    /* 线下 5 个动作：选中的一列展开，正在翻的那一组之外压暗 */
+    .p7-row { display: flex; flex: 1; gap: 14px; min-height: 0; }
+    .p7-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; min-height: 0; transition: flex-grow var(--t-slow) var(--ease), opacity var(--t-mid) var(--ease); }
+    .p7-col.is-wide { flex-grow: 1.7; }
+    @media (prefers-reduced-motion: reduce) { .p7-col { transition: none; } }
     .p7-col b, .map-row b { font-size: var(--body-size); line-height: 20px; font-weight: 600; }
     .p7-col .col-p, .cal-card .col-p { font-size: var(--caption-size); line-height: 18px; }
     .map-row .idx, .p7-col .idx { line-height: 18px; }
-    .p7:has(.mini-gal.is-key) .p7-col:not(:has(.is-key)) { opacity: 0.4; }
+    .p7:has(.mini-gal.is-key) .p7-col:not(:has(.is-key)):not(.is-wide) { opacity: 0.4; }
 
-    /* 活动日历：第二步出建议 */
-    .p10 .p10-now { transition: opacity var(--t-mid) var(--ease); }
-    .p10-reco { flex: 0 0 auto; padding: 12px 16px 13px; border-radius: 12px; background: rgba(0,183,64,0.08); border: 1px solid rgba(0,183,64,0.45); opacity: 0; transform: translateY(12px); transition: opacity var(--t-mid) var(--ease), transform var(--t-slow) var(--ease); }
-    .p10-reco ol { list-style: none; counter-reset: r; display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; }
-    .p10-reco li { counter-increment: r; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .p10-reco li::before { content: counter(r); width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--dd-green); color: #FFF; font-size: 10.5px; }
-    .p10.show-reco .p10-reco { opacity: 1; transform: none; }
-    .p10.show-reco .p10-now { opacity: 0.45; }
+    /* 活动日历：线上四家的卡片，截图在上、说明在下 */
+    .p10 .cal-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+    .p10 .cal-card .cal-shot { flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: 9 / 19; }
 
     /* 首屏：占比标注、中性色条、取舍一句、第 4 步六台并排 */
     .p13-v { font-size: 12px; color: var(--sub); white-space: nowrap; }
@@ -1105,7 +1104,7 @@
           <h2>线下让人想买的 <span class="brand">5 个动作</span></h2>
         </div>
         <div class="slide-body">
-          <div class="grid g-5" style="flex:1;gap:14px;">
+          <div class="p7-row">
             <div class="p7-col">
               <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2922.jpg","cap":"Donq 现烤工坊"},{"src":"presentation-assets/opt/offline/IMG_2920.jpg","cap":"Apio 入口立牌"},{"src":"presentation-assets/opt/offline/IMG_2953.jpg","cap":"圣诞入口阵列"}]'></div>
               <div><div class="idx">01</div><b>入口定调</b><p class="col-p">现烤与季节阵列</p></div>
@@ -1123,7 +1122,7 @@
               <div><div class="idx">04</div><b>理由型 POP</b><p class="col-p">对比、部位、手绘感</p></div>
             </div>
             <div class="p7-col">
-              <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2950.jpg","cap":"晚间黄标 19→11.4"},{"src":"presentation-assets/opt/offline/IMG_2949.jpg","cap":"店员及时整理出清"},{"src":"presentation-assets/opt/offline/IMG_2939.jpg","cap":"卤制品当日出清"},{"src":"presentation-assets/opt/offline/IMG_2929.jpg","cap":"临保特卖专架"},{"src":"presentation-assets/hema-home-new.jpg","cap":"盒马晚间清仓 5 折"}]'></div>
+              <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2950.jpg","cap":"晚间黄标 19→11.4"},{"src":"presentation-assets/opt/offline/IMG_2949.jpg","cap":"店员及时整理出清"},{"src":"presentation-assets/opt/offline/IMG_2939.jpg","cap":"卤制品当日出清"},{"src":"presentation-assets/opt/offline/IMG_2929.jpg","cap":"临保特卖专架"}]'></div>
               <div><div class="idx">05</div><b>高频及时出清</b><p class="col-p">“捡便宜”驱动下单</p></div>
             </div>
           </div>
@@ -1212,18 +1211,18 @@
       </section>
 
       <!-- 08 · 进店 · 活动日历 -->
-      <section class="slide slide--light p10" data-part="04 · 进店" data-stage="进店" data-steps="2" data-title="活动日历：给回访一个固定理由"
-        data-notes="（约1分钟）活动日历的作用，是给用户一个固定的回来理由。左边是 Apio 的 12 月日历，周几买什么一目了然，积分清零那种强催我们不学。中间是线上已有的做法：朴朴的超级星期三、自家 App的超级周末和绿卡、盒马的 X 会员、小象的会员专区。右边两张是往期参考图，不是这次实测的：天猫超市按日排期并带签到，京东白条市集做全年预告、支持订阅。我们可以从三件事做起：本周鲜食日历卡片、开售前预约提醒、应季上新提醒。目标是让用户记住周几打开最值。按一次 → 出这三件事，它们放在 P1 试点里。">
+      <section class="slide slide--light p10" data-part="04 · 进店" data-stage="进店" data-title="活动日历：给回访一个固定理由"
+        data-notes="（约1分钟）活动日历的作用，是给用户一个固定的回来理由。左边是 Apio 的 12 月日历，周几买什么一目了然，积分清零那种强催我们不学。中间是线上已有的做法：朴朴的超级星期三、自家 App的超级周末和绿卡、盒马的 X 会员、天猫超级立减每晚 8 点的秒杀。右边两张是往期参考图，不是这次实测的：天猫超市按日排期并带签到，京东白条市集做全年预告、支持订阅。目标是让用户记住周几打开最值。">
         <div class="slide-head">
           <div class="eyebrow">04 · Retention Calendar</div>
           <h2>活动日历：给回访一个固定理由</h2>
         </div>
         <div class="slide-body" style="flex-direction:row;gap:26px;align-items:stretch;">
-          <div class="p10-now" style="flex:0 0 24%;min-height:0;">
+          <div style="flex:0 0 24%;min-height:0;">
             <div class="photo"><img src="presentation-assets/opt/offline/IMG_2937.jpg" alt="Apio 12月活动日历"/><div class="photo-cap"><b>Apio 12 月活动日历</b>周一蔬果 · 周三水产 · 周四熟食 · 周五精肉 · 13号会员日</div></div>
           </div>
           <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;">
-            <div class="cal-grid p10-now">
+            <div class="cal-grid">
               <div class="cal-card">
                 <div class="cal-shot"><img src="presentation-assets/opt/app/补拍__pupu-补拍__1-4-home-scroll2.jpg" alt="朴朴超级星期三"/></div>
                 <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/pupu.jpg" alt="朴朴"/><strong style="font-size:13px;">超级星期三</strong></div><p class="col-p">固定周中爆款节点，打破周三流量低谷</p></div>
@@ -1237,17 +1236,9 @@
                 <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/hema.jpg" alt="盒马"/><strong style="font-size:13px;">X 会员常驻日历</strong></div><p class="col-p">底部常驻好礼引导，周期专属折扣</p></div>
               </div>
               <div class="cal-card">
-                <div class="cal-shot"><img src="presentation-assets/opt/app/补拍__xiaoxiang-补拍__1-4-home-scroll2.jpg" alt="小象会员专区"/></div>
-                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/xiaoxiang.jpg" alt="小象"/><strong style="font-size:13px;">会员专区 / 续费礼</strong></div><p class="col-p">信息流 Tab 设独立会员专区入口</p></div>
+                <div class="cal-shot"><img src="presentation-assets/tmall-seckill-calendar.jpg" alt="天猫超级立减秒杀日历"/></div>
+                <div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><img class="app-icon app-icon--sm" src="presentation-assets/icons/tmall.jpg" alt="天猫"/><strong style="font-size:13px;">秒杀日历</strong></div><p class="col-p">每晚 8 点开抢，明后天场次提前预告</p></div>
               </div>
-            </div>
-            <div class="p10-reco">
-              <div class="idx idx--g">建议 · 线上 3 形态（P1 试点）</div>
-              <ol>
-                <li>本周鲜食日历卡片</li>
-                <li>开售前一键预约 Push</li>
-                <li>应季节点上新提醒</li>
-              </ol>
             </div>
           </div>
           <figure class="cal-ref" style="flex:0 0 164px;margin:0;">
@@ -1404,10 +1395,10 @@
               <div class="gal-tabs" role="tablist">
                 <button type="button" class="g-tab" aria-selected="true">红酒</button>
                 <button type="button" class="g-tab" aria-selected="false">咖啡</button>
-                <button type="button" class="g-tab" aria-selected="false">酱油3招</button>
+                <button type="button" class="g-tab" aria-selected="false">酱油</button>
                 <button type="button" class="g-tab" aria-selected="false">胚芽米</button>
-                <button type="button" class="g-tab" aria-selected="false">吐司试管</button>
-                <button type="button" class="g-tab" aria-selected="false">健康分区</button>
+                <button type="button" class="g-tab" aria-selected="false">种籽</button>
+                <button type="button" class="g-tab" aria-selected="false">健康生活</button>
                 <button type="button" class="g-tab" aria-selected="false">奶酪</button>
               </div>
             </div>
@@ -2145,8 +2136,6 @@
       const p14s = el.querySelector('#p14Stage');
       if (p14s) p14s.classList.toggle('show-more', step >= 1);
 
-      // 活动日历：第 2 步出建议
-      if (el.classList.contains('p10')) el.classList.toggle('show-reco', step >= 1);
       // 行业体检：当前圈出的证据对应哪条优势
       el.querySelectorAll('li[data-hl]').forEach((li) => li.classList.toggle('is-cur', Number(li.dataset.hl) === step));
       // 优先级：0 只出 P0，1 加 P1，2 加“不做”
@@ -2158,16 +2147,30 @@
     }
 
     const galleriesOf = (slide) => [...slide.querySelectorAll('[data-gallery], .mini-gal:not([data-click-only])')].filter((el) => el.galApi);
+    // 选中列加宽：翻到哪组、鼠标移到哪列，就展开哪列
+    const widenCol = (slide, col) => slide.querySelectorAll('.p7-col').forEach((c) => c.classList.toggle('is-wide', c === col));
+    const keyCol = (slide) => slide.querySelector('.p7-col:has(.is-key)');
     const markGallery = (slide, el) => {
       const all = galleriesOf(slide);
       all.forEach((g) => g.classList.toggle('is-key', g === el && all.length > 1));
+      widenCol(slide, keyCol(slide));
     };
+    document.querySelectorAll('.p7-row').forEach((row) => {
+      const slide = row.closest('.slide');
+      row.querySelectorAll('.p7-col').forEach((col) => col.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') widenCol(slide, col); }));
+      row.addEventListener('pointerleave', () => widenCol(slide, keyCol(slide)));
+    });
     // 当前正在翻第几组图
     let galCur = 0;
     // dir = 1 向后、-1 向前；一组翻完后先落到相邻组的第一张（往回则是最后一张）。返回是否有变化
     function stepGallery(dir) {
       const list = galleriesOf(slides[current]);
       if (!list.length) return false;
+      // 刚进分列页时，第一次 → 先选中第一列，让第一张也能展开看
+      if (dir > 0 && galCur === 0 && list[0].galApi.index() === 0 && list[0].closest('.p7-col') && !list[0].classList.contains('is-key')) {
+        markGallery(slides[current], list[0]);
+        return true;
+      }
       const g = list[galCur].galApi;
       const n = g.index() + dir;
       if (n >= 0 && n < g.len) {
