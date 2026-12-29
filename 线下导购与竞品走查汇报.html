@@ -600,8 +600,6 @@
     .p13-v b { color: var(--ink); font-weight: 700; }
     .p13 .meter > i { background: #C7C7CC; }
     .p13 .p13-own .meter > i { background: var(--ink); }
-    .p13 .p13-take { opacity: 0; transition: opacity var(--t-mid) var(--ease); }
-    .p13.show-take .p13-take { opacity: 1; }
     .p13-stage[data-f="3"] .p13-grp { width: 385px; }
     .p13-stage[data-f="3"] .p13-grp[data-g="0"] { transform: translateX(0); }
     .p13-stage[data-f="3"] .p13-grp[data-g="1"] { transform: translateX(409.5px); }
@@ -1252,7 +1250,6 @@
             </div>
           </div>
         </div>
-        <div class="slide-foot p13-take"><strong>自家约 55%，居中。</strong>关键不在占比高低，而在首屏这一眼让用户记住价格，还是记住场景。</div>
         <div class="journey" aria-label="当前阶段：进店"><b>04</b><span class="is-cur">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
         <div class="slide-num">09 / 22</div>
       </section>
@@ -1383,9 +1380,9 @@
 
       <!-- 12 · 逛 · 场景与 AI -->
       <section class="slide slide--light" data-part="04 · 逛" data-stage="逛" data-title="逛得下去，靠场景、榜单和一键配齐" data-steps="2"
-        data-notes="（约1分钟）逛的环节看四种做法。山姆像杂志，用编辑选刊把人带进主题页；宜家把榜单规则公开，按 7 日销量排；京东超市把两三人份的食材打成一键套餐；七鲜的 AI 小七可以边问边出菜谱、一键加购。按一次 →，每家入口页和点进去之后的页面并排对照。做 AI 配菜时建议参考 Instacart：一键加购前，让用户取消掉家里已经有的调料。">
+        data-notes="（约1分钟）逛的环节看四种做法。山姆像杂志，用编辑选刊把人带进主题页；七鲜的好物甄选用「万人回购、口碑好物」做主题，下面按秒杀、买一赠一、满减分栏；京东超市把两三人份的食材打成一键套餐；盒马首页顶部按场景分 Tab，比如星厨就按周末特惠、家常小炒、火锅到家来组织。按一次 →，每家入口页和点进去之后的页面并排对照。">
         <div class="slide-head">
-          <div class="eyebrow">04 · Scenes &amp; AI</div>
+          <div class="eyebrow">04 · Scenes</div>
           <h2 class="h2 anim">逛得下去，靠场景、榜单和一键配齐</h2>
         </div>
         <div class="slide-body">
@@ -1399,10 +1396,10 @@
             </div>
             <div class="p14-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="p14-pair">
-                <div class="phone-frame p14-a"><img src="presentation-assets/opt/app/yijia__2-1-ranking-channel-scroll1.jpg" alt="宜家排行榜1"/></div>
-                <div class="phone-frame p14-b"><img src="presentation-assets/opt/app/yijia__2-1-ranking-channel-scroll2.jpg" alt="宜家排行榜2"/></div>
+                <div class="phone-frame p14-a"><img src="presentation-assets/qixian-home-new.jpg" alt="七鲜首页"/></div>
+                <div class="phone-frame p14-b"><img src="presentation-assets/qixian-haowu.jpg" alt="七鲜好物甄选"/></div>
               </div>
-              <div style="text-align:center;"><div class="idx">宜家</div><p class="col-p" style="font-size:12px;">公开 7 日销量规则</p></div>
+              <div style="text-align:center;"><div class="idx">七鲜</div><p class="col-p" style="font-size:12px;">好物甄选：万人回购口碑好物</p></div>
             </div>
             <div class="p14-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="p14-pair">
@@ -1413,14 +1410,13 @@
             </div>
             <div class="p14-col" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
               <div class="p14-pair">
-                <div class="phone-frame p14-a"><img src="presentation-assets/opt/app/qixian__2-4-hotpot-after.jpg" alt="七鲜 AI 小七"/></div>
-                <div class="phone-frame p14-b"><img src="presentation-assets/opt/app/qixian__2-4-recipe-after.jpg" alt="七鲜菜谱推荐"/></div>
+                <div class="phone-frame p14-a"><img src="presentation-assets/hema-home-new.jpg" alt="盒马首页场景 Tab"/></div>
+                <div class="phone-frame p14-b"><img src="presentation-assets/hema-xingchu-tab.jpg" alt="盒马星厨场景页"/></div>
               </div>
-              <div style="text-align:center;"><div class="idx">七鲜 AI 小七</div><p class="col-p" style="font-size:12px;">问答与菜谱一键加购</p></div>
+              <div style="text-align:center;"><div class="idx">盒马首页</div><p class="col-p" style="font-size:12px;">多场景 Tab：星厨 / 送好礼 / 云享会</p></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">参考 <strong>Instacart</strong>：一键加购前允许<strong>取消勾选已有调料</strong>。</div>
         <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
         <div class="slide-num">12 / 22</div>
       </section>
@@ -1440,12 +1436,12 @@
               <div style="text-align:center;font-size:12px;"><strong>叮咚买菜</strong><span class="own">自家</span><br/><span style="color:var(--sub)">人气榜/热卖插卡</span></div>
             </div>
             <div class="spot-col" style="--gap:8px">
-              <div class="phone-frame"><img src="presentation-assets/hema-egg-results.jpg" alt="盒马商卡"/></div>
-              <div style="text-align:center;font-size:12px;"><strong>盒马</strong><br/><span style="color:var(--dd-green)">8/10 自有 · 回购榜</span></div>
+              <div class="phone-frame"><img src="presentation-assets/hema-egg-search.jpg" alt="盒马商卡"/></div>
+              <div style="text-align:center;font-size:12px;"><strong>盒马</strong><br/><span style="color:var(--sub)">8/10 自有 · 回购榜</span></div>
             </div>
             <div class="spot-col" style="--gap:8px">
-              <div class="phone-frame"><img src="presentation-assets/sam-egg-cards.jpg" alt="山姆商卡"/></div>
-              <div style="text-align:center;font-size:12px;"><strong>山姆</strong><br/><span style="color:var(--dd-green)">买过N次 · 仅剩N件</span></div>
+              <div class="phone-frame"><img src="presentation-assets/sam-egg-search.jpg" alt="山姆商卡"/></div>
+              <div style="text-align:center;font-size:12px;"><strong>山姆</strong><br/><span style="color:var(--sub)">买过N次 · 仅剩N件</span></div>
             </div>
             <div class="spot-col" style="--gap:8px">
               <div class="phone-frame"><img src="presentation-assets/opt/app/补拍__xiaoxiang-补拍__3-3-eggs-scroll1.jpg" alt="小象商卡"/></div>
@@ -1582,7 +1578,7 @@
 
       <!-- 17 · 优先级 -->
       <section class="slide slide--light p19" data-part="05 · 优先级" data-title="先做 4 项低打扰、高收益的改动" data-steps="3"
-        data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。按 → 依次出 P0、P1、不做三组。P0 四项打扰低、见效快：信任型商卡、买中即搭、L 型分类端架、视频/POP 头图。P1 四项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、AI 配菜一键加购。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。点某一行或某个点，两边一起高亮。">
+        data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。按 → 依次出 P0、P1、不做三组。P0 四项打扰低、见效快：信任型商卡、买中即搭、L 型分类端架、视频/POP 头图。P1 四项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、首页多场景 Tab。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。点某一行或某个点，两边一起高亮。">
         <div class="slide-head">
           <div class="eyebrow">05 · Priorities</div>
           <h2 class="h2 anim">先做 4 项低打扰、高收益的改动</h2>
@@ -1621,7 +1617,7 @@
             <div class="prio-row" data-tier="p1" data-n="5"><span class="pb pb--p1">P1 · 5</span><div><strong>本周鲜食日历</strong>：固定品类周历 + 预约提醒</div><div style="color:var(--sub);font-size:11px;">Apio / 朴朴</div></div>
             <div class="prio-row" data-tier="p1" data-n="6"><span class="pb pb--p1">P1 · 6</span><div><strong>局部低密度策展卡</strong>：自有品 / 3 招挑货 / 情绪页</div><div style="color:var(--sub);font-size:11px;">盒马门店</div></div>
             <div class="prio-row" data-tier="p1" data-n="7"><span class="pb pb--p1">P1 · 7</span><div><strong>短做菜视频</strong>：替代线下试吃感官</div><div style="color:var(--sub);font-size:11px;">盒马 / 抖音</div></div>
-            <div class="prio-row" data-tier="p1" data-n="8"><span class="pb pb--p1">P1 · 8</span><div><strong>AI 配菜一键加购</strong>（可取消已有调料）</div><div style="color:var(--sub);font-size:11px;">七鲜 / Instacart</div></div>
+            <div class="prio-row" data-tier="p1" data-n="8"><span class="pb pb--p1">P1 · 8</span><div><strong>首页多场景 Tab</strong>：按场景分频道，如星厨、送好礼</div><div style="color:var(--sub);font-size:11px;">盒马</div></div>
             <div class="prio-row" data-tier="no" data-n="9 10 11 12"><span class="pb pb--no">不做</span><div><strong>9 首屏 5 层堆叠 / 10 全场低密度 / 11 默认勾选换购 / 12 积分清零式强催与 12s 翻牌泛化</strong></div><div style="color:var(--sub);font-size:11px;">反面样本</div></div>
           </div>
         </div>
@@ -1658,7 +1654,7 @@
             </div>
           </div>
           <div class="p20-foot">
-            <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · AI 配菜一键加购</div>
+            <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · 首页多场景 Tab</div>
           </div>
         </div>
         <div class="slide-num">18 / 22</div>
@@ -2045,7 +2041,6 @@
       const p13s = el.querySelector('#p13Stage');
       if (p13s) {
         p13s.dataset.f = step >= 2 ? '3' : String(step);
-        el.classList.toggle('show-take', step >= 2);
       }
 
       // P14 dual screenshot reveal
