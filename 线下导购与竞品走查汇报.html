@@ -669,6 +669,19 @@
     .p18-stages { flex: 0 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: -8px; }
     .p18-stages span { text-align: center; font-size: var(--caption-size); line-height: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--sub); }
     .p18-stages span::after { content: ""; display: block; height: 6px; margin-top: 4px; border: 1px solid rgba(29,29,31,0.3); border-bottom: 0; border-radius: 4px 4px 0 0; }
+
+    /* 商品详情：按平台分组括线 + 手机框内多态切换 */
+    .pd-groups { flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: -4px; }
+    .pd-grp { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: var(--caption-size); line-height: 18px; font-weight: 600; color: var(--sub); }
+    .pd-grp-label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+    .pd-grp::after { content: ""; display: block; width: 100%; height: 6px; border: 1px solid rgba(29,29,31,0.28); border-bottom: 0; border-radius: 4px 4px 0 0; }
+    .pd-col > .mini-gal-wrap { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
+    .phone-frame .mini-gal { width: 100%; height: 100%; border-radius: 21px; background: #FFF; }
+    .phone-frame .mini-gal img { border-radius: 21px; object-fit: cover; object-position: top; }
+    .phone-frame .mini-cap { display: none; }
+    .phone-frame .mini-dots { left: 50%; right: auto; bottom: 5px; transform: translateX(-50%); padding: 3px 6px; background: rgba(0,0,0,0.52); }
+    .phone-frame .mini-dots .mini-dot { width: 5px; height: 5px; }
+    .pd-note { font-size: 10.5px; color: var(--sub); opacity: 0.85; }
     .p18 li[data-hl], .p18 .rule--r { transition: opacity var(--t-mid) var(--ease); }
     .p18.is-spot li[data-hl], .p18.is-spot .rule--r { opacity: 0.32; }
     .p18.is-spot li[data-hl].is-cur { opacity: 1; }
@@ -756,7 +769,7 @@
           <h1 class="p1-zh">把<span>卖场</span>导购<br/>搬进<span>手机</span></h1>
           <p class="p1-sub">日本商超与盒马实拍 × 11 家 App 走查</p>
         </div>
-        <div class="p1-foot"><div><b>DUXD</b><time datetime="2026-12">2026.12</time></div><span>01 / 22</span></div>
+        <div class="p1-foot"><div><b>DUXD</b><time datetime="2026-12">2026.12</time></div><span>01 / 23</span></div>
       </section>
 
       <!-- 02 · 两个问题，先说结论 -->
@@ -816,7 +829,7 @@
           </div>
         </div>
         <div class="slide-foot">依据：11 家 App（含自家）380+ 张截图 · 49 张门店实拍 · 2026-12-11 至 12-16 实测</div>
-        <div class="slide-num">02 / 22</div>
+        <div class="slide-num">02 / 23</div>
       </section>
 
       <!-- 03 · 5 个差异 -->
@@ -956,7 +969,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-num">03 / 22</div>
+        <div class="slide-num">03 / 23</div>
       </section>
 
       <!-- 04 · 五磁石 -->
@@ -1035,7 +1048,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-num">04 / 22</div>
+        <div class="slide-num">04 / 23</div>
       </section>
 
       <!-- 05 · 三层模型 -->
@@ -1081,7 +1094,7 @@
             </svg>
           </div>
         </div>
-        <div class="slide-num">05 / 22</div>
+        <div class="slide-num">05 / 23</div>
       </section>
 
       <!-- 06 · 线下 5 个动作 -->
@@ -1115,7 +1128,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-num">06 / 22</div>
+        <div class="slide-num">06 / 23</div>
       </section>
 
       <!-- 07 · 映射（旅程目录） -->
@@ -1195,7 +1208,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-num">07 / 22</div>
+        <div class="slide-num">07 / 23</div>
       </section>
 
       <!-- 08 · 进店 · 活动日历 -->
@@ -1247,7 +1260,7 @@
           </figure>
         </div>
         <div class="journey" aria-label="当前阶段：进店"><b>04</b><span class="is-cur">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">08 / 22</div>
+        <div class="slide-num">08 / 23</div>
       </section>
 
       <!-- 09 · 进店 · 首屏 -->
@@ -1292,7 +1305,7 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：进店"><b>04</b><span class="is-cur">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">09 / 22</div>
+        <div class="slide-num">09 / 23</div>
       </section>
 
       <!-- 10 · 逛 · L 型端架 -->
@@ -1363,7 +1376,7 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">10 / 22</div>
+        <div class="slide-num">10 / 23</div>
       </section>
 
       <!-- 11 · 逛 · 盒马策展 -->
@@ -1416,12 +1429,12 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">11 / 22</div>
+        <div class="slide-num">11 / 23</div>
       </section>
 
       <!-- 12 · 逛 · 场景与 AI -->
       <section class="slide slide--light" data-part="04 · 逛" data-stage="逛" data-title="逛得下去，靠场景、榜单和一键配齐" data-steps="2"
-        data-notes="（约1分钟）逛的环节看四种做法。山姆像杂志，用编辑选刊把人带进主题页；七鲜的好物甄选用「万人回购、口碑好物」做主题，下面按秒杀、买一赠一、满减分栏；京东超市把两三人份的食材打成一键套餐；盒马首页顶部按场景分 Tab，比如星厨就按周末特惠、家常小炒、火锅到家来组织。按一次 →，每家入口页和点进去之后的页面并排对照。">
+        data-notes="（约1分钟）逛的环节看四种做法。山姆像杂志，用编辑选刊把人带进主题页；七鲜的好物甄选用「万人回购、口碑好物」做主题，下面按秒杀、买一赠一、满减分栏；小象超市在搜索浮层页放热搜和限时尝鲜会场入口，并单设严选好物频道，按有机生活、高蛋白质等标签和大图卖点卡做选品；盒马首页顶部按场景分 Tab，比如星厨就按周末特惠、家常小炒、火锅到家来组织。按一次 →，每家入口页和点进去之后的页面并排对照。">
         <div class="slide-head">
           <div class="eyebrow">04 · Scenes</div>
           <h2>逛得下去，靠场景、榜单和一键配齐</h2>
@@ -1444,10 +1457,10 @@
             </div>
             <div class="p14-col">
               <div class="p14-pair">
-                <div class="phone-frame p14-a"><img src="presentation-assets/opt/app/jd__4-2-bbq-combo.jpg" alt="京东烧烤套餐"/></div>
-                <div class="phone-frame p14-b"><img src="presentation-assets/opt/app/jd__4-2-bbq-detail.jpg" alt="京东烤肉详情"/></div>
+                <div class="phone-frame p14-a"><img src="presentation-assets/xiaoxiang-search-entry.jpg" alt="小象搜索浮层页会场入口"/></div>
+                <div class="phone-frame p14-b"><img src="presentation-assets/xiaoxiang-yanxuan.jpg" alt="小象严选好物频道"/></div>
               </div>
-              <div class="shot-caption"><strong>京东超市</strong>2–3 人份一键套餐</div>
+              <div class="shot-caption"><strong>小象超市</strong>搜索浮层页会场入口 · 严选好物频道</div>
             </div>
             <div class="p14-col">
               <div class="p14-pair">
@@ -1459,7 +1472,7 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：逛"><b>04</b><span class="">进店</span><i></i><span class="is-cur">逛</span><i></i><span class="">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">12 / 22</div>
+        <div class="slide-num">12 / 23</div>
       </section>
 
       <!-- 13 · 看商品 · 商卡 -->
@@ -1495,10 +1508,56 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：看商品"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="is-cur">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">13 / 22</div>
+        <div class="slide-num">13 / 23</div>
       </section>
 
-      <!-- 14 · 看商品 · 买中即搭 -->
+      <!-- 14 · 看商品 · 商品详情 -->
+      <section class="slide slide--light pd-slide" data-part="04 · 看商品" data-stage="看商品" data-title="商详利益点：把决策信息留在视线里"
+        data-notes="（约1分钟）商详页看天猫和抖音两家，核心都是把利益点和决策信息留在视线里。天猫靠 AI：首屏顶栏进小惠省钱买手，自动算出到手价、已享优惠和还能再省多少，底部还带清单、避坑、送礼、问底价等快捷意图，SKU 弹层顶条直接写清不支持七天无理由和正品保障，上滑后底部常驻 AI 语音输入框，随时追问。抖音靠多头图和悬浮条：山茶油用 1+2 多头图一屏看清多角度包装，下接抖音旗舰和有机认证双背书卡；羽绒服用视频、图集、评价、尺码胶囊直切；上滑进图文详情后，左下角悬浮「退货包运费券」和「榜单 TOP2」决策条，底部常驻地方补贴和领补购买按钮。点击第 1、3、4 台手机底部的圆点或放大查看，可切换更多状态截图。">
+        <div class="slide-head">
+          <div class="eyebrow">04 · Product Detail</div>
+          <h2>商详利益点：把<span class="brand">决策信息</span>留在视线里</h2>
+          <p class="lead">天猫用 AI 帮算优惠与避坑，抖音用多头图与悬浮条减少上滑后的信息断层。</p>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <div class="pd-groups" aria-hidden="true">
+            <div class="pd-grp" style="grid-column:span 2;"><span class="pd-grp-label"><img class="app-icon app-icon--sm" src="presentation-assets/icons/tmall.jpg" alt=""/>天猫 · AI 导购与保障</span></div>
+            <div class="pd-grp" style="grid-column:span 3;"><span class="pd-grp-label"><img class="app-icon app-icon--sm" src="presentation-assets/icons/douyin.jpg" alt=""/>抖音商城 · 多头图与悬浮决策条</span></div>
+          </div>
+          <div class="grid g-5" style="flex:1;min-height:0;gap:14px;">
+            <div class="spot-col pd-col">
+              <div class="phone-frame">
+                <div class="mini-gal" data-click-only data-images='[{"src":"presentation-assets/tmall-detail-ai.jpg","cap":"小惠 AI 省钱方案"},{"src":"presentation-assets/tmall-detail-top.jpg","cap":"首屏顶栏 AI 入口"},{"src":"presentation-assets/tmall-detail-sku.jpg","cap":"SKU 弹层保障与分期"}]'></div>
+              </div>
+              <div class="shot-caption"><strong>天猫 · AI 省钱助手</strong>一键算券与避坑 <span class="pd-note">(3态)</span></div>
+            </div>
+            <div class="spot-col pd-col">
+              <div class="phone-frame"><img src="presentation-assets/tmall-detail-scroll.jpg" alt="天猫商详上滑态：保障、参数与底部常驻 AI 问答框"/></div>
+              <div class="shot-caption"><strong>天猫 · 上滑决策区</strong>保障/参数 + 底部常驻 AI</div>
+            </div>
+            <div class="spot-col pd-col">
+              <div class="phone-frame">
+                <div class="mini-gal" data-click-only data-images='[{"src":"presentation-assets/douyin-detail-multi.jpg","cap":"1+2 多头图 · 双背书卡"},{"src":"presentation-assets/douyin-detail-oil.jpg","cap":"单大图 · 即将失效券"}]'></div>
+              </div>
+              <div class="shot-caption"><strong>抖音 · 多头图表达</strong>1+2 一屏多角度 <span class="pd-note">(2态)</span></div>
+            </div>
+            <div class="spot-col pd-col">
+              <div class="phone-frame">
+                <div class="mini-gal" data-click-only data-images='[{"src":"presentation-assets/douyin-detail-gallery.jpg","cap":"图集态 · 媒体胶囊"},{"src":"presentation-assets/douyin-detail-video.jpg","cap":"主图视频态"}]'></div>
+              </div>
+              <div class="shot-caption"><strong>抖音 · 媒体分类胶囊</strong>视频/图集/评价/尺码 <span class="pd-note">(2态)</span></div>
+            </div>
+            <div class="spot-col pd-col">
+              <div class="phone-frame"><img src="presentation-assets/douyin-detail-float.jpg" alt="抖音商详上滑态：左下角利益点悬浮条与常驻地方补贴"/></div>
+              <div class="shot-caption"><strong>抖音 · 上滑悬浮条</strong>左下角决策条 + 补贴常驻</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey" aria-label="当前阶段：看商品"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="is-cur">看商品</span><i></i><span class="">结算</span></div>
+        <div class="slide-num">14 / 23</div>
+      </section>
+
+      <!-- 16 · 看商品 · 买中即搭 -->
       <section class="slide slide--dark" data-part="04 · 看商品" data-stage="看商品" data-title="买中即搭，别等加购后"
         data-notes="（约1.5分钟）Apio 多张图展示了“买中即搭”：鲜肉旁料汁与分量表、熟食旁湿纸巾、土鸡旁底料红枣、便当旁速冲汤小食、水饺旁蘸汁蒸布、荞麦面旁面露。叮咚鲜鸡蛋详情已有「搭配购买」Tab，可进一步前置到价格附近。">
         <div class="slide-head">
@@ -1541,10 +1600,10 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：看商品"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="is-cur">看商品</span><i></i><span class="">结算</span></div>
-        <div class="slide-num">14 / 22</div>
+        <div class="slide-num">15 / 23</div>
       </section>
 
-      <!-- 15 · 结算 · 购物车凑单 -->
+      <!-- 16 · 结算 · 购物车凑单 -->
       <section class="slide slide--light p16" data-part="04 · 结算" data-stage="结算" data-title="购物车凑单：线上最强的二次加购"
         data-notes="（约1分钟）购物车是线上最强的二次加购场景，四种做法。自家 App在车里直接凑，满减、降价和合并套餐放在一起；盒马给一个阶梯凑单助手，按差多少钱挑商品；京东单开一个凑单页，按满减分组，还能搜索筛选；山姆按三种配送方式把购物车分开。共同点是把差多少、买什么说清楚，让用户少算账。">
         <div class="slide-head">
@@ -1572,10 +1631,10 @@
           </div>
         </div>
         <div class="journey" aria-label="当前阶段：结算"><b>04</b><span class="">进店</span><i></i><span class="">逛</span><i></i><span class="">看商品</span><i></i><span class="is-cur">结算</span></div>
-        <div class="slide-num">15 / 22</div>
+        <div class="slide-num">16 / 23</div>
       </section>
 
-      <!-- 16 · 行业体检 -->
+      <!-- 17 · 行业体检 -->
       <section class="slide slide--light p18" data-part="05 · 行业体检" data-title="生鲜即时电商共性：强导购效率，弱感官与买中"
         data-notes="（约1分钟）把视角放大到整个生鲜即时电商，看了自家 App、小象、盒马、朴朴、山姆、七鲜六家。大家的长处很一致，都在导购效率：找货快、凑单准、到货时间和新鲜度说得清。短板也很一致，在购买欲：除盒马外少有做菜视频和原料科普，没法替代试吃；买中即搭出现得太晚，多数要到加购之后；分类页缺端架，活动节奏也不够稳定。这几块正是机会。">
         <div class="slide-head">
@@ -1614,10 +1673,10 @@
             <div class="spot-col"><div class="phone-frame"><img src="presentation-assets/hema-confirm.jpg" alt="盒马提单"/></div><span class="shot-caption">⑥ 盒马 · 提单页</span></div>
           </div>
         </div>
-        <div class="slide-num">16 / 22</div>
+        <div class="slide-num">17 / 23</div>
       </section>
 
-      <!-- 17 · 优先级 -->
+      <!-- 18 · 优先级 -->
       <section class="slide slide--light p19" data-part="05 · 优先级" data-title="先做 4 项低打扰、高收益的改动" data-steps="3"
         data-notes="（约2分钟）这页是核心决策，按购买欲增益和打扰成本排。按 → 依次出 P0、P1、不做三组。P0 四项打扰低、见效快：信任型商卡、买中即搭、L 型分类端架、视频/POP 头图。P1 四项需要内容或供应链配合：本周鲜食日历、局部低密度策展卡、短做菜视频、首页多场景 Tab。最后四项明确不做：首屏堆五层、全场低密度、默认勾选换购、积分清零式强催和泛化的翻牌玩法。建议今天先确认 P0。点某一行或某个点，两边一起高亮。">
         <div class="slide-head">
@@ -1662,10 +1721,10 @@
             <div class="prio-row" data-tier="no" data-n="9 10 11 12"><span class="pb pb--no">不做</span><div><strong>9 首屏 5 层堆叠 / 10 全场低密度 / 11 默认勾选换购 / 12 积分清零式强催与 12s 翻牌泛化</strong></div><div>反面样本</div></div>
           </div>
         </div>
-        <div class="slide-num">17 / 22</div>
+        <div class="slide-num">18 / 23</div>
       </section>
 
-      <!-- 18 · 下一步 -->
+      <!-- 19 · 下一步 -->
       <section class="slide slide--light" data-part="05 · 下一步" data-title="先试这 3 件事" data-steps="4"
         data-notes="（约1分钟）收口。三组实验覆盖上一页的四项 P0，都不用大改架构。按 → 依次聚焦一组：第一组信任型商卡，看 CTR 和加购率；第二组买中即搭加 L 型端架，看连带率和渗透率；第三组视频/POP 头图，看加购率和转化率。P1 的几项排在下一批。">
         <div class="slide-head">
@@ -1698,10 +1757,10 @@
             <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · 首页多场景 Tab</div>
           </div>
         </div>
-        <div class="slide-num">18 / 22</div>
+        <div class="slide-num">19 / 23</div>
       </section>
 
-      <!-- 19 · 附录 A 样本 -->
+      <!-- 20 · 附录 A 样本 -->
       <section class="slide slide--light" id="appx-a" data-part="附录 A" data-title="任务 · 11 家竞品 · 380+ 张实测截图"
         data-notes="（备查）样本说明：我们设了三个任务：买一盒鸡蛋，看明确搜索；准备今晚两个人的晚饭，看场景凑单；首页闲逛五屏以上，看发现和插卡。一共看了 11 个 App，包含自家 App：6 家直接对标，3 家货架标杆，2 家跨界参照。累计 380 多张 App 截图和 49 张门店实拍，2026 年 12 月 11 日至 16 日实测。">
         <div class="slide-head">
@@ -1755,10 +1814,10 @@
             <div class="wall-shot"><img src="presentation-assets/opt/app/douyin__4-1-live-product-sheet-after.jpg" alt="抖音直播卡"/></div>
           </div>
         </div>
-        <div class="slide-num">19 / 22</div>
+        <div class="slide-num">20 / 23</div>
       </section>
 
-      <!-- 20 · 附录 B 结算矩阵 -->
+      <!-- 21 · 附录 B 结算矩阵 -->
       <section class="slide slide--light" id="appx-b" data-part="附录 B" data-title="提单页「顺手买」正在替代部分凑单页"
         data-notes="（备查）行业趋势：提单页「顺手买」（无需跳转、单指勾选合单支付）正在替代部分传统凑单页。本表完整对比 11 家竞品与线下 Apio 收银排队区的 6 类结算导购手段。">
         <div class="slide-head">
@@ -1796,10 +1855,10 @@
             </tbody>
           </table>
         </div>
-        <div class="slide-num">20 / 22</div>
+        <div class="slide-num">21 / 23</div>
       </section>
 
-      <!-- 21 · 附录 C 直接对标 -->
+      <!-- 22 · 附录 C 直接对标 -->
       <section class="slide slide--light" id="appx-c" data-part="附录 C" data-title="直接对标 6 家 × 4 阶段"
         data-notes="（备查）数据同步自 Figma《浏览动线竞品走查 · 走查墙》02 精选对比墙，供现场追问速查。">
         <div class="slide-head"><div class="eyebrow">Appendix C · 6 / 11</div><h2>直接对标 6 家 × 4 阶段</h2></div>
@@ -1816,10 +1875,10 @@
             </tbody>
           </table>
         </div>
-        <div class="slide-num">21 / 22</div>
+        <div class="slide-num">22 / 23</div>
       </section>
 
-      <!-- 22 · 附录 D 标杆与跨界 -->
+      <!-- 23 · 附录 D 标杆与跨界 -->
       <section class="slide slide--light" id="appx-d" data-part="附录 D" data-title="货架标杆与跨界 5 家 × 4 阶段"
         data-notes="走查时间：2026-12-11 至 12-16（含 10 家补拍）。遵循红线：不提交支付、不领券、不开会员、脱敏交付。未触达：拼多多 5.3（直跳立即支付）、抖音 5.2–5.4（领券结算）、宜家 5.2（去凑单加载中，改采搭配商品页）。快捷键：F 全屏，G 总览，N 备注，P 演讲者视图，B 黑屏，← → 翻步骤和页内图片，加 Shift 直接换页。">
         <div class="slide-head"><div class="eyebrow">Appendix D · 5 / 11</div><h2>货架标杆与跨界 5 家 × 4 阶段</h2></div>
@@ -1836,7 +1895,7 @@
           </table>
         </div>
         <div class="slide-foot">实测窗口：2026-12-11 至 12-16（含 10 家补拍）</div>
-        <div class="slide-num">22 / 22</div>
+        <div class="slide-num">23 / 23</div>
       </section>
     </main>
   </div>
@@ -1850,7 +1909,7 @@
 
   <nav class="controls" aria-label="演示控制">
     <button type="button" id="btnPrev" aria-label="上一页" title="上一页 (← / ↑ / PgUp)">←</button>
-    <span class="cnt" id="counter">1 / 22</span>
+    <span class="cnt" id="counter">1 / 23</span>
     <button type="button" id="btnNext" aria-label="下一页" title="下一页 (→ / ↓ / PgDn / Space)">→</button>
     <span class="sep"></span>
     <button type="button" class="ico-btn" id="btnFull" aria-label="全屏 (F)" title="全屏 (F)">
@@ -1865,7 +1924,7 @@
   </nav>
 
   <dialog class="modal" id="overviewDialog" closedby="any" aria-labelledby="ovTitle">
-    <div class="m-head"><h1 id="ovTitle">总览 · 22 页</h1><button type="button" class="m-close" id="ovClose">Esc</button></div>
+    <div class="m-head"><h1 id="ovTitle">总览 · 23 页</h1><button type="button" class="m-close" id="ovClose">Esc</button></div>
     <div class="ov-grid" id="ovGrid"></div>
   </dialog>
 
