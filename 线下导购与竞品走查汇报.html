@@ -153,13 +153,6 @@
     .list--g li::before { background: var(--dd-green); }
     .list strong { color: currentColor; font-weight: 600; }
 
-    /* Focus spotlight */
-    .focus-group [data-focus] { cursor: pointer; transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease); }
-    .focus-group[data-focused] [data-focus] { opacity: 0.26; }
-    .focus-group[data-focused="1"] [data-focus="1"],
-    .focus-group[data-focused="2"] [data-focus="2"],
-    .focus-group[data-focused="3"] [data-focus="3"] { opacity: 1; transform: translateY(-3px); }
-
     /* Cover · Offline to Online */
     .p1 {
       background: #010102 url("presentation-assets/cover-market.webp") center / cover no-repeat; color: var(--dark-ink); padding: var(--inset);
@@ -474,8 +467,8 @@
       .controls, .notes-drawer, .progress-bar, .step-ind, dialog { display: none !important; }
       .slide { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .slide * { animation: none !important; transition: none !important; }
-      .slide .p2-ans, .slide .map-row, .slide .p4-brands-body,
-      .slide .focus-group [data-focus] { opacity: 1 !important; transform: none !important; }
+      .slide .p2-ans, .slide .map-row, .slide .p4-brands-body { opacity: 1 !important; transform: none !important; }
+      .slide .p20-next { grid-template-rows: 1fr; margin-top: 28px; opacity: 1 !important; visibility: visible; }
       .slide .p4-brands { grid-template-rows: 1fr; margin-top: 24px; }
       .slide .map-row { border-top-color: var(--line); }
       .slide [data-tier], .slide .mg, .slide .p4-list > div,
@@ -608,10 +601,87 @@
     .p4 .p4-list > div { cursor: pointer; padding: 3px 10px; margin: -3px -10px; border-radius: 8px; transition: opacity var(--t-mid) var(--ease), background var(--t-fast) var(--ease); }
     .p4[data-mag] .p4-list > div { opacity: 0.3; }
     .p4[data-mag] .p4-list > div.is-cur { opacity: 1; background: var(--surface); }
-    .p4 .mg { transition: opacity var(--t-mid) var(--ease); }
-    .p4[data-mag] .mg { opacity: 0.2; }
+    /* 卖场平面图 */
+    .p4-map .wall { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .p4-map .door { fill: none; stroke: #B4B4BD; stroke-width: 1; }
+    .p4-map .sh { fill: rgba(0,0,0,0.07); }
+    .p4-map .unit { fill: #FFF; stroke: #C9C9D1; }
+    .p4-map .rib { fill: none; stroke: #DADAE1; }
+    .p4-map .spine, .p4-map .pole { fill: none; stroke: #B9B9C3; stroke-width: 1.5; }
+    .p4-map .s1 { fill: #DADAE0; }
+    .p4-map .s2 { fill: #EAEAEF; }
+    .p4-map .s3 { fill: #CBCBD3; }
+    .p4-map .fx { fill: #F4F4F7; stroke: #B9B9C3; }
+    .p4-map .zone { fill: rgba(247,15,32,0.07); stroke: rgba(247,15,32,0.35); stroke-width: 1; opacity: 0; }
+    .p4-map .pl { fill: #FFF; stroke: #DEDEE4; }
+    .p4-map .bd { fill: var(--brand); }
+    .p4-map .bn { fill: #FFF; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .p4-map .lb { fill: var(--ink); font-size: 13px; font-weight: 600; }
+    .p4-map .halo { fill: none; stroke: var(--brand); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .p4-map .route { fill: none; stroke: var(--brand); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0.1 10; animation: p4-route 0.9s linear infinite; }
+    .p4-map .spur { stroke-width: 3; }
+    .p4-map .tip { fill: var(--brand); }
+    .p4-map .door-tip { fill: var(--green-text); }
+    .p4-map .door-lb { fill: var(--green-text); font-size: 11.5px; font-weight: 600; }
+    .p4 .mg, .p4-map .base { transition: opacity var(--t-mid) var(--ease); }
+    .p4-map .zone, .p4-map .fx, .p4-map .pl, .p4-map .bd, .p4-map .bn, .p4-map .lb { transition: opacity var(--t-mid) var(--ease), fill var(--t-mid) var(--ease), stroke var(--t-mid) var(--ease); }
+    .p4[data-mag] .mg { opacity: 0.32; }
+    .p4[data-mag] .p4-map .base { opacity: 0.6; }
     .p4[data-mag] .mg.is-cur { opacity: 1; }
-    .p4 .mg.is-cur > rect { stroke: var(--brand); stroke-width: 2.5px; }
+    .p4 .mg.is-cur .zone { opacity: 1; }
+    .p4 .mg.is-cur .fx { fill: #FFE1E4; stroke: var(--brand); }
+    .p4 .mg.is-cur .pl { fill: var(--brand); stroke: var(--brand); }
+    .p4 .mg.is-cur .bd { fill: #FFF; }
+    .p4 .mg.is-cur .bn { fill: var(--brand); }
+    .p4 .mg.is-cur .lb { fill: #FFF; }
+    .p4 .mg.is-cur .halo { animation: p4-halo 1.8s var(--ease) infinite; }
+    @keyframes p4-route { to { stroke-dashoffset: -10.1; } }
+    @keyframes p4-halo { 0% { opacity: 0.7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.2, 1.6); } }
+    @media (prefers-reduced-motion: reduce) { .p4-map .route, .p4 .mg.is-cur .halo { animation: none !important; } }
+
+    /* 五磁石：第一次单击起，上面平面图和实拍左右排列，下面五个磁石横排；第 6 步 logo 横排顶替步骤 */
+    .p4-stage { position: relative; }
+    .p4-map { position: absolute; left: 0; top: 44px; width: 58%; height: 400px; background: #FAFAFC; border-radius: 14px; transition: width var(--t-slow) var(--ease), height var(--t-slow) var(--ease), top var(--t-slow) var(--ease); }
+    .p4-map svg { display: block; width: 100%; height: 100%; }
+    .p4 .p4-side { position: absolute; top: 0; right: 0; bottom: 0; left: calc(58% + 36px); }
+    .p4.p4-split .p4-map { top: 0; width: 644px; height: 388px; }
+    .p4.p4-split .p4-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; top: 404px; left: 0; animation: p4-to-split 0.45s var(--ease) 0.14s both; }
+    .p4.p4-split .p4-side > * { grid-area: 1 / 1; align-self: center; }
+    .p4.p4-seen:not(.p4-split) .p4-side { animation: p4-to-map 0.45s var(--ease) 0.14s both; }
+    @keyframes p4-to-split { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes p4-to-map { from { opacity: 0; transform: translateY(10px); } }
+
+    .p4.p4-split .p4-list { flex-direction: row; align-self: stretch; gap: 10px; transition: opacity var(--t-mid) var(--ease), visibility 0s; }
+    .p4.p4-split .p4-list > div { flex: 1 1 0; min-width: 0; margin: 0; padding: 9px 12px; }
+    .p4.p4-split.show-brands .p4-list { opacity: 0; visibility: hidden; transition: opacity 0.2s var(--ease), visibility 0s linear 0.2s; }
+    /* 第 6 步之前 logo 这一行高度为 0，直接裁掉。不能靠透明度或 visibility 藏：内置预览会强行改回可见。
+       离开第 6 步时延后收起，让 logo 先淡出 */
+    .p4.p4-split .p4-brands { grid-template-rows: 0fr; margin-top: 0; transition: grid-template-rows 0s linear var(--t-mid); }
+    .p4.p4-split.show-brands .p4-brands { grid-template-rows: 1fr; transition: grid-template-rows 0s; }
+    .p4.p4-split .p4-brands-body { display: flex; justify-content: space-between; align-items: center; height: 84px; padding: 0 12px; }
+    .p4.p4-split .p4-brands-body img { flex: 0 0 auto; }
+
+    .p4-photos { position: absolute; top: 0; right: 0; left: 664px; height: 388px; border-radius: 14px; overflow: hidden; opacity: 0; visibility: hidden; transform: translateX(28px); transition: opacity 0.2s var(--ease), transform var(--t-slow) var(--ease), visibility 0s linear 0.2s; }
+    .p4.p4-split .p4-photos { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-mid) var(--ease) 0.12s, transform var(--t-slow) var(--ease) 0.12s, visibility 0s; }
+    /* 新照片盖在旧照片上淡入，中途不会露出白底 */
+    .p4-photos figure { position: absolute; inset: 0; z-index: 0; opacity: 0; visibility: hidden; transition: opacity 0s linear var(--t-mid), visibility 0s linear var(--t-mid); }
+    .p4-photos figure.is-cur { z-index: 1; opacity: 1; visibility: visible; transition: opacity var(--t-mid) var(--ease), visibility 0s; }
+    .p4-photos img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+    .p4 .p4-list .col-p span { display: inline-block; }
+    @media (prefers-reduced-motion: reduce) {
+      .p4-map, .p4-photos, .p4-photos figure, .p4 .p4-list { transition: none !important; }
+      .p4 .p4-side { animation: none !important; }
+    }
+    @media print {
+      .slide.p4 .p4-map { top: 44px; width: 58%; height: 400px; }
+      .slide.p4 .p4-side { display: flex; top: 0; right: 0; left: calc(58% + 36px); }
+      .slide.p4 .p4-side > * { align-self: stretch; }
+      .slide.p4 .p4-list { flex-direction: column; gap: 14px; opacity: 1 !important; visibility: visible !important; }
+      .slide.p4 .p4-list > div { flex: none; margin: -3px -10px; padding: 3px 10px; }
+      .slide.p4 .p4-brands { grid-template-rows: 1fr; margin-top: 24px; }
+      .slide.p4 .p4-brands-body { display: grid; height: auto; padding: 4px 0; }
+      .slide.p4 .p4-photos { display: none; }
+    }
 
     /* 三层模型：层级标签 */
     .p5-layers { flex: 0 0 260px; display: flex; flex-direction: column; gap: 20px; }
@@ -697,15 +767,20 @@
 
     /* 下一步 */
     .p20-n { font-family: var(--display); font-size: 48px; font-weight: 500; line-height: 1; color: var(--dd-green); }
-    /* 三列加 P1 说明作为一组垂直居中，略偏上 */
-    .p20-body { justify-content: center; gap: 48px; padding-bottom: 36px; }
+    /* 默认只出 P0 并垂直居中；第一次单击 P1 在下面展开，把 P0 顶上去 */
+    .p20-body { justify-content: center; gap: 0; }
+    .p20-lv { align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 2px 10px; }
     .p20-cols .rule { gap: 14px; padding-top: 20px; }
-    .p20-plan { display: flex; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
-    .p20-plan dt { font-size: 11px; color: var(--sub); }
-    .p20-plan dd { font-size: 13px; font-weight: 600; }
-    .p20-foot { padding: 12px 16px; border-radius: 12px; background: var(--surface); font-size: 13px; line-height: 1.5; }
-    .p20-tag { display: inline-block; margin-right: 10px; padding: 0 8px; border-radius: 5px; font-size: 11px; font-weight: 700; line-height: 19px; }
-    .p20-tag--n { color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
+    .p20-next { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; visibility: hidden;
+      transition: grid-template-rows var(--t-slow) var(--ease), margin-top var(--t-slow) var(--ease), opacity var(--t-mid) var(--ease), visibility 0s linear var(--t-mid); }
+    .p20-next.is-shown { grid-template-rows: 1fr; margin-top: 28px; opacity: 1; visibility: visible;
+      transition: grid-template-rows var(--t-slow) var(--ease), margin-top var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease) 0.1s, visibility 0s; }
+    .p20-next-in { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .p20-rule--next { border-top: 2px solid var(--ink); }
+    .p20-next .rule { gap: 8px; padding-top: 14px; }
+    .p20-head { display: flex; align-items: baseline; gap: 12px; }
+    .p20-next .p20-n { font-size: 28px; color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) { .p20-next { transition: none !important; } }
 
     /* 进店—逛—看商品—结算 阶段条 */
     .slide[data-stage]::after { display: none; }
@@ -973,63 +1048,147 @@
 
       <!-- 04 · 五磁石 -->
       <section class="slide slide--light p4" data-part="02 · 科普" data-title="五磁石：用 5 个吸引点，把人拉到卖场深处" data-steps="7"
-        data-notes="（约1分钟）先讲一个日本零售的基本功：五磁石理论，在卖场里放五个像磁铁一样的吸引点，让顾客走得更远、少留死角、多带几件。按 → 依次点亮五个磁石：第一磁石在主通道两侧，放果蔬日配这类高频刚需；第二磁石在最深处，用应季和特色熟食把人往里引；第三磁石是货架端头和平台，短期陈列刺激冲动购买；第四磁石在副通道中段，用关联陈列和特卖激活冷区；第五磁石是收银排队区，放低单价小东西，再加购一次。第六下出品牌：永旺的主通道、开市客把烤鸡放最里面、唐吉诃德的堆头和手写 POP、Apio 在鲜肉旁摆料汁、宜家收银区的小件和食品，后面的胖东来、盒马、山姆是大家更熟的例子。点右侧列表可直接跳到某个磁石。">
+        data-notes="（约1分钟）先讲一个日本零售的基本功：五磁石理论，在卖场里放五个像磁铁一样的吸引点，让顾客走得更远、少留死角、多带几件。按 → 依次点亮五个磁石：第一磁石在主通道两侧，放果蔬日配这类高频刚需；第二磁石在最深处，用应季和特色熟食把人往里引；第三磁石是货架端头和平台，短期陈列刺激冲动购买；第四磁石在副通道中段，用关联陈列和特卖激活冷区；第五磁石是收银排队区，放低单价小东西，再加购一次。第六下出品牌：永旺的主通道、开市客把烤鸡放最里面、唐吉诃德的堆头和手写 POP、Apio 在鲜肉旁摆料汁、宜家收银区的小件和食品，后面的胖东来、盒马、山姆是大家更熟的例子。点磁石列表可直接跳到某个磁石。">
         <div class="slide-head">
           <div class="eyebrow">02 · Retail Concept</div>
           <h2>五磁石：用 5 个吸引点，把人拉到卖场深处</h2>
           <p class="lead">日本零售的卖场基本功：拉长动线、消除死角、提高连带。</p>
         </div>
-        <div class="slide-body" style="flex-direction:row;gap:36px;align-items:center;">
-          <div style="flex:0 0 58%;">
-            <svg viewBox="0 0 680 390" style="width:100%;height:auto;background:#FAFAFC;border-radius:14px;" role="img" aria-label="日本零售五磁石理论卖场示意图">
-              <!-- Outer store wall -->
-              <rect x="24" y="24" width="632" height="342" rx="14" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.6"/>
-              <!-- Back wall (Magnet 2) -->
-              <g class="mg" data-m="2"><rect x="70" y="42" width="540" height="58" rx="8" fill="#FFF0F1"/>
-              <text x="340" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">② 第二磁石 · 纵深尽头（高鲜度/季节品，拉人走到底）</text>
-              <circle cx="96" cy="71" r="14" fill="#F70F20"/><text x="96" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">2</text></g>
-
-              <!-- Right aisle (Magnet 1) -->
-              <g class="mg" data-m="1"><rect x="546" y="122" width="90" height="176" rx="8" fill="#ECFDF3"/>
-              <text x="591" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#008A2F">① 主力</text>
-              <text x="591" y="218" text-anchor="middle" font-size="11" fill="#008A2F">生鲜/日配</text>
-              <circle cx="591" cy="146" r="14" fill="#00B740"/><text x="591" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">1</text></g>
-
-              <!-- Central gondolas -->
-              <rect x="160" y="148" width="96" height="118" rx="6" fill="#F5F5F7"/>
-              <rect x="292" y="148" width="96" height="118" rx="6" fill="#F5F5F7"/>
-              <rect x="424" y="148" width="96" height="118" rx="6" fill="#F5F5F7"/>
-
-              <!-- End caps (Magnet 3) -->
-              <g class="mg" data-m="3"><rect x="160" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
-              <rect x="292" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
-              <rect x="424" y="124" width="96" height="20" rx="4" fill="#1D1D1F"/>
-              <circle cx="340" cy="134" r="13" fill="#F70F20"/><text x="340" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">3</text></g>
-
-              <!-- Sub aisle (Magnet 4) -->
-              <g class="mg" data-m="4"><rect x="258" y="198" width="32" height="44" rx="4" fill="#FFE8A3"/>
-              <circle cx="274" cy="220" r="13" fill="#1D1D1F"/><text x="274" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">4</text></g>
-
-              <!-- Checkout (Magnet 5) -->
-              <g class="mg" data-m="5"><rect x="70" y="294" width="330" height="50" rx="8" fill="#1D1D1F"/>
-              <text x="235" y="324" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">⑤ 第五磁石 · 收银台排队冲动区</text>
-              <circle cx="96" cy="319" r="14" fill="#F70F20"/><text x="96" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF">5</text></g>
-
-              <!-- Entrance -->
-              <rect x="470" y="316" width="140" height="32" rx="16" fill="#00B740"/>
-              <text x="540" y="337" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">入口（右回旋）↑</text>
-
-              <!-- Flow arrows -->
-              <path d="M540 310 L540 112 L130 112 L130 282" stroke="#F70F20" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
-            </svg>
+        <div class="slide-body p4-stage">
+          <div class="p4-map">
+            <svg viewBox="0 0 680 390" role="img" aria-label="日本零售五磁石理论卖场示意图">
+              <defs><pattern id="p4floor" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#F1F1F4"/></pattern></defs>
+              <rect x="18" y="10" width="644" height="352" rx="12" fill="#FFF"/><rect x="18" y="10" width="644" height="352" rx="12" fill="url(#p4floor)"/>
+              <path class="door" d="M512 362V322A40 40 0 0 1 552 362M592 362V322A40 40 0 0 0 552 362"/>
+              <path class="wall" d="M512 362H30Q18 362 18 350V22Q18 10 30 10H650Q662 10 662 22V350Q662 362 650 362H592"/>
+              <g class="base">
+              <rect class="sh" x="28" y="93" width="36" height="200" rx="5"/><rect class="unit" x="28" y="90" width="36" height="200" rx="5"/>
+              <rect class="s1" x="33" y="96" width="12" height="13" rx="2"/><rect class="s2" x="48" y="96" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 115L64 115"/>
+              <rect class="s2" x="33" y="121" width="12" height="13" rx="2"/><rect class="s3" x="48" y="121" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 140L64 140"/>
+              <rect class="s3" x="33" y="146" width="12" height="13" rx="2"/><rect class="s1" x="48" y="146" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 165L64 165"/>
+              <rect class="s1" x="33" y="171" width="12" height="13" rx="2"/><rect class="s2" x="48" y="171" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 190L64 190"/>
+              <rect class="s2" x="33" y="196" width="12" height="13" rx="2"/><rect class="s3" x="48" y="196" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 215L64 215"/>
+              <rect class="s3" x="33" y="221" width="12" height="13" rx="2"/><rect class="s1" x="48" y="221" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 240L64 240"/>
+              <rect class="s1" x="33" y="246" width="12" height="13" rx="2"/><rect class="s2" x="48" y="246" width="11" height="13" rx="2"/>
+              <path class="rib" d="M28 265L64 265"/>
+              <rect class="s2" x="33" y="271" width="12" height="13" rx="2"/><rect class="s3" x="48" y="271" width="11" height="13" rx="2"/>
+              <rect class="sh" x="138" y="141" width="64" height="104" rx="5"/><rect class="unit" x="138" y="138" width="64" height="104" rx="5"/>
+              <rect class="s1" x="142" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="155" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="174" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="187" y="142.0" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M138 155.3L202 155.3"/>
+              <rect class="s3" x="142" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="155" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="174" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="187" y="159.3" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M138 172.7L202 172.7"/>
+              <rect class="s2" x="142" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="155" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="174" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="187" y="176.7" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M138 190.0L202 190.0"/>
+              <rect class="s1" x="142" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="155" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="174" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="187" y="194.0" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M138 207.3L202 207.3"/>
+              <rect class="s3" x="142" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="155" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="174" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="187" y="211.3" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M138 224.6L202 224.6"/>
+              <rect class="s2" x="142" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="155" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="174" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="187" y="228.6" width="11" height="10" rx="1.5"/>
+              <path class="spine" d="M170 138L170 242"/>
+              <rect class="sh" x="302" y="141" width="64" height="104" rx="5"/><rect class="unit" x="302" y="138" width="64" height="104" rx="5"/>
+              <rect class="s2" x="306" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="319" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="338" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="351" y="142.0" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M302 155.3L366 155.3"/>
+              <rect class="s1" x="306" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="319" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="338" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="351" y="159.3" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M302 172.7L366 172.7"/>
+              <rect class="s3" x="306" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="319" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="338" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="351" y="176.7" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M302 190.0L366 190.0"/>
+              <rect class="s2" x="306" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="319" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="338" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="351" y="194.0" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M302 207.3L366 207.3"/>
+              <rect class="s1" x="306" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="319" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="338" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="351" y="211.3" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M302 224.6L366 224.6"/>
+              <rect class="s3" x="306" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="319" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="338" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="351" y="228.6" width="11" height="10" rx="1.5"/>
+              <path class="spine" d="M334 138L334 242"/>
+              <rect class="sh" x="466" y="141" width="64" height="104" rx="5"/><rect class="unit" x="466" y="138" width="64" height="104" rx="5"/>
+              <rect class="s3" x="470" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="483" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="502" y="142.0" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="515" y="142.0" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M466 155.3L530 155.3"/>
+              <rect class="s2" x="470" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="483" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="502" y="159.3" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="515" y="159.3" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M466 172.7L530 172.7"/>
+              <rect class="s1" x="470" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="483" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="502" y="176.7" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="515" y="176.7" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M466 190.0L530 190.0"/>
+              <rect class="s3" x="470" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="483" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="502" y="194.0" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="515" y="194.0" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M466 207.3L530 207.3"/>
+              <rect class="s2" x="470" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="483" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="502" y="211.3" width="11" height="10" rx="1.5"/>
+              <rect class="s1" x="515" y="211.3" width="11" height="10" rx="1.5"/>
+              <path class="rib" d="M466 224.6L530 224.6"/>
+              <rect class="s1" x="470" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="483" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s2" x="502" y="228.6" width="11" height="10" rx="1.5"/>
+              <rect class="s3" x="515" y="228.6" width="11" height="10" rx="1.5"/>
+              <path class="spine" d="M498 138L498 242"/>
+              </g>
+              <path class="route" d="M552 368V112Q552 96 536 96H132Q116 96 116 112V276"/>
+              <path class="tip" d="M546 241L552 231L558 241ZM377 90L367 96L377 102ZM110 190L116 200L122 190ZM109 275L116 288L123 275Z"/>
+              <g class="mg" data-m="1"><rect class="zone" x="586" y="84" width="70" height="224" rx="10"/><rect class="sh" x="596" y="97" width="50" height="38" rx="9"/><rect class="fx" x="596" y="94" width="50" height="38" rx="9"/><circle cx="607" cy="106" r="5" fill="#9FD18B"/><circle cx="621" cy="106" r="5" fill="#F4C36A"/><circle cx="635" cy="106" r="5" fill="#EE9C8F"/><circle cx="607" cy="120" r="5" fill="#F4C36A"/><circle cx="621" cy="120" r="5" fill="#EE9C8F"/><circle cx="635" cy="120" r="5" fill="#B9DC8C"/><rect class="sh" x="596" y="143" width="50" height="38" rx="9"/><rect class="fx" x="596" y="140" width="50" height="38" rx="9"/><circle cx="607" cy="152" r="5" fill="#F4C36A"/><circle cx="621" cy="152" r="5" fill="#EE9C8F"/><circle cx="635" cy="152" r="5" fill="#B9DC8C"/><circle cx="607" cy="166" r="5" fill="#EE9C8F"/><circle cx="621" cy="166" r="5" fill="#B9DC8C"/><circle cx="635" cy="166" r="5" fill="#9FD18B"/><rect class="sh" x="596" y="217" width="50" height="38" rx="9"/><rect class="fx" x="596" y="214" width="50" height="38" rx="9"/><circle cx="607" cy="226" r="5" fill="#EE9C8F"/><circle cx="621" cy="226" r="5" fill="#B9DC8C"/><circle cx="635" cy="226" r="5" fill="#9FD18B"/><circle cx="607" cy="240" r="5" fill="#B9DC8C"/><circle cx="621" cy="240" r="5" fill="#9FD18B"/><circle cx="635" cy="240" r="5" fill="#F4C36A"/><rect class="sh" x="596" y="263" width="50" height="38" rx="9"/><rect class="fx" x="596" y="260" width="50" height="38" rx="9"/><circle cx="607" cy="272" r="5" fill="#B9DC8C"/><circle cx="621" cy="272" r="5" fill="#9FD18B"/><circle cx="635" cy="272" r="5" fill="#F4C36A"/><circle cx="607" cy="286" r="5" fill="#9FD18B"/><circle cx="621" cy="286" r="5" fill="#F4C36A"/><circle cx="635" cy="286" r="5" fill="#EE9C8F"/><rect class="halo" x="561.0" y="183" width="90" height="26" rx="13"/><rect class="sh" x="561.0" y="186" width="90" height="26" rx="13"/><rect class="pl" x="561.0" y="183" width="90" height="26" rx="13"/><circle class="bd" cx="574.0" cy="196" r="9.5"/><text class="bn" x="574.0" y="199.9">1</text><text class="lb" x="588.0" y="200.4">果蔬日配</text></g>
+              <g class="mg" data-m="2"><rect class="zone" x="90" y="17" width="500" height="58" rx="10"/><rect class="sh" x="98" y="26" width="484" height="42" rx="7"/><rect class="fx" x="98" y="23" width="484" height="42" rx="7"/><rect class="" x="106" y="30" width="28" height="9" rx="2" fill="#EBCBA7"/><rect class="" x="106" y="43" width="28" height="9" rx="2" fill="#E0AE7F"/><path class="rib" d="M142 23L142 65"/><rect class="" x="150" y="30" width="28" height="9" rx="2" fill="#E0AE7F"/><rect class="" x="150" y="43" width="28" height="9" rx="2" fill="#EFDCBB"/><path class="rib" d="M186 23L186 65"/><rect class="" x="194" y="30" width="28" height="9" rx="2" fill="#EFDCBB"/><rect class="" x="194" y="43" width="28" height="9" rx="2" fill="#EBCBA7"/><path class="rib" d="M230 23L230 65"/><rect class="" x="238" y="30" width="28" height="9" rx="2" fill="#EBCBA7"/><rect class="" x="238" y="43" width="28" height="9" rx="2" fill="#E0AE7F"/><path class="rib" d="M274 23L274 65"/><rect class="" x="282" y="30" width="28" height="9" rx="2" fill="#E0AE7F"/><rect class="" x="282" y="43" width="28" height="9" rx="2" fill="#EFDCBB"/><path class="rib" d="M318 23L318 65"/><rect class="" x="326" y="30" width="28" height="9" rx="2" fill="#EFDCBB"/><rect class="" x="326" y="43" width="28" height="9" rx="2" fill="#EBCBA7"/><path class="rib" d="M362 23L362 65"/><rect class="" x="370" y="30" width="28" height="9" rx="2" fill="#EBCBA7"/><rect class="" x="370" y="43" width="28" height="9" rx="2" fill="#E0AE7F"/><path class="rib" d="M406 23L406 65"/><rect class="" x="414" y="30" width="28" height="9" rx="2" fill="#E0AE7F"/><rect class="" x="414" y="43" width="28" height="9" rx="2" fill="#EFDCBB"/><path class="rib" d="M450 23L450 65"/><rect class="" x="458" y="30" width="28" height="9" rx="2" fill="#EFDCBB"/><rect class="" x="458" y="43" width="28" height="9" rx="2" fill="#EBCBA7"/><path class="rib" d="M494 23L494 65"/><rect class="" x="502" y="30" width="28" height="9" rx="2" fill="#EBCBA7"/><rect class="" x="502" y="43" width="28" height="9" rx="2" fill="#E0AE7F"/><path class="rib" d="M538 23L538 65"/><rect class="" x="546" y="30" width="28" height="9" rx="2" fill="#E0AE7F"/><rect class="" x="546" y="43" width="28" height="9" rx="2" fill="#EFDCBB"/><path class="rib" d="M106 59L574 59"/><rect class="halo" x="288.7" y="31" width="102.6" height="26" rx="13"/><rect class="sh" x="288.7" y="34" width="102.6" height="26" rx="13"/><rect class="pl" x="288.7" y="31" width="102.6" height="26" rx="13"/><circle class="bd" cx="301.7" cy="44" r="9.5"/><text class="bn" x="301.7" y="47.9">2</text><text class="lb" x="315.7" y="48.4">熟食 · 应季</text></g>
+              <g class="mg" data-m="3"><rect class="zone" x="139" y="118" width="62" height="21" rx="7"/><rect class="sh" x="143" y="125" width="54" height="13" rx="4"/><rect class="fx" x="143" y="122" width="54" height="13" rx="4"/><rect class="" x="147" y="125" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="" x="159" y="125" width="9" height="7" rx="1.5" fill="#F4C36A"/><rect class="" x="171" y="125" width="9" height="7" rx="1.5" fill="#A9C8EE"/><rect class="" x="183" y="125" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="zone" x="139" y="241" width="62" height="21" rx="7"/><rect class="sh" x="143" y="248" width="54" height="13" rx="4"/><rect class="fx" x="143" y="245" width="54" height="13" rx="4"/><rect class="" x="147" y="248" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="" x="159" y="248" width="9" height="7" rx="1.5" fill="#F4C36A"/><rect class="" x="171" y="248" width="9" height="7" rx="1.5" fill="#A9C8EE"/><rect class="" x="183" y="248" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="zone" x="303" y="118" width="62" height="21" rx="7"/><rect class="sh" x="307" y="125" width="54" height="13" rx="4"/><rect class="fx" x="307" y="122" width="54" height="13" rx="4"/><rect class="" x="311" y="125" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="" x="323" y="125" width="9" height="7" rx="1.5" fill="#F4C36A"/><rect class="" x="335" y="125" width="9" height="7" rx="1.5" fill="#A9C8EE"/><rect class="" x="347" y="125" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="zone" x="303" y="241" width="62" height="21" rx="7"/><rect class="sh" x="307" y="248" width="54" height="13" rx="4"/><rect class="fx" x="307" y="245" width="54" height="13" rx="4"/><rect class="" x="311" y="248" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="" x="323" y="248" width="9" height="7" rx="1.5" fill="#F4C36A"/><rect class="" x="335" y="248" width="9" height="7" rx="1.5" fill="#A9C8EE"/><rect class="" x="347" y="248" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="zone" x="467" y="118" width="62" height="21" rx="7"/><rect class="sh" x="471" y="125" width="54" height="13" rx="4"/><rect class="fx" x="471" y="122" width="54" height="13" rx="4"/><rect class="" x="475" y="125" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="" x="487" y="125" width="9" height="7" rx="1.5" fill="#F4C36A"/><rect class="" x="499" y="125" width="9" height="7" rx="1.5" fill="#A9C8EE"/><rect class="" x="511" y="125" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="zone" x="467" y="241" width="62" height="21" rx="7"/><rect class="sh" x="471" y="248" width="54" height="13" rx="4"/><rect class="fx" x="471" y="245" width="54" height="13" rx="4"/><rect class="" x="475" y="248" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="" x="487" y="248" width="9" height="7" rx="1.5" fill="#F4C36A"/><rect class="" x="499" y="248" width="9" height="7" rx="1.5" fill="#A9C8EE"/><rect class="" x="511" y="248" width="9" height="7" rx="1.5" fill="#F2A2A8"/><rect class="zone" x="445" y="295" width="64" height="50" rx="9"/><rect class="sh" x="452" y="305" width="50" height="34" rx="6"/><rect class="fx" x="452" y="302" width="50" height="34" rx="6"/><rect class="sh" x="462" y="311" width="30" height="20" rx="4"/><rect class="fx" x="462" y="308" width="30" height="20" rx="4"/><rect class="halo" x="282.7" y="261" width="102.6" height="26" rx="13"/><rect class="sh" x="282.7" y="264" width="102.6" height="26" rx="13"/><rect class="pl" x="282.7" y="261" width="102.6" height="26" rx="13"/><circle class="bd" cx="295.7" cy="274" r="9.5"/><text class="bn" x="295.7" y="277.9">3</text><text class="lb" x="309.7" y="278.4">端架 · 平台</text></g>
+              <g class="mg" data-m="4"><rect class="zone" x="234" y="156" width="36" height="50" rx="9"/><path class="route spur" d="M252 96V156"/><rect class="sh" x="240" y="179" width="24" height="24" rx="6"/><rect class="fx" x="240" y="176" width="24" height="24" rx="6"/><circle cx="247" cy="184" r="3.5" fill="#EE9C8F"/><circle cx="257" cy="184" r="3.5" fill="#F4C36A"/><circle cx="252" cy="193" r="3.5" fill="#9FD18B"/><path class="pole" d="M252 176L252 162"/><rect class="fx" x="252" y="161" width="12" height="8" rx="1.5"/><rect class="halo" x="207.0" y="208" width="90" height="26" rx="13"/><rect class="sh" x="207.0" y="211" width="90" height="26" rx="13"/><rect class="pl" x="207.0" y="208" width="90" height="26" rx="13"/><circle class="bd" cx="220.0" cy="221" r="9.5"/><text class="bn" x="220.0" y="224.9">4</text><text class="lb" x="234.0" y="225.4">关联陈列</text></g>
+              <g class="mg" data-m="5"><rect class="zone" x="58" y="293" width="236" height="62" rx="10"/><rect class="sh" x="70" y="309" width="18" height="40" rx="5"/><rect class="fx" x="70" y="306" width="18" height="40" rx="5"/><rect class="sh" x="73" y="302" width="12" height="10" rx="3"/><rect class="fx" x="73" y="299" width="12" height="10" rx="3"/><path class="rib" d="M74 318L84 318"/><path class="rib" d="M74 326L84 326"/><path class="rib" d="M74 334L84 334"/><rect class="sh" x="95" y="315" width="10" height="30" rx="3"/><rect class="fx" x="95" y="312" width="10" height="30" rx="3"/><circle cx="100" cy="318" r="2.6" fill="#F4C36A"/><circle cx="100" cy="327" r="2.6" fill="#EE9C8F"/><circle cx="100" cy="336" r="2.6" fill="#A9C8EE"/><rect class="sh" x="126" y="309" width="18" height="40" rx="5"/><rect class="fx" x="126" y="306" width="18" height="40" rx="5"/><rect class="sh" x="129" y="302" width="12" height="10" rx="3"/><rect class="fx" x="129" y="299" width="12" height="10" rx="3"/><path class="rib" d="M130 318L140 318"/><path class="rib" d="M130 326L140 326"/><path class="rib" d="M130 334L140 334"/><rect class="sh" x="151" y="315" width="10" height="30" rx="3"/><rect class="fx" x="151" y="312" width="10" height="30" rx="3"/><circle cx="156" cy="318" r="2.6" fill="#EE9C8F"/><circle cx="156" cy="327" r="2.6" fill="#A9C8EE"/><circle cx="156" cy="336" r="2.6" fill="#F4C36A"/><rect class="sh" x="182" y="309" width="18" height="40" rx="5"/><rect class="fx" x="182" y="306" width="18" height="40" rx="5"/><rect class="sh" x="185" y="302" width="12" height="10" rx="3"/><rect class="fx" x="185" y="299" width="12" height="10" rx="3"/><path class="rib" d="M186 318L196 318"/><path class="rib" d="M186 326L196 326"/><path class="rib" d="M186 334L196 334"/><rect class="sh" x="207" y="315" width="10" height="30" rx="3"/><rect class="fx" x="207" y="312" width="10" height="30" rx="3"/><circle cx="212" cy="318" r="2.6" fill="#A9C8EE"/><circle cx="212" cy="327" r="2.6" fill="#F4C36A"/><circle cx="212" cy="336" r="2.6" fill="#EE9C8F"/><rect class="sh" x="238" y="309" width="18" height="40" rx="5"/><rect class="fx" x="238" y="306" width="18" height="40" rx="5"/><rect class="sh" x="241" y="302" width="12" height="10" rx="3"/><rect class="fx" x="241" y="299" width="12" height="10" rx="3"/><path class="rib" d="M242 318L252 318"/><path class="rib" d="M242 326L252 326"/><path class="rib" d="M242 334L252 334"/><rect class="sh" x="263" y="315" width="10" height="30" rx="3"/><rect class="fx" x="263" y="312" width="10" height="30" rx="3"/><circle cx="268" cy="318" r="2.6" fill="#F4C36A"/><circle cx="268" cy="327" r="2.6" fill="#EE9C8F"/><circle cx="268" cy="336" r="2.6" fill="#A9C8EE"/><rect class="halo" x="305.0" y="313" width="90" height="26" rx="13"/><rect class="sh" x="305.0" y="316" width="90" height="26" rx="13"/><rect class="pl" x="305.0" y="313" width="90" height="26" rx="13"/><circle class="bd" cx="318.0" cy="326" r="9.5"/><text class="bn" x="318.0" y="329.9">5</text><text class="lb" x="332.0" y="330.4">收银排队</text></g>
+              <path class="door-tip" d="M506 381L511 373L516 381Z"/><text class="door-lb" x="520" y="383">入口（右回旋）</text>
+              </svg>
           </div>
           <div class="p4-side">
             <div class="p4-list">
-              <div><span class="idx">01</span> &nbsp;<strong>第一磁石 · 主通道两侧</strong><p class="col-p">高频刚需引流（果蔬/日配），奠定第一印象</p></div>
-              <div><span class="idx">02</span> &nbsp;<strong>第二磁石 · 卖场最深处</strong><p class="col-p">应季/特色熟食，防半路折返</p></div>
-              <div><span class="idx">03</span> &nbsp;<strong>第三磁石 · 端架与平台</strong><p class="col-p">货架两头短期陈列，刺激冲动购买</p></div>
-              <div><span class="idx">04</span> &nbsp;<strong>第四磁石 · 副通道中段</strong><p class="col-p">关联陈列与特卖插点，激活冷区</p></div>
-              <div><span class="idx">05</span> &nbsp;<strong>第五磁石 · 收银排队区</strong><p class="col-p">低单价便利品，最后一次加购</p></div>
+              <div><span class="idx">01</span> &nbsp;<strong>第一磁石 · 主通道两侧</strong><p class="col-p"><span>高频刚需引流（果蔬/日配），</span><span>奠定第一印象</span></p></div>
+              <div><span class="idx">02</span> &nbsp;<strong>第二磁石 · 卖场最深处</strong><p class="col-p"><span>应季/特色熟食，</span><span>防半路折返</span></p></div>
+              <div><span class="idx">03</span> &nbsp;<strong>第三磁石 · 端架与平台</strong><p class="col-p"><span>货架两头短期陈列，</span><span>刺激冲动购买</span></p></div>
+              <div><span class="idx">04</span> &nbsp;<strong>第四磁石 · 副通道中段</strong><p class="col-p"><span>关联陈列与特卖插点，</span><span>激活冷区</span></p></div>
+              <div><span class="idx">05</span> &nbsp;<strong>第五磁石 · 收银排队区</strong><p class="col-p"><span>低单价便利品，</span><span>最后一次加购</span></p></div>
             </div>
             <div class="p4-brands">
               <div class="p4-brands-in">
@@ -1045,6 +1204,13 @@
                 </div>
               </div>
             </div>
+          </div>
+          <div class="p4-photos">
+            <figure data-m="1"><img src="presentation-assets/p4/magnet-1.jpg" alt="第一磁石 · Donq 现烤面包房"/></figure>
+            <figure data-m="2"><img src="presentation-assets/p4/magnet-2.jpg" alt="第二磁石 · 现场打理的熟食柜台"/></figure>
+            <figure data-m="3"><img src="presentation-assets/p4/magnet-3.jpg" alt="第三磁石 · 荞麦面和面汁堆成一个平台"/></figure>
+            <figure data-m="4"><img src="presentation-assets/p4/magnet-4.jpg" alt="第四磁石 · 鲜肉柜上方顺手摆料汁"/></figure>
+            <figure data-m="5"><img src="presentation-assets/p4/magnet-5.jpg" alt="第五磁石 · 排队通道两侧的小件货架"/></figure>
           </div>
         </div>
         <div class="slide-num">04 / 23</div>
@@ -1106,7 +1272,7 @@
         <div class="slide-body">
           <div class="p7-row">
             <div class="p7-col">
-              <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2922.jpg","cap":"Donq 现烤工坊"},{"src":"presentation-assets/opt/offline/IMG_2920.jpg","cap":"Apio 入口立牌"},{"src":"presentation-assets/opt/offline/IMG_2953.jpg","cap":"圣诞入口阵列"}]'></div>
+              <div class="mini-gal" data-images='[{"src":"presentation-assets/opt/offline/IMG_2920.jpg","cap":"Apio 入口立牌"},{"src":"presentation-assets/opt/offline/IMG_2922.jpg","cap":"Donq 现烤工坊"},{"src":"presentation-assets/opt/offline/IMG_2953.jpg","cap":"圣诞入口阵列"}]'></div>
               <div><div class="idx">01</div><b>入口定调</b><p class="col-p">现烤与季节阵列</p></div>
             </div>
             <div class="p7-col">
@@ -1716,36 +1882,50 @@
       </section>
 
       <!-- 19 · 下一步 -->
-      <section class="slide slide--light" data-part="05 · 下一步" data-title="先试这 3 件事" data-steps="4"
-        data-notes="（约1分钟）收口。三组实验覆盖上一页的四项 P0，都不用大改架构。按 → 依次聚焦一组：第一组信任型商卡，看 CTR 和加购率；第二组买中即搭加 L 型端架，看连带率和渗透率；第三组视频/POP 头图，看加购率和转化率。P1 的几项排在下一批。">
+      <section class="slide slide--light" data-part="05 · 下一步" data-title="先试这 3 件事" data-steps="2"
+        data-notes="（约1分钟）收口。三组实验覆盖上一页的四项 P0，都不用大改架构。第一组信任型商卡，第二组买中即搭加 L 型端架，第三组视频/POP 头图。按 → 出 P1 三项：新品/活动日历、低密度商卡、做菜视频。">
         <div class="slide-head">
           <div class="eyebrow">05 · Next Steps</div>
           <h2>先试这 <span class="brand">3 件事</span></h2>
           <p class="lead">覆盖上一页的 4 项 P0；小范围 AB 验证，不动大架构。</p>
         </div>
-        <div class="slide-body focus-group p20-body">
+        <div class="slide-body p20-body">
+          <span class="pb pb--p0 p20-lv">P0</span>
           <div class="grid g-3 p20-cols">
-            <div class="rule rule--g" data-focus="1">
+            <div class="rule rule--g">
               <div class="p20-n">01</div>
               <div class="col-h">信任型商卡</div>
               <p class="col-p">鸡蛋 / 酱油 / 大米试点：在商卡上补单价换算和回购榜。</p>
-              <dl class="p20-plan"><dt>指标</dt><dd>CTR、加购率</dd></dl>
             </div>
-            <div class="rule rule--g" data-focus="2">
+            <div class="rule rule--g">
               <div class="p20-n">02</div>
               <div class="col-h">买中即搭 + L 型端架</div>
               <p class="col-p">肉 / 熟食首屏前置料汁湿巾；零食 L 型加顶架与插卡。</p>
-              <dl class="p20-plan"><dt>指标</dt><dd>连带率、渗透率</dd></dl>
             </div>
-            <div class="rule rule--g" data-focus="3">
+            <div class="rule rule--g">
               <div class="p20-n">03</div>
               <div class="col-h">视频/POP 头图</div>
               <p class="col-p">快手菜、熟食先选少量单品：商详首图换短视频或 POP 图，视频默认静音。</p>
-              <dl class="p20-plan"><dt>指标</dt><dd>加购率、转化率</dd></dl>
             </div>
           </div>
-          <div class="p20-foot">
-            <div><span class="p20-tag p20-tag--n">下一批试点（P1）</span>本周鲜食日历 · 局部低密度策展卡 · 短做菜视频 · 首页多场景 Tab</div>
+          <div class="p20-next">
+            <div class="p20-next-in">
+              <span class="pb pb--p1 p20-lv">P1</span>
+              <div class="grid g-3 p20-cols">
+                <div class="rule p20-rule--next">
+                  <div class="p20-head"><div class="p20-n">01</div><div class="col-h">新品/活动日历</div></div>
+                  <p class="col-p">固定品类周历 + 预约提醒，给回访一个理由。</p>
+                </div>
+                <div class="rule p20-rule--next">
+                  <div class="p20-head"><div class="p20-n">02</div><div class="col-h">低密度商卡</div></div>
+                  <p class="col-p">只用在自有品、3 招挑货这类溢价位，配情绪页。</p>
+                </div>
+                <div class="rule p20-rule--next">
+                  <div class="p20-head"><div class="p20-n">03</div><div class="col-h">做菜视频</div></div>
+                  <p class="col-p">短视频讲做法，替代线下试吃的感官体验。</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="slide-num">19 / 23</div>
@@ -1966,7 +2146,7 @@
 
     let lbList = [];
     let lbAt = 0;
-    const ZOOMABLE = '.photo img, .phone-frame img, .wall-shot img, .p2-thumb img, .p13-ph img, .cal-shot img';
+    const ZOOMABLE = '.photo img, .phone-frame img, .wall-shot img, .p2-thumb img, .p13-ph img, .cal-shot img, .p4-photos img';
     const shown = (el) => (el.checkVisibility ? el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true }) : !!el.offsetParent);
     const capOf = (img) => [...(img.closest('.photo')?.querySelector('.photo-cap')?.childNodes || [])].map((n) => n.textContent.trim()).filter(Boolean).join(' · ');
     // 一组 = 同一个图片翻页器里的图；否则是当前页上能看到的图
@@ -2116,6 +2296,13 @@
         if (m) el.dataset.mag = String(m); else delete el.dataset.mag;
         el.querySelectorAll('.p4-list > div').forEach((d, i) => d.classList.toggle('is-cur', i + 1 === m));
         el.querySelectorAll('.mg').forEach((g) => g.classList.toggle('is-cur', Number(g.dataset.m) === m));
+        el.classList.toggle('p4-split', step >= 1);
+        // 第 6 步留着第五张；收起时保留最后一张，让它跟着整块一起淡出
+        if (step >= 1) {
+          el.classList.add('p4-seen');
+          const shot = Math.min(step, 5);
+          el.querySelectorAll('.p4-photos figure').forEach((f) => f.classList.toggle('is-cur', Number(f.dataset.m) === shot));
+        }
         el.classList.toggle('show-brands', step >= 6);
       }
 
@@ -2140,9 +2327,8 @@
       el.querySelectorAll('li[data-hl]').forEach((li) => li.classList.toggle('is-cur', Number(li.dataset.hl) === step));
       // 优先级：0 只出 P0，1 加 P1，2 加“不做”
       if (el.classList.contains('p19')) el.dataset.lv = String(Math.min(2, step));
-      // 下一步：依次聚焦三组
-      const fg = el.querySelector('.focus-group');
-      if (fg) { if (step) fg.dataset.focused = String(step); else delete fg.dataset.focused; }
+      // 下一步：第一次单击出 P1
+      el.querySelector('.p20-next')?.classList.toggle('is-shown', step >= 1);
       spotlight(el, step);
     }
 
@@ -2244,7 +2430,7 @@
     });
 
     // 点空白处 = 按一次 →（先走步骤，再翻页内图片，最后换页）
-    const NOT_BLANK = 'button, a, input, img, .p3-tab, .photo, .p2-thumb, .cal-shot, .p13-ph, .phone-frame, .wall-shot, .gallery, .mini-gal, .prio-row, .p4-list > div, .p19 .dot, [data-focus]';
+    const NOT_BLANK = 'button, a, input, img, .p3-tab, .photo, .p2-thumb, .cal-shot, .p13-ph, .phone-frame, .wall-shot, .gallery, .mini-gal, .prio-row, .p4-list > div, .p19 .dot';
     slides.forEach((s) => {
       s.addEventListener('click', (e) => {
         if (e.target.closest(NOT_BLANK) || String(window.getSelection())) return;
@@ -2297,15 +2483,6 @@
       b.innerHTML = `<small>${String(i + 1).padStart(2, '0')} · ${s.dataset.part}</small><b>${s.dataset.title}</b>`;
       b.addEventListener('click', () => { ovDialog.close(); go(i, 0); });
       ovGrid.appendChild(b);
-    });
-
-    // Focus-group spotlight
-    document.querySelectorAll('.focus-group [data-focus]').forEach((item) => {
-      item.addEventListener('click', () => {
-        const id = Number(item.dataset.focus);
-        step = step === id ? 0 : id;
-        syncSteps();
-      });
     });
 
     // 页内图片切换过渡：dir = 1 向后翻、-1 向前翻、0 不做动画（换页复位、首次渲染）
