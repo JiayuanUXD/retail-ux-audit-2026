@@ -131,6 +131,8 @@
     .slide-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
     .slide-foot { flex: 0 0 auto; margin-top: 12px; font-size: var(--caption-size); line-height: 18px; color: var(--sub); }
     .slide-foot strong { color: currentColor; font-weight: 600; }
+    .slide-foot a { align-self: flex-start; color: var(--brand); font-weight: 600; text-decoration: none; }
+    .slide-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* Layout primitives */
     .grid { display: grid; gap: 24px; min-height: 0; }
@@ -443,10 +445,15 @@
     .ov-card--red { background: #A30E1A; }
     .ov-card small { font-family: var(--mono); font-size: 10px; opacity: 0.72; }
     .ov-card b { font-size: 12px; font-weight: 500; line-height: 1.35; }
-    #lbScroll { max-height: calc(88vh - 130px); overflow-y: auto; overscroll-behavior: contain; outline: none; }
+    #lbScroll { position: relative; max-height: calc(88vh - 130px); overflow-y: auto; overscroll-behavior: contain; outline: none; }
     #lbImg { max-width: 100%; max-height: calc(88vh - 130px); display: block; margin: 0 auto; border-radius: 8px; }
     /* 长图：按更大宽度显示，在放大层里上下滚动 */
     #lbImg.is-long { width: min(460px, 100%); max-height: none; }
+    /* 滚轮放大后：超出舞台的部分裁掉，按住拖动查看 */
+    #lbImg { transform-origin: 0 0; }
+    #lbScroll.is-zoomed { overflow: hidden; }
+    #lbScroll.is-zoomed #lbImg { cursor: grab; touch-action: none; user-select: none; transition: transform 120ms ease-out; }
+    #lbScroll.is-zoomed #lbImg.is-drag { cursor: grabbing; transition: none; }
     #lbCap { margin-top: 10px; text-align: center; font-size: 13px; color: #C7C7CC; }
 
     .notes-drawer {
@@ -2046,6 +2053,7 @@
             </tbody>
           </table>
         </div>
+        <div class="slide-foot"><a href="https://www.figma.com/design/Aa2QHRKs2Cv8uEhfZ3wLA7/?node-id=2-42" target="_blank" rel="noopener">在 Figma 中查看对比墙 ↗</a></div>
         <div class="slide-num">22 / 23</div>
       </section>
 
@@ -2065,7 +2073,7 @@
             </tbody>
           </table>
         </div>
-        <div class="slide-foot">实测窗口：2026-12-11 至 12-16（含 10 家补拍）</div>
+        <div class="slide-foot"><a href="https://www.figma.com/design/Aa2QHRKs2Cv8uEhfZ3wLA7/?node-id=2-42" target="_blank" rel="noopener">在 Figma 中查看对比墙 ↗</a></div>
         <div class="slide-num">23 / 23</div>
       </section>
     </main>
@@ -2101,7 +2109,7 @@
 
   <dialog class="modal" id="lightboxDialog" closedby="any" aria-label="图片放大" style="width:min(1040px,92vw);text-align:center;">
     <div class="m-head"><h1 id="lbTitle" style="font-size:14px;"></h1><button type="button" class="m-close" id="lbClose">Esc</button></div>
-    <div id="lbScroll" tabindex="0"><img id="lbImg" alt="" /></div>
+    <div id="lbScroll" tabindex="0"><img id="lbImg" alt="" draggable="false" /></div>
     <div id="lbCap"></div>
   </dialog>
 
@@ -2164,13 +2172,14 @@
       lbAt = i;
       const count = lbList.length > 1 ? `（${i + 1} / ${lbList.length}）` : '';
       const scroller = document.getElementById('lbScroll');
+      lbResetZoom();
       lbImg.classList.remove('is-long');
       lbImg.onload = () => {
         // 高宽比超过 2.4 视为长图（普通手机截图约 2.17）
         const long = lbImg.naturalHeight / lbImg.naturalWidth > 2.4;
         lbImg.classList.toggle('is-long', long);
         scroller.scrollTop = 0;
-        if (long) lbTitle.textContent = `${it.title ? it.title + ' · ' : ''}上下滚动查看${count}`;
+        if (long) lbTitle.textContent = `${it.title ? it.title + ' · ' : ''}上下滚动查看，⌘/Ctrl + 滚轮缩放${count}`;
       };
       lbImg.src = it.src;
       lbImg.alt = it.title || '';
@@ -2202,6 +2211,73 @@
         lbDialog.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
       });
     }
+
+    // ---------- 放大图：滚轮缩放，放大后按住拖动，双击复原 ----------
+    const lbStage = document.getElementById('lbScroll');
+    const lbZoom = { z: 1, x: 0, y: 0 };
+    const LB_MAX = 4;
+    const lbClamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    // 图片在舞台里的原始位置和大小（不含缩放）。图片水平居中、顶部对齐；取小数，避免边上露缝
+    function lbBox() {
+      const room = lbStage.getBoundingClientRect();
+      const size = getComputedStyle(lbImg);
+      const w = parseFloat(size.width);
+      return { x: (room.width - w) / 2, y: -lbStage.scrollTop, w, h: parseFloat(size.height), room };
+    }
+    // 图比舞台大时不露出空边，比舞台小时居中
+    function lbPan(x, y) {
+      const { z } = lbZoom;
+      const o = lbBox();
+      const axis = (t, from, size, room) => (size <= room ? (room - size) / 2 - from : lbClamp(t, room - size - from, -from));
+      lbZoom.x = axis(x, o.x, o.w * z, o.room.width);
+      lbZoom.y = axis(y, o.y, o.h * z, o.room.height);
+      lbImg.style.transform = `translate(${lbZoom.x}px, ${lbZoom.y}px) scale(${z})`;
+    }
+    function lbResetZoom() {
+      Object.assign(lbZoom, { z: 1, x: 0, y: 0 });
+      lbImg.style.transform = '';
+      lbImg.classList.remove('is-drag');
+      lbStage.classList.remove('is-zoomed');
+    }
+    // 以鼠标所在的点为中心缩放到 next 倍
+    function lbZoomTo(next, cx, cy) {
+      const o = lbBox();
+      const px = cx - o.room.left - o.x;
+      const py = cy - o.room.top - o.y;
+      const r = next / lbZoom.z;
+      const x = px - (px - lbZoom.x) * r;
+      const y = py - (py - lbZoom.y) * r;
+      // 缩回原大：长图把位移换回滚动位置，停在刚才看的地方
+      if (next <= 1) { lbResetZoom(); lbStage.scrollTop -= y; return; }
+      lbZoom.z = next;
+      lbStage.classList.add('is-zoomed');
+      lbPan(x, y);
+    }
+    lbDialog.addEventListener('wheel', (e) => {
+      const pinch = e.ctrlKey || e.metaKey; // 触控板双指捏合也是带 ctrlKey 的滚轮事件
+      // 长图没放大时，滚轮仍然用来上下滚动
+      if (lbImg.classList.contains('is-long') && lbZoom.z === 1 && !pinch) return;
+      e.preventDefault();
+      // 鼠标滚轮一格的 wheelDelta 是 120 的整数倍，但 macOS 上 deltaY 可能只有几像素，按固定一步算
+      const notch = !pinch && e.wheelDeltaY && e.wheelDeltaY % 120 === 0;
+      const delta = notch ? Math.sign(e.deltaY) * 100 : e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      const limit = pinch ? 25 : 100;
+      let next = lbClamp(lbZoom.z * Math.exp(-lbClamp(delta, -limit, limit) * (pinch ? 0.01 : 0.002)), 1, LB_MAX);
+      if (delta > 0 && next < 1.02) next = 1;
+      lbZoomTo(next, e.clientX, e.clientY);
+    }, { passive: false });
+    let lbDrag = null;
+    lbImg.addEventListener('pointerdown', (e) => {
+      if (lbZoom.z === 1 || e.button !== 0) return;
+      e.preventDefault();
+      lbDrag = { x: e.clientX - lbZoom.x, y: e.clientY - lbZoom.y };
+      lbImg.setPointerCapture(e.pointerId);
+      lbImg.classList.add('is-drag');
+    });
+    lbImg.addEventListener('pointermove', (e) => { if (lbDrag) lbPan(e.clientX - lbDrag.x, e.clientY - lbDrag.y); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => lbImg.addEventListener(t, () => { lbDrag = null; lbImg.classList.remove('is-drag'); }));
+    lbImg.addEventListener('dblclick', lbResetZoom);
+    window.addEventListener('resize', lbResetZoom);
 
     // ---------- 逐步圈出并放大关键信息 ----------
     // .spot-col 的 data-spot 记录第几步圈哪里，坐标是截图宽高的比例
@@ -2609,6 +2685,7 @@
       const back = k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace';
       // 键盘焦点停在按钮上时，空格和回车仍然是按这个按钮
       if ((k === ' ' || k === 'Enter') && e.target.matches?.('button:focus-visible')) return;
+      if (k === 'Enter' && e.target.matches?.('a:focus-visible')) return;
       if (lbDialog.open) {
         // 放大图里：← → 看同组的上一张、下一张；↑ ↓ 留给长图滚动
         if (forward && k !== 'ArrowDown') { e.preventDefault(); lbStep(1); }
